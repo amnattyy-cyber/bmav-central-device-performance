@@ -141,7 +141,7 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .mongkol-indy-name-table { min-width: 1260px; }.mongkol-indy-name-table th { padding: 10px 11px; color: #544a68; background: #eee9f8; font-size: 9px; }.mongkol-indy-name-table td { padding: 9px 11px; font-size: 10px; }.mongkol-indy-name-table th:nth-last-child(-n+3),.mongkol-indy-name-table td:nth-last-child(-n+3) { text-align: right; }
 .mongkol-capture-mode { width: min(100% - 10px,1600px); padding: 5px 0; }.mongkol-capture-mode .mongkol-panel { padding: 12px; box-shadow: none; }.mongkol-capture-mode .mongkol-heading,.mongkol-capture-mode .mongkol-kpis,.mongkol-capture-mode .mongkol-toolbar > small { display: none; }.mongkol-capture-mode .mongkol-toolbar { justify-content: flex-end; margin: 0 0 8px; padding: 0; border: 0; background: transparent; }.mongkol-capture-mode .mongkol-tabs { display: none; }.mongkol-capture-mode .mongkol-table-wrap { overflow: visible; }.mongkol-capture-mode .mongkol-table { min-width: 0; }.mongkol-capture-mode .mongkol-table th,.mongkol-capture-mode .mongkol-table td { padding: 7px 8px; font-size: 9px; }
 
-@media (min-width: 1151px) and (max-width: 1550px) {
+@media (min-width: 1151px) and (max-width: 1800px) {
   .control-deck { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .product-switch { grid-column: span 2; }
 }
