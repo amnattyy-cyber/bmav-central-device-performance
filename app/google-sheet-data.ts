@@ -19,6 +19,7 @@ export type DashboardData = {
   meta: {
     area: string;
     month: string;
+    monthKey?: string;
     asOf: string;
     targetUpdated: string;
     daysInMonth: number;
@@ -119,7 +120,7 @@ function toMonthPrefix(value: string) {
   return `${match[2]}-${month}`;
 }
 
-export function dashboardDataFromCsv(csv: string): DashboardData {
+export function dashboardDataFromCsv(csv: string, selectedMonthPrefix?: string): DashboardData {
   const [headers, ...values] = parseCsv(csv);
   if (!headers || values.length === 0) throw new Error("Google Sheet returned no dashboard rows");
 
@@ -144,12 +145,21 @@ export function dashboardDataFromCsv(csv: string): DashboardData {
   const eligibleMonthPrefixes = canonicalRows
     .map((row) => toMonthPrefix(read(row, "Month")))
     .filter((month) => month <= latestAsOf.slice(0, 7));
-  const reportingMonthPrefix = eligibleMonthPrefixes.sort().at(-1)
+  const availableMonths = [...new Set(canonicalRows.map((row) => toMonthPrefix(read(row, "Month"))))]
+    .filter((month) => month <= latestAsOf.slice(0, 7))
+    .sort();
+  const reportingMonthPrefix = selectedMonthPrefix ?? eligibleMonthPrefixes.sort().at(-1)
     ?? toMonthPrefix(read(canonicalRows[0], "Month"));
+  if (!availableMonths.includes(reportingMonthPrefix)) {
+    throw new Error(`Google Sheet has no dashboard rows for ${reportingMonthPrefix}`);
+  }
   const reportingRows = canonicalRows.filter((row) => toMonthPrefix(read(row, "Month")) === reportingMonthPrefix);
   const first = reportingRows[0];
   const daysInMonth = Math.max(1, Math.min(31, Math.round(toNumber(read(first, "DaysInMonth")))));
-  const asOf = latestAsOf;
+  const asOf = reportingRows.reduce((latest, row) => {
+    const rowAsOf = toIsoDate(read(row, "AsOf"));
+    return rowAsOf > latest ? rowAsOf : latest;
+  }, "");
   const datedColumns = headers.flatMap((header, index) => {
     const match = header.trim().match(/^(?:Date[_-]?)?(\d{4}-\d{2}-\d{2})$/i);
     return match ? [{ date: match[1], index }] : [];
@@ -212,6 +222,7 @@ export function dashboardDataFromCsv(csv: string): DashboardData {
     meta: {
       area: read(first, "Area").trim() || "BMAV-Central",
       month: read(first, "Month").trim(),
+      monthKey: reportingMonthPrefix,
       asOf,
       targetUpdated: toIsoDate(read(first, "TargetUpdated")),
       daysInMonth,
@@ -222,10 +233,26 @@ export function dashboardDataFromCsv(csv: string): DashboardData {
   };
 }
 
+export function dashboardMonthsFromCsv(csv: string): DashboardData[] {
+  const [headers, ...rows] = parseCsv(csv);
+  const monthIndex = headers.findIndex((header) => header.trim() === "Month");
+  const asOfIndex = headers.findIndex((header) => header.trim() === "AsOf");
+  if (monthIndex < 0 || asOfIndex < 0) throw new Error("Google Sheet is missing Month or AsOf columns");
+  const latestAsOf = rows.reduce((latest, row) => {
+    const rowAsOf = toIsoDate(row[asOfIndex] ?? "");
+    return rowAsOf > latest ? rowAsOf : latest;
+  }, "");
+  const monthPrefixes = [...new Set(rows.map((row) => toMonthPrefix(row[monthIndex] ?? "")))]
+    .filter((month) => month <= latestAsOf.slice(0, 7))
+    .sort();
+  if (monthPrefixes.length === 0) throw new Error("Google Sheet has no available reporting months");
+  return monthPrefixes.map((month) => dashboardDataFromCsv(csv, month));
+}
+
 export async function loadGoogleSheetData(signal?: AbortSignal) {
   const endpoint = `${GOOGLE_SHEET_CSV_URL}&_=${Date.now()}`;
   const response = await fetch(endpoint, { cache: "no-store", signal });
   if (!response.ok) throw new Error(`Google Sheet request failed: ${response.status}`);
-  return dashboardDataFromCsv(await response.text());
+  return dashboardMonthsFromCsv(await response.text());
 }
 

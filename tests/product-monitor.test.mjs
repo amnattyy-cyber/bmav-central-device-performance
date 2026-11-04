@@ -1,8 +1,28 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { dashboardMonthsFromCsv } from "../app/google-sheet-data.ts";
 
 const root = new URL("../", import.meta.url);
+
+test("Google Sheet month selector returns each historical month with its own as-of and sales", () => {
+  const headers = ["Area", "Month", "AsOf", "TargetUpdated", "DaysInMonth", "Product", "BranchName", "TDS", "WW", "Target", "Runrate", "PreviousActual", "Day01", "Day02"];
+  const months = [
+    ["August 2026", "2026-08-31", 8],
+    ["September 2026", "2026-09-30", 9],
+    ["October 2026", "2026-10-31", 10],
+    ["November 2026", "2026-11-03", 11],
+  ];
+  const rows = months.flatMap(([month, asOf, value]) => ["Device", "GIA", "Postpay", "TrueOnline"].map((product) => [
+    "BMAV-Central", month, asOf, "2026-08-01", 30, product, "Central Shop", "80101001", "80101001", 100, 50, 25, value, value + 1,
+  ]));
+  const csv = [headers, ...rows].map((row) => row.join(",")).join("\n");
+
+  const dashboardMonths = dashboardMonthsFromCsv(csv);
+  assert.deepEqual(dashboardMonths.map((data) => data.meta.monthKey), ["2026-08", "2026-09", "2026-10", "2026-11"]);
+  assert.deepEqual(dashboardMonths.map((data) => data.meta.asOf), months.map(([, asOf]) => asOf));
+  assert.deepEqual(dashboardMonths.map((data) => data.branches[0].products.Device.daily.slice(0, 2)), [[8, 9], [9, 10], [10, 11], [11, 12]]);
+});
 
 test("provides four independent product datasets", async () => {
   const data = JSON.parse(await readFile(new URL("app/sales-product-data.json", root), "utf8"));
@@ -113,6 +133,10 @@ test("dashboard exposes product, branch, and optional date filters", async () =>
   assert.match(page, /branch\.products\[product\]\.target > 0/);
   assert.match(page, /ซ่อนสาขาที่ไม่มี Target/);
   assert.match(page, /setDateFilter/);
+  assert.match(page, /เลือกเดือน/);
+  assert.match(page, /dashboardMonths/);
+  assert.match(page, /changeMonth/);
+  assert.match(sheetSync, /dashboardMonthsFromCsv/);
   assert.match(page, /setWeekFilter/);
   assert.match(page, /WOW_WEEKS/);
   assert.match(page, /calculateWow/);
@@ -123,7 +147,7 @@ test("dashboard exposes product, branch, and optional date filters", async () =>
   assert.match(page, /ทุกวัน \(ยอดสะสมถึง \{String\(asOfDay\)/);
   assert.match(page, /เฉพาะวันที่/);
   assert.match(page, /loadGoogleSheetData/);
-  assert.match(page, /nextData\.meta\.asOf < \(fallbackData as DashboardData\)\.meta\.asOf/);
+  assert.match(page, /latestMonth\.meta\.asOf < fallbackDashboardData\.meta\.asOf/);
   assert.match(page, /5 \* 60 \* 1000/);
   assert.match(page, /Google Sheet Live/);
   assert.match(sheetSync, /output=csv/);

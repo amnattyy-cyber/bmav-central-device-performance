@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import fallbackData from "./sales-product-data.json";
 import devicePersonData from "./device-person-performance.json";
 import giaPersonData from "./gia-person-performance.json";
@@ -67,7 +67,13 @@ function status(pace: number) {
 }
 
 export default function Home() {
-  const [data, setData] = useState<DashboardData>(fallbackData as DashboardData);
+  const fallbackDashboardData = fallbackData as DashboardData;
+  const fallbackMonthKey = fallbackDashboardData.meta.monthKey ?? fallbackDashboardData.meta.asOf.slice(0, 7);
+  const [dashboardMonths, setDashboardMonths] = useState<DashboardData[]>([fallbackDashboardData]);
+  const [monthKey, setMonthKey] = useState(fallbackMonthKey);
+  const monthChosenByUser = useRef(false);
+  const data = dashboardMonths.find((month) => (month.meta.monthKey ?? month.meta.asOf.slice(0, 7)) === monthKey)
+    ?? dashboardMonths[dashboardMonths.length - 1];
   const [syncSource, setSyncSource] = useState<"sheet" | "fallback">("fallback");
   const [personDataByProduct, setPersonDataByProduct] = useState(fallbackPersonDataByProduct);
   const [peopleSyncSource, setPeopleSyncSource] = useState<"sheet" | "fallback">("fallback");
@@ -80,6 +86,7 @@ export default function Home() {
   const [personSearch, setPersonSearch] = useState("");
   const [positionFilters, setPositionFilters] = useState<string[]>([]);
   const [showNoSales, setShowNoSales] = useState(false);
+  const monthOptions = dashboardMonths;
   const productNames = data.products;
   const branches = data.branches as Branch[];
   const asOfDay = Number(data.meta.asOf.slice(-2));
@@ -120,12 +127,19 @@ export default function Home() {
 
     const sync = async () => {
       try {
-        const nextData = await loadGoogleSheetData(controller.signal);
-        if (nextData.meta.asOf < (fallbackData as DashboardData).meta.asOf) {
+        const nextMonths = await loadGoogleSheetData(controller.signal);
+        const latestMonth = nextMonths[nextMonths.length - 1];
+        if (!latestMonth || latestMonth.meta.asOf < fallbackDashboardData.meta.asOf) {
           throw new Error("Google Sheet data is older than the bundled dashboard update");
         }
         if (active) {
-          setData(nextData);
+          setDashboardMonths(nextMonths);
+          setMonthKey((current) => {
+            const hasCurrent = nextMonths.some((month) => (month.meta.monthKey ?? month.meta.asOf.slice(0, 7)) === current);
+            return !monthChosenByUser.current || !hasCurrent
+              ? latestMonth.meta.monthKey ?? latestMonth.meta.asOf.slice(0, 7)
+              : current;
+          });
           setSyncSource("sheet");
         }
       } catch (error) {
@@ -375,6 +389,13 @@ export default function Home() {
       : [...current, position]);
   };
 
+  const changeMonth = (nextMonthKey: string) => {
+    monthChosenByUser.current = true;
+    setMonthKey(nextMonthKey);
+    setDateFilter(ALL_DAYS);
+    setWeekFilter("auto");
+  };
+
   const toggleBranch = (branch: string) => {
     setSelectedBranchNames((current) => current.includes(branch)
       ? current.filter((item) => item !== branch)
@@ -535,6 +556,9 @@ export default function Home() {
             <i>MNG</i><span>Performance เบอร์มงคล</span><b>เปิดหน้า</b>
           </a>
         </div>
+        <label><span>เลือกเดือน</span><select value={monthKey} onChange={(event) => changeMonth(event.target.value)}>
+          {monthOptions.map((month) => <option key={month.meta.monthKey ?? month.meta.asOf.slice(0, 7)} value={month.meta.monthKey ?? month.meta.asOf.slice(0, 7)}>{month.meta.month}</option>)}
+        </select></label>
         <div className="branch-multiselect">
           <span className="control-label">สาขา</span>
           <details>
