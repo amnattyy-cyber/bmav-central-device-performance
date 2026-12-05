@@ -84,34 +84,39 @@ test("provides four independent product datasets", async () => {
   }
 });
 
-test("provides Google Sheet individual performance for all four products", async () => {
+test("provides individual performance for all four products", async () => {
+  // The person JSON files are refreshed from the PDT By Indy files (scripts/pdt_person_update.py)
+  // or the Google Sheet, so as-of, head count and totals change with every update. Check the
+  // shape and the rules the page relies on instead of one snapshot of the numbers.
   const files = {
     Device: "app/device-person-performance.json",
     GIA: "app/gia-person-performance.json",
     Postpay: "app/postpay-person-performance.json",
     TrueOnline: "app/tol-person-performance.json",
   };
-  const expectedTotals = {
-    Device: { target: 177454637, actual: 74220676, actualRunrate: 122020603 },
-    GIA: { target: 10788508, actual: 3204337, actualRunrate: 5192423 },
-    Postpay: { target: 3165024, actual: 1015397, actualRunrate: 1660487 },
-    TrueOnline: { target: 864, actual: 307, actualRunrate: 515 },
-  };
+  const isNumber = (value) => typeof value === "number" && Number.isFinite(value);
 
   for (const [product, file] of Object.entries(files)) {
     const data = JSON.parse(await readFile(new URL(file, root), "utf8"));
     assert.equal(data.meta.product, product);
-    assert.equal(data.meta.asOf, "2026-10-19");
+    assert.match(data.meta.asOf, /^\d{4}-\d{2}-\d{2}$/, `${product} asOf must be YYYY-MM-DD`);
+    assert.ok(!Number.isNaN(Date.parse(`${data.meta.asOf}T00:00:00Z`)), `${product} asOf must be a real date`);
+    assert.ok(data.meta.asOf >= "2026-10-19", `${product} asOf must not go back before the first snapshot`);
     assert.equal(data.meta.area, "Regional Management BMA V - Central");
-    assert.equal(data.people.length, 129);
-    assert.equal(new Set(data.people.map((person) => person.id)).size, 129);
-    assert.equal(new Set(data.people.map((person) => person.shopName)).size, 15);
-    assert.deepEqual(data.people.reduce((sum, person) => ({
-      target: sum.target + person.target,
-      actual: sum.actual + person.actual,
-      actualRunrate: sum.actualRunrate + person.actualRunrate,
-    }), { target: 0, actual: 0, actualRunrate: 0 }), expectedTotals[product]);
-    assert.ok(data.people.every((person) => typeof person.runrateAchievement === "number"));
+    assert.ok(data.people.length > 0, `${product} must have people`);
+    assert.equal(new Set(data.people.map((person) => person.id)).size, data.people.length, `${product} ids must be unique`);
+    const shops = new Set(data.people.map((person) => person.shopName));
+    assert.ok(shops.size > 0 && shops.size <= 15, `${product} must cover 1-15 shops, got ${shops.size}`);
+    for (const person of data.people) {
+      assert.equal(person.area, data.meta.area);
+      for (const key of ["target", "actual", "actualRunrate", "runrateAchievement"]) {
+        assert.ok(isNumber(person[key]) && person[key] >= 0, `${product} ${key} must be a non-negative number`);
+      }
+      if (person.target > 0) {
+        assert.ok(Math.abs(person.runrateAchievement - person.actualRunrate / person.target) < 1e-6,
+          `${product} runrateAchievement must equal actualRunrate / target`);
+      }
+    }
     assert.ok(data.people.every((person, index) => index === 0 || data.people[index - 1].runrateAchievement >= person.runrateAchievement));
   }
 });
