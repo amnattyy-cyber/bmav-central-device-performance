@@ -74,7 +74,9 @@ export default function Home() {
   const monthChosenByUser = useRef(false);
   const data = dashboardMonths.find((month) => (month.meta.monthKey ?? month.meta.asOf.slice(0, 7)) === monthKey)
     ?? dashboardMonths[dashboardMonths.length - 1];
-  const [syncSource, setSyncSource] = useState<"sheet" | "fallback">("fallback");
+  const [syncSource, setSyncSource] = useState<"sheet" | "fallback" | "file">(
+    Object.values(fallbackPersonDataByProduct).some((item) => item?.meta.source.startsWith("PDT By Indy")) ? "file" : "fallback",
+  );
   const [personDataByProduct, setPersonDataByProduct] = useState(fallbackPersonDataByProduct);
   const [peopleSyncSource, setPeopleSyncSource] = useState<"sheet" | "fallback">("fallback");
   const [dashboardRoute, setDashboardRoute] = useState("");
@@ -192,7 +194,8 @@ export default function Home() {
       } catch (error) {
         if (active && !(error instanceof DOMException && error.name === "AbortError")) {
           console.warn("Google Sheet person sync unavailable; using bundled person data.", error);
-          setPeopleSyncSource("fallback");
+          const bundledFromFile = Object.values(fallbackPersonDataByProduct).some((item) => item?.meta.source.startsWith("PDT By Indy"));
+          setPeopleSyncSource(bundledFromFile ? "file" : "fallback");
         }
       }
     };
@@ -731,7 +734,7 @@ export default function Home() {
       </section>
 
       {personData && <section className="panel people-performance">
-        <div className="section-head people-head"><div><span>{product === "TrueOnline" ? "TOL" : product.toUpperCase()} • PEOPLE PERFORMANCE</span><h2>Performance Indy รายบุคคล</h2><p>Data as of {personAsOfDisplay} • {peopleSyncSource === "sheet" ? "Google Sheet Live • อัปเดตอัตโนมัติทุก 5 นาที" : "ข้อมูลสำรอง • กำลังรอเชื่อม Google Sheet"}</p></div><b>{branchSelectionLabel} • {filteredPeople.length} คน</b></div>
+        <div className="section-head people-head"><div><span>{product === "TrueOnline" ? "TOL" : product.toUpperCase()} • PEOPLE PERFORMANCE</span><h2>Performance Indy รายบุคคล</h2><p>Data as of {personAsOfDisplay} • {peopleSyncSource === "sheet" ? "Google Sheet Live • อัปเดตอัตโนมัติทุก 5 นาที" : peopleSyncSource === "file" ? "อัปเดตจากไฟล์ยอดขาย Self Refresh • พร้อม PDT By Indy" : "ข้อมูลสำรอง • กำลังรอเชื่อม Google Sheet"}</p></div><b>{branchSelectionLabel} • {filteredPeople.length} คน</b></div>
         <div className="people-kpis">
           <article><span>พนักงานในมุมมอง</span><strong>{filteredPeople.length} คน</strong><small>{peopleWithTarget.length} คนที่มี Target</small></article>
           <article><span>Actual ถึง {personAsOfShort}</span><strong>{personValue(personTotals.actual)}</strong><small>%ACH {percent(personActualAchievement)}</small></article>
@@ -780,7 +783,7 @@ export default function Home() {
           })}
           {!filteredPeople.length && <tr><td colSpan={10} className="people-empty">ไม่พบข้อมูลตามตัวกรองที่เลือก</td></tr>}
         </tbody></table></div>
-        <div className="people-source-note"><b>หมายเหตุ:</b> Target, Actual, {isQtyProduct ? "RR QTY" : "Actual-RR"} และ % RR ACH รายบุคคลมาจาก <a href={PERSON_PERFORMANCE_SHEET_URL} target="_blank" rel="noreferrer">BMAV Person Performance Daily Update</a> ณ {personAsOfDisplay} โดยตรง • แหล่งข้อมูลสาธารณะ • รีเฟรชอัตโนมัติทุก 5 นาที และแยกชุดคำนวณจากยอดระดับสาขา</div>
+        {peopleSyncSource === "file" ? <div className="people-source-note"><b>หมายเหตุ:</b> Target รายบุคคลจากไฟล์ Retail WW Individual Target ส่วน Actual และ {isQtyProduct ? "RR QTY" : "Actual-RR"} จากไฟล์ Self Refresh All Product Rawdata ณ {personAsOfDisplay} • อัปเดตพร้อม Dashboard PDT By Indy • Postpay นับทุก Activity • แยกชุดคำนวณจากยอดระดับสาขา</div> : <div className="people-source-note"><b>หมายเหตุ:</b> Target, Actual, {isQtyProduct ? "RR QTY" : "Actual-RR"} และ % RR ACH รายบุคคลมาจาก <a href={PERSON_PERFORMANCE_SHEET_URL} target="_blank" rel="noreferrer">BMAV Person Performance Daily Update</a> ณ {personAsOfDisplay} โดยตรง • แหล่งข้อมูลสาธารณะ • รีเฟรชอัตโนมัติทุก 5 นาที และแยกชุดคำนวณจากยอดระดับสาขา</div>}
       </section>}
 
       <section className="method-note"><div><strong>หลักการแยก Product</strong><p>ทุก KPI, กราฟ, อันดับ และตารางคำนวณจาก Product ที่เลือกเพียงรายการเดียว พร้อมซ่อนสาขาที่ไม่มี Target ของ Product นั้น</p></div><div><strong>Runrate จากไฟล์ต้นฉบับ</strong><p>ใช้ค่า {isQtyProduct ? "RR QTY สำหรับ TOL" : "RR Net Amount"} แยกตาม Product และสาขา • Runrate % = Runrate ÷ Target รายเดือน</p></div></section>
