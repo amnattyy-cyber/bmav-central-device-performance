@@ -113,7 +113,8 @@ test("provides individual performance for all four products", async () => {
         assert.ok(isNumber(person[key]) && person[key] >= 0, `${product} ${key} must be a non-negative number`);
       }
       if (person.target > 0) {
-        assert.ok(Math.abs(person.runrateAchievement - person.actualRunrate / person.target) < 1e-6,
+        // target and actualRunrate are stored rounded to 2 decimals, so allow 0.01 percentage point.
+        assert.ok(Math.abs(person.runrateAchievement - person.actualRunrate / person.target) < 1e-4,
           `${product} runrateAchievement must equal actualRunrate / target`);
       }
     }
