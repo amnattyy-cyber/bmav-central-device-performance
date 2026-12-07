@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import Home from "../app/page";
 import MongkolDashboard from "../app/mongkol-dashboard";
 import BmavPerformance from "../app/bmav-performance";
+import OverviewAll from "../app/overview-all";
 import "../app/globals.css";
 
 const root = document.getElementById("root");
@@ -20,6 +21,7 @@ function DashboardRouter() {
   }, []);
   if (route === "#/mongkol") return <MongkolDashboard />;
   if (route === "#/performance") return <BmavPerformance />;
+  if (route === "#/overview") return <OverviewAll />;
   return <Home />;
 }
 

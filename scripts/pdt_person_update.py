@@ -21,6 +21,8 @@ from pathlib import Path
 
 import pandas as pd
 
+import overview_indy
+
 ROOT = Path(__file__).resolve().parent.parent
 AREA = "Regional Management BMA V - Central"
 MON = {m: i + 1 for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split())}
@@ -135,6 +137,39 @@ def main():
         tot_rr = sum(r["actualRunrate"] for r in rows)
         no_sales = sum(r["actual"] == 0 for r in rows)
         print(f"  {site:10} as of {asof_s}  people {len(rows):3}  %RR ACH {tot_rr / tot_t * 100 if tot_t else 0:6.1f}%  No Sales {no_sales}")
+    write_overview(s, tg, months)
+
+
+def write_overview(s, tg, months):
+    """All Product page: 6 products, qty and amount, every month that has a target file."""
+    import openpyxl  # noqa: F401  (needed by pandas.read_excel)
+    cols = {"POST": ("POST", "POST_NEW"), "TOL": ("TOL", "TOL_NEW"), "DEVICE": ("DEVICE", "DEV"),
+            "GIA": ("ACC", "ACC"), "PRE": ("PRE", "PRE"), "TVS": ("TVS", "TVS_NEW")}
+    out_path = ROOT / "app" / "overview-indy.json"
+    out = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
+    for bm in [m for m in months if m >= "202611"]:
+        raw = pd.read_excel(tg[bm], sheet_name="Indy Target", header=None, dtype=str)
+        hdr = list(raw.iloc[1])
+        d = raw.iloc[2:]
+        d = d[(d[hdr.index("Area")] == AREA) & d[hdr.index("emp_id8")].notna() & (d[hdr.index("name_eng")] != "Dummy code")]
+        rv = hdr.index("TG REVENUE")
+        sm = s[s.BM == bm]
+        people = []
+        for emp, g in d.groupby(d[hdr.index("emp_id8")].str.strip(), sort=False):
+            first = g.iloc[0]
+            values = {}
+            for p, (q, a) in cols.items():
+                x = sm[(sm.PRODUCT == p) & (sm.SALE_ID == emp)]
+                tq = pd.to_numeric(g[hdr.index(q)], errors="coerce").sum()
+                ta = pd.to_numeric(g[rv + hdr[rv:].index(a)], errors="coerce").sum()
+                values[p] = [tq, x.QTY.sum(), x.RUNRATE_QTY.sum(), ta, x.NET_AMOUNT.sum(), x.RUNRATE_NET_AMOUNT.sum()]
+            text = lambda c: "" if pd.isna(first[hdr.index(c)]) else str(first[hdr.index(c)]).strip()
+            people.append(overview_indy.person(f"{text('name_eng')} {text('sname_eng')}".strip(),
+                                               text("Shop Name"), text("emp_type_2"), values))
+        key = f"{bm[:4]}-{bm[4:]}"
+        out[key] = {"asOf": str(sm.DATA_ASOF_DATE.max())[:10], "people": people}
+    out_path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"  All Product page: {', '.join(sorted(out))}")
 
 
 if __name__ == "__main__":

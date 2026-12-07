@@ -152,3 +152,38 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
   main { width: min(100% - 18px,1480px); padding-top: 9px; }.hero { min-height: 220px; padding: 27px 22px; border-radius: 23px; }.hero h1 { font-size: 43px; letter-spacing: -1.8px; }.hero p { font-size: 12px; }.control-deck { margin: -12px 9px 12px; grid-template-columns: 1fr; }.product-switch { grid-column: auto; grid-template-columns: 1fr 1fr; }.download-menu { width: 100%; }.download-options { right: auto; left: 0; width: min(285px,calc(100vw - 54px)); }.scope-strip { grid-template-columns: 1fr; }.scope-strip div:nth-child(2),.scope-strip div:nth-child(3) { display: none; }.wow-heading { flex-direction: column; }.wow-status { align-self: flex-start; }.wow-summary { grid-template-columns: 1fr; }.kpi-grid { grid-template-columns: 1fr 1fr; }.kpi { min-height: 115px; padding: 16px; }.hero-kpi { grid-column: 1 / -1; }.insight-grid,.lens-kpis,.branch-analysis-grid,.people-kpis,.people-controls,.analysis-grid,.focus-device-kpis,.indy-key-grid,.mongkol-kpis,.mongkol-indy-summary { grid-template-columns: 1fr; }.people-distribution { grid-template-columns: repeat(3,1fr); }.insight.major { grid-column: auto; }.panel,.mission-card { padding: 17px; }.branch-summary { align-items: flex-start; flex-direction: column; }.branch-summary p { text-align: left; }.branch-action { grid-template-columns: 1fr; gap: 5px; }.section-head > b { display: none; }.table-actions { width: 100%; align-items: flex-end; flex-direction: column; }.daily-chart { overflow-x: auto; grid-template-columns: repeat(31,18px); }.rank-list,.no-sales-groups,.management-actions > div { grid-template-columns: 1fr; }.no-sales-focus,.no-sales-title,.analysis-heading,.indy-key-heading,.mongkol-heading { align-items: flex-start; flex-direction: column; }.no-sales-focus > b { align-self: stretch; text-align: center; }.analysis-grid article { min-height: 0; }.management-actions { grid-template-columns: 1fr; }.focus-target-rule { align-items: flex-start; flex-direction: column; }.focus-target-rule span { padding: 0; border: 0; }.rank-row:nth-last-child(-n+2) { border-bottom-color: #edf1f5; }.rank-row:last-child { border-bottom-color: transparent; }.method-note { grid-template-columns: 1fr; }footer { flex-direction: column; }.mongkol-page { width: min(100% - 12px,1500px); }.mongkol-panel { padding: 16px; }.mongkol-actions { width: 100%; justify-content: flex-start; }.mongkol-toolbar { align-items: flex-start; flex-wrap: wrap; }.mongkol-toolbar > small { width: 100%; }.mongkol-indy-directory { padding: 12px; }.mongkol-indy-directory-controls { flex-direction: column; }.mongkol-indy-directory-controls label { width: 100%; }.mongkol-nav-link b { display: none; }
 }
 
+
+/* All Product overview (#/overview) */
+.ov-page{max-width:1280px;margin:0 auto;padding:16px;color:#0b1f3a}
+.ov-hero{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0b1f3a;color:#fff;border-radius:16px;padding:18px 22px}
+.ov-hero span{font-size:12px;letter-spacing:.08em;color:#9fc3ff}.ov-hero h1{margin:2px 0;font-size:26px}.ov-hero p{margin:0;color:#cbd8ee}
+.ov-hero a{color:#0b1f3a;background:#fff;border-radius:10px;padding:8px 14px;text-decoration:none;font-weight:700}
+.ov-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:14px 0}
+.ov-bar label{display:flex;flex-direction:column;font-size:12px;gap:4px;color:#51627d}
+.ov-bar select,.ov-bar input{min-height:38px;border:1px solid #cfd9e8;border-radius:9px;padding:6px 10px;background:#fff;color:#0b1f3a;max-width:100%}
+.ov-tabs{display:flex;background:#e6edf7;border-radius:11px;padding:3px}
+.ov-tabs button{border:0;background:none;color:#0b1f3a;padding:8px 22px;border-radius:9px;font-weight:700;cursor:pointer}
+.ov-tabs button[aria-selected="true"]{background:#0b1f3a;color:#fff}
+.ov-asof{margin-left:auto;color:#51627d}
+.ov-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.ov-card{background:#fff;border:1px solid #dde5f0;border-top:5px solid;border-radius:14px;padding:14px}
+.ov-card header{display:flex;justify-content:space-between;align-items:center}.ov-card h2{margin:0;font-size:19px}
+.ov-pill{border-radius:999px;padding:4px 12px;font-weight:800;font-size:18px}
+.ov-meter{height:8px;background:#edf1f7;border-radius:99px;margin:10px 0;overflow:hidden}.ov-meter i{display:block;height:100%}
+.ov-card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}.ov-card dt{font-size:11px;color:#6b7a93}.ov-card dd{margin:0;font-weight:700}
+.ov-good{background:#dcfce7;color:#14532d}.ov-watch{background:#fef3c7;color:#78350f}.ov-risk{background:#fee2e2;color:#7f1d1d}.ov-na{background:#f4f6fa;color:#6b7a93}
+.ov-up{color:#15803d}.ov-down{color:#b91c1c}
+.ov-insight{background:#fff;border:1px solid #dde5f0;border-radius:12px;padding:12px 14px}
+.ov-table-wrap{overflow:auto;max-height:75vh;background:#fff;border:1px solid #dde5f0;border-radius:14px}
+.ov-table{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:13px}
+.ov-table th,.ov-table td{padding:7px 9px;border-bottom:1px solid #e7edf6;text-align:right;white-space:nowrap}
+.ov-table thead th{position:sticky;top:0;background:#0b1f3a;color:#fff;z-index:2}
+.ov-table thead button{background:none;border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.ov-table tbody th,.ov-table thead th:nth-child(2){text-align:left}
+.ov-table tbody th{position:sticky;left:0;background:#fff;z-index:1;white-space:normal;min-width:150px}
+.ov-table small{display:block;font-weight:400;font-size:10.5px;opacity:.75}
+.ov-nosale{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.ov-nosale div{display:flex;flex-direction:column;background:#fff;border:1px solid #dde5f0;border-top:4px solid;border-radius:10px;padding:8px 10px;font-size:13px}
+.ov-empty{text-align:center;padding:20px}footer.ov-note{display:block;font-size:12px;color:#6b7a93;margin-top:12px}
+@media(max-width:600px){.ov-page{padding:8px}.ov-asof{margin-left:0;width:100%}.ov-cards{grid-template-columns:1fr}.ov-table tbody th{min-width:120px}}
+.ov-table td:last-child strong{display:inline}
