@@ -9,8 +9,8 @@ const PRODUCT_KEY: Record<string, OverviewProduct> = {
   Postpay: "POST", TrueOnline: "TOL", Device: "DEVICE", GIA: "GIA", Prepay: "PRE", PRE: "PRE", TVS: "TVS",
 };
 
-/** [shop, product, unit, target, mtd, runrate, previousActual] */
-export type ShopRow = [string, OverviewProduct, Unit, number, number, number, number];
+/** [shop, product, unit, target, mtd, runrate, previousActual, daily] */
+export type ShopRow = [string, OverviewProduct, Unit, number, number, number, number, number[]];
 export type ShopMonth = { asOf: string; days: number; rows: ShopRow[] };
 export type ShopData = Record<string, ShopMonth>;
 
@@ -48,15 +48,15 @@ export function shopDataFromCsv(csv: string): ShopData {
     const asOf = date ? `${date[3]}-${date[2].padStart(2, "0")}-${date[1].padStart(2, "0")}` : (row[col.AsOf] ?? "").trim();
     if (!product || m < 0 || !asOf) continue;
     const key = `${year}-${String(m + 1).padStart(2, "0")}`;
-    // PRE และ TVS เริ่มเก็บตั้งแต่ พ.ย. 2026
-    if (key < "2026-11") continue;
+    // ต.ค. เก็บไว้เป็นฐาน WoW ของต้น พ.ย. (หน้าเว็บให้เลือกตั้งแต่ พ.ย.)
+    if (key < "2026-10") continue;
     const days = num(row[col.DaysInMonth]) || 30;
     const month = (out[key] ??= { asOf, days, rows: [] });
     if (asOf > month.asOf) month.asOf = asOf;
-    let mtd = 0;
-    for (let d = 0; d < days; d += 1) mtd += num(row[col.Day01 + d]);
+    const daily = Array.from({ length: days }, (_, d) => num(row[col.Day01 + d]));
+    const mtd = daily.reduce((sum, value) => sum + value, 0);
     month.rows.push([row[col.BranchName].trim(), product, row[col.Unit].trim().toUpperCase() === "QTY" ? "qty" : "amt",
-      num(row[col.Target]), mtd, num(row[col.Runrate]), num(row[col.PreviousActual])]);
+      num(row[col.Target]), mtd, num(row[col.Runrate]), num(row[col.PreviousActual]), daily]);
   }
   if (!Object.keys(out).length) throw new Error("Google Sheet has no overview rows");
   return out;

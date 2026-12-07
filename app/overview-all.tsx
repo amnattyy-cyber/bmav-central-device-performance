@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import shopJson from "./overview-shop.json";
 import indyJson from "./overview-indy.json";
+import { addDays, formatWowRange, getWowWindow, WOW_WEEKS } from "./wow";
 import { loadShopData, OVERVIEW_PRODUCTS as PRODUCTS, type OverviewProduct, type ShopData, type Unit } from "./overview-data";
 
 type Person = { name: string; shop: string; position: string; v: Record<OverviewProduct, number[]> };
@@ -21,17 +22,35 @@ const tone = (n: number | null) => n === null ? "na" : n >= 1 ? "good" : n >= 0.
 const short = (s: string) => s.replace(/^True Shop (Station |at )?/, "");
 const dateText = (iso: string) => new Date(`${iso}T00:00:00+07:00`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 
-type Total = { target: number; mtd: number; rr: number; prev: number };
-const empty = (): Total => ({ target: 0, mtd: 0, rr: 0, prev: 0 });
+type Total = { target: number; mtd: number; rr: number; prev: number; week: number; base: number; weekMissing: boolean };
+const empty = (): Total => ({ target: 0, mtd: 0, rr: 0, prev: 0, week: 0, base: 0, weekMissing: false });
+const mom = (t: Total) => t.prev > 0 ? t.rr / t.prev - 1 : null;
+const wow = (t: Total) => !t.weekMissing && t.base > 0 ? t.week / t.base - 1 : null;
+
+type Metric = "ach" | "actual" | "rr" | "mom" | "wow";
+const METRICS: [Metric, string][] = [["ach", "%Achieve"], ["actual", "Actual"], ["rr", "Run Rate"], ["mom", "MoM"], ["wow", "WoW"]];
+const metricValue = (m: Metric, t: Total) => m === "ach" ? ach(t) : m === "actual" ? t.mtd : m === "rr" ? t.rr : m === "mom" ? mom(t) : wow(t);
+const metricText = (m: Metric, t: Total) => m === "ach" ? pct(ach(t)) : m === "actual" ? fmt(t.mtd) : m === "rr" ? fmt(t.rr) : signed(metricValue(m, t));
+const metricTone = (m: Metric, t: Total) => {
+  if (m !== "mom" && m !== "wow") return tone(ach(t));
+  const v = metricValue(m, t);
+  return v === null ? "na" : v >= 0 ? "good" : "risk";
+};
+function metricNote(m: Metric, t: Total) {
+  if (m === "mom") return t.prev > 0 ? `RR ${fmt(t.rr)} / ก่อน ${fmt(t.prev)}` : "ไม่มีฐาน";
+  if (m === "wow") return wow(t) === null && (t.weekMissing || !t.base) ? "ไม่มีฐาน" : `${fmt(t.week)} / ก่อน ${fmt(t.base)}`;
+  if (!t.target) return "ไม่มีเป้า";
+  return m === "ach" ? `${fmt(t.mtd)} / ${fmt(t.target)}` : `${pct(ach(t))} ของ ${fmt(t.target)}`;
+}
 const ach = (t?: Total) => t && t.target > 0 ? t.rr / t.target : null;
 
 type SortKey = OverviewProduct | "name" | "pass";
 type Line = { key: string; name: string; sub: string; cells: Record<OverviewProduct, Total>; pass: number };
 const passCount = (cells: Record<OverviewProduct, Total>) => PRODUCTS.filter((p) => (ach(cells[p]) ?? 0) >= 1).length;
 
-function Matrix({ lines, head }: { lines: Line[]; head: string }) {
+function Matrix({ lines, head, metric }: { lines: Line[]; head: string; metric: Metric }) {
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "pass", dir: -1 });
-  const value = (l: Line, k: SortKey) => k === "pass" ? l.pass : k === "name" ? 0 : ach(l.cells[k]) ?? -1;
+  const value = (l: Line, k: SortKey) => k === "pass" ? l.pass : k === "name" ? 0 : metricValue(metric, l.cells[k]) ?? -Number.MAX_VALUE;
   const sorted = [...lines].sort((a, b) => sort.dir * (sort.key === "name" ? a.name.localeCompare(b.name, "th") : value(a, sort.key) - value(b, sort.key))
     || a.name.localeCompare(b.name, "th"));
   const th = (key: SortKey, label: string) => <th key={key} aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
@@ -44,9 +63,8 @@ function Matrix({ lines, head }: { lines: Line[]; head: string }) {
       <th scope="row">{l.name}{l.sub && <small>{l.sub}</small>}</th>
       {PRODUCTS.map((p) => {
         const c = l.cells[p];
-        const a = ach(c);
-        return <td key={p} className={`ov-${tone(a)}`} title={`${LABEL[p]} • Target ${fmt(c.target)} • MTD ${fmt(c.mtd)} • RR ${fmt(c.rr)}`}>
-          <strong>{pct(a)}</strong><small>{a === null ? (c.mtd > 0 ? `${fmt(c.mtd)} (ไม่มีเป้า)` : "ไม่มีเป้า") : `${fmt(c.mtd)} / ${fmt(c.target)}`}</small></td>;
+        return <td key={p} className={`ov-${metricTone(metric, c)}`} title={`${LABEL[p]} • Target ${fmt(c.target)} • Actual ${fmt(c.mtd)} • RR ${fmt(c.rr)}`}>
+          <strong>{metricText(metric, c)}</strong><small>{metricNote(metric, c)}</small></td>;
       })}
       <td><strong>{l.pass}</strong>/{PRODUCTS.filter((p) => l.cells[p].target > 0).length}</td>
     </tr>)}</tbody>
@@ -62,6 +80,8 @@ export default function OverviewAll() {
   const [shop, setShop] = useState("");
   const [position, setPosition] = useState("");
   const [search, setSearch] = useState("");
+  const [metric, setMetric] = useState<Metric>("ach");
+  const [weekId, setWeekId] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -74,32 +94,55 @@ export default function OverviewAll() {
     return () => { controller.abort(); window.clearInterval(timer); };
   }, []);
 
-  const months = Object.keys(data).sort();
+  const months = Object.keys(data).filter((m) => m >= "2026-11").sort();
   const monthKey = months.includes(picked) ? picked : months[months.length - 1];
   const month = data[monthKey];
   const asOfDay = Number(month.asOf.slice(-2));
   const daysLeft = Math.max(0, month.days - asOfDay);
   const people = indy[monthKey];
+  const weeks = WOW_WEEKS.filter((w) => w.end >= `${monthKey}-01` && w.start <= month.asOf);
+  // ค่าเริ่มต้น = สัปดาห์ล่าสุดที่ข้อมูลครบ 7 วัน
+  const week = weeks.find((w) => w.id === weekId) ?? [...weeks].reverse().find((w) => w.end <= month.asOf) ?? weeks[weeks.length - 1];
 
   const { area, shopLines } = useMemo(() => {
     const blank = () => Object.fromEntries(PRODUCTS.map((p) => [p, empty()])) as Record<OverviewProduct, Total>;
     const areaTotal = blank();
     const shops = new Map<string, Record<OverviewProduct, Total>>();
+    const history = new Map<string, number>();
+    for (const [key, m] of Object.entries(data))
+      for (const [name, p, unit, , , , , daily] of m.rows)
+        daily.forEach((value, d) => { const date = `${key}-${String(d + 1).padStart(2, "0")}`; if (date <= m.asOf) history.set(`${name}|${p}|${unit}|${date}`, value); });
+    const window = week ? getWowWindow(week, month.asOf) : null;
+    const period = (id: string, start: string) => {
+      let total = 0, missing = !window?.usedDays;
+      for (let d = 0; d < (window?.usedDays ?? 0); d += 1) {
+        const value = history.get(`${id}|${addDays(start, d)}`);
+        if (value === undefined) missing = true; else total += value;
+      }
+      return { total, missing };
+    };
     for (const [name, p, unit, target, mtd, rr, prev] of month.rows) {
       if (unit !== unitOf(mode, p)) continue;
       if (!shops.has(name)) shops.set(name, blank());
-      for (const t of [areaTotal[p], shops.get(name)![p]]) { t.target += target; t.mtd += mtd; t.rr += rr; t.prev += prev; }
+      const current = period(`${name}|${p}|${unit}`, window?.currentStart ?? "");
+      const base = period(`${name}|${p}|${unit}`, window?.baseStart ?? "");
+      for (const t of [areaTotal[p], shops.get(name)![p]]) {
+        t.target += target; t.mtd += mtd; t.rr += rr; t.prev += prev;
+        t.week += current.total; t.base += base.total; t.weekMissing ||= current.missing || base.missing;
+      }
     }
     return { area: areaTotal, shopLines: [...shops].map(([name, cells]) => ({ key: name, name: short(name), sub: "", cells, pass: passCount(cells) })) };
-  }, [month, mode]);
+  }, [data, month, mode, week]);
 
+  const previousKey = new Date(Date.UTC(Number(monthKey?.slice(0, 4)), Number(monthKey?.slice(5)) - 2, 1)).toISOString().slice(0, 7);
   const indyLines = useMemo(() => (people?.people ?? []).map((person, i) => {
+    const before = indy[previousKey]?.people.find((x) => x.name === person.name);
     const cells = Object.fromEntries(PRODUCTS.map((p) => {
       const o = unitOf(mode, p) === "qty" ? 0 : 3;
-      return [p, { target: person.v[p][o], mtd: person.v[p][o + 1], rr: person.v[p][o + 2], prev: 0 }];
+      return [p, { ...empty(), target: person.v[p][o], mtd: person.v[p][o + 1], rr: person.v[p][o + 2], prev: before?.v[p][o + 1] ?? 0, weekMissing: true }];
     })) as Record<OverviewProduct, Total>;
     return { key: `${i}`, name: person.name, sub: `${short(person.shop)} • ${person.position}`, cells, pass: passCount(cells), shop: person.shop, position: person.position };
-  }), [people, mode]);
+  }), [people, previousKey, mode]);
 
   const shops = [...new Set(indyLines.map((l) => l.shop))].sort();
   const positions = [...new Set(indyLines.map((l) => l.position))].sort();
@@ -122,6 +165,10 @@ export default function OverviewAll() {
         {months.map((m) => <option key={m} value={m}>{new Date(`${m}-01T00:00:00+07:00`).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</option>)}</select></label>
       <label>หน่วย<select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
         <option value="std">มาตรฐาน (TOL = Qty, อื่นๆ = บาท)</option><option value="amt">Net Amount ทั้งหมด</option><option value="qty">Qty ทั้งหมด</option></select></label>
+      <label>มุมมอง<select value={metric} onChange={(e) => setMetric(e.target.value as Metric)}>
+        {METRICS.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
+      {metric === "wow" && view !== "indy" && week && <label>Week<select value={week.id} onChange={(e) => setWeekId(e.target.value)}>
+        {weeks.map((w) => <option key={w.id} value={w.id}>{w.label} • {formatWowRange(w.start, w.end)}{w.end > month.asOf ? " (ยังไม่ครบ)" : ""}</option>)}</select></label>}
       <small className="ov-asof">{view === "indy"
         ? (people ? `ข้อมูลรายคนถึง ${dateText(people.asOf)} • PDT By Indy` : "")
         : `ข้อมูลถึง ${dateText(month.asOf)} • ${live ? "Google Sheet Live" : "ข้อมูลสำรอง"}`}</small>
@@ -131,15 +178,17 @@ export default function OverviewAll() {
       <section className="ov-cards">{PRODUCTS.map((p) => {
         const t = area[p];
         const a = ach(t);
-        const mom = t.prev > 0 ? t.rr / t.prev - 1 : null;
+        const change = mom(t), weekly = wow(t);
         return <article key={p} className="ov-card" style={{ borderTopColor: COLOR[p] }}>
-          <header><h2>{LABEL[p]}</h2><span className={`ov-pill ov-${tone(a)}`}>{pct(a)}</span></header>
+          <header><h2>{LABEL[p]}</h2><span className={`ov-pill ov-${metricTone(metric, t)}`}>{metricText(metric, t)}</span></header>
           <div className="ov-meter"><i style={{ width: `${Math.min((a ?? 0) * 100, 100)}%`, background: COLOR[p] }} /></div>
           <dl>
             <div><dt>Target ({unitText(p)})</dt><dd>{fmt(t.target)}</dd></div>
             <div><dt>Actual MTD</dt><dd>{fmt(t.mtd)}</dd></div>
             <div><dt>Run Rate</dt><dd>{fmt(t.rr)}</dd></div>
-            <div><dt>MoM</dt><dd className={mom === null ? "" : mom >= 0 ? "ov-up" : "ov-down"}>{signed(mom)}</dd></div>
+            <div><dt>%Achieve</dt><dd>{pct(a)}</dd></div>
+            <div><dt>MoM</dt><dd className={change === null ? "" : change >= 0 ? "ov-up" : "ov-down"}>{signed(change)}</dd></div>
+            <div><dt>WoW {week?.id}</dt><dd className={weekly === null ? "" : weekly >= 0 ? "ov-up" : "ov-down"}>{signed(weekly)}</dd></div>
             <div><dt>Gap ถึงเป้า</dt><dd>{fmt(Math.max(0, t.target - t.mtd))}</dd></div>
             <div><dt>{daysLeft ? "ต้องทำ/วัน" : "วันคงเหลือ"}</dt><dd>{daysLeft ? fmt(Math.max(0, t.target - t.mtd) / daysLeft) : "0"}</dd></div>
           </dl>
@@ -148,7 +197,7 @@ export default function OverviewAll() {
       {!!ranked.length && <p className="ov-insight">เรียงตาม %RR เทียบเป้า: {ranked.map((p) => `${LABEL[p]} ${pct(ach(area[p]))}`).join(" › ")}</p>}
     </>}
 
-    {view === "shop" && <Matrix lines={shopLines} head="สาขา" />}
+    {view === "shop" && <Matrix lines={shopLines} head="สาขา" metric={metric} />}
 
     {view === "indy" && <>
       <section className="ov-bar">
@@ -163,11 +212,12 @@ export default function OverviewAll() {
           <span>ผ่านเป้า {withTarget.filter((l) => ach(l.cells[p])! >= 1).length}/{withTarget.length}</span>
           <span className="ov-down">No Sales {withTarget.filter((l) => l.cells[p].mtd === 0).length}</span></div>;
       })}</section>
-      <Matrix lines={filtered} head="พนักงาน" />
+      {metric === "wow" && <p className="ov-insight">มุม Indy ยังดู WoW ไม่ได้ เพราะข้อมูลรายคนเป็นยอดรวมรายเดือน ไม่มียอดรายวัน</p>}
+      <Matrix lines={filtered} head="พนักงาน" metric={metric} />
     </>}
 
     <footer className="ov-note">
-      <p>% = Run Rate ÷ Target (เขียว ≥100%, เหลือง 85–99.9%, แดง &lt;85%) • ตัวเลขเล็กในตาราง = Actual MTD / Target</p>
+      <p>% = Run Rate ÷ Target (เขียว ≥100%, เหลือง 85–99.9%, แดง &lt;85%) • MoM = Run Rate เทียบ Actual เดือนก่อน • WoW = สัปดาห์ที่เลือกเทียบสัปดาห์ก่อน จำนวนวันเท่ากัน{week ? ` (${week.label} • ${formatWowRange(week.start, week.end)})` : ""}</p>
       <p>Area/Shop ใช้เป้าร้านจาก Google Sheet ส่วน Indy ใช้เป้ารายคน (Individual Target) ผลรวมจึงไม่เท่ากัน • TVS นับยอดขายเฉพาะ TVS NOW ในข้อมูลรายคน เทียบเป้า TVS</p>
     </footer>
   </main>;
