@@ -2,9 +2,9 @@
 dash.calc('en_people', {
   inputs: ['entry_people', 'entry_models'],
   title: 'Entry Model รายคน',
-  description: 'ยอด Entry 9 รุ่น และ POP (TECNO POP 20C) ต่อคน เทียบ KPI 8 และ 3 เครื่องต่อคน · สถานะ: ทำได้แล้ว / ตาม pace (RR ถึง KPI) / ยังต่ำ / ยังไม่ขาย',
+  description: 'ยอด Entry 9 รุ่น และ POP (TECNO POP 20C) ต่อคน เทียบ KPI 9 และ 3 เครื่องต่อคน · สถานะ: ทำได้แล้ว / ตาม pace (RR ถึง KPI) / ยังต่ำ / ยังไม่ขาย',
   fn: (entry_people, entry_models) => {
-    const KPI_ENTRY = 8, KPI_FOCUS = 3;
+    const KPI_ENTRY = 9, KPI_FOCUS = 3;
     const ent = entry_models.filter((m) => m.group === 'Entry').map((m) => m.code);
     const foc = entry_models.filter((m) => m.group === 'Focus').map((m) => m.code);
     const st = (q, r, k) => q >= k ? 'done' : r >= k ? 'pace' : q > 0 ? 'low' : 'zero';
@@ -24,9 +24,9 @@ dash.calc('en_people', {
 dash.calc('en_area', {
   inputs: ['en_people'],
   title: 'Entry Model ราย Area',
-  description: 'รวมต่อ Area (และรวม 15 Area) × Type Indy: ยอด MTD, RR, KPI (คน × 8 / คน × 3), %ACH และจำนวนคนตามสถานะ',
+  description: 'รวมต่อ Area (และรวม 15 Area) × Type Indy: ยอด MTD, RR, KPI (คน × 9 / คน × 3), %ACH และจำนวนคนตามสถานะ',
   fn: (en_people) => {
-    const KPI_ENTRY = 8, KPI_FOCUS = 3;
+    const KPI_ENTRY = 9, KPI_FOCUS = 3;
     const acc = new Map();
     for (const r of en_people) for (const a of ['All', r.area]) for (const p of ['All', r.position]) {
       const k = a + '|' + p;
@@ -52,7 +52,7 @@ dash.calc('en_shop', {
   title: 'Entry Model รายร้าน',
   description: 'รวมต่อร้าน × Type Indy: ยอด MTD, RR, KPI, %ACH, จำนวนคนตามสถานะ และจำนวนรุ่น Entry ที่ร้านขายได้',
   fn: (en_people, entry_models) => {
-    const KPI_ENTRY = 8, KPI_FOCUS = 3;
+    const KPI_ENTRY = 9, KPI_FOCUS = 3;
     const ent = entry_models.filter((m) => m.group === 'Entry').map((m) => m.code);
     const acc = new Map();
     for (const r of en_people) for (const p of ['All', r.position]) {
@@ -134,7 +134,7 @@ dash.calc('en_total', {
 });
 
 window.EN = {
-  KPI_ENTRY: 8, KPI_FOCUS: 3,
+  KPI_ENTRY: 9, KPI_FOCUS: 3,
   HOME: 'BMA V - Central',
   area: () => dash.params().eArea || 'BMA V - Central',
   pos: () => dash.params().ePos || 'All',
