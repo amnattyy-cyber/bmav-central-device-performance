@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { toBlob } from "html-to-image";
 import shopJson from "./overview-shop.json";
 import indyJson from "./overview-indy.json";
 import { addDays, formatWowRange, getWowWindow, WOW_WEEKS } from "./wow";
@@ -16,6 +17,9 @@ type Mode = "std" | Unit;
 const unitOf = (mode: Mode, p: OverviewProduct): Unit => mode === "std" ? (p === "TOL" ? "qty" : "amt") : mode;
 
 const fmt = (n: number) => new Intl.NumberFormat("th-TH", { maximumFractionDigits: 0 }).format(n);
+const compact = (n: number) => new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+// จอแคบแสดงเลขย่อ (K/M) เพื่อให้ตารางพอดีหน้า
+const Num = ({ n }: { n: number }) => <><span className="ov-full">{fmt(n)}</span><span className="ov-short">{compact(n)}</span></>;
 const pct = (n: number | null) => n === null ? "—" : `${(n * 100).toFixed(1)}%`;
 const signed = (n: number | null) => n === null ? "—" : `${n >= 0 ? "+" : ""}${(n * 100).toFixed(1)}%`;
 const tone = (n: number | null) => n === null ? "na" : n >= 1 ? "good" : n >= 0.85 ? "watch" : "risk";
@@ -64,7 +68,7 @@ function Matrix({ lines, head, metric }: { lines: Line[]; head: string; metric: 
       {PRODUCTS.map((p) => {
         const c = l.cells[p];
         return <td key={p} className={`ov-${metricTone(metric, c)}`} title={`${LABEL[p]} • Target ${fmt(c.target)} • Actual ${fmt(c.mtd)} • RR ${fmt(c.rr)}`}>
-          <strong>{metricText(metric, c)}</strong><small>{metricNote(metric, c)}</small></td>;
+          <strong>{metric === "actual" || metric === "rr" ? <Num n={metric === "actual" ? c.mtd : c.rr} /> : metricText(metric, c)}</strong><small>{metricNote(metric, c)}</small></td>;
       })}
       <td><strong>{l.pass}</strong>/{PRODUCTS.filter((p) => l.cells[p].target > 0).length}</td>
     </tr>)}</tbody>
@@ -76,9 +80,9 @@ type DetailRow = { key: string; label: React.ReactNode; total: Total };
 
 function Detail({ head, rows, footer }: { head: string; rows: DetailRow[]; footer?: Total }) {
   const cells = (t: Total) => <>
-    <td>{t.target ? fmt(t.target) : "—"}</td><td>{fmt(t.mtd)}</td><td>{fmt(t.rr)}</td>
+    <td>{t.target ? <Num n={t.target} /> : "—"}</td><td><Num n={t.mtd} /></td><td><Num n={t.rr} /></td>
     <td className={`ov-${tone(ach(t))}`}><strong>{pct(ach(t))}</strong></td>
-    <td>{t.target ? fmt(Math.max(0, t.target - t.mtd)) : "—"}</td>
+    <td>{t.target ? <Num n={Math.max(0, t.target - t.mtd)} /> : "—"}</td>
     <td className={changeClass(mom(t))}>{signed(mom(t))}</td>
     <td className={changeClass(wow(t))}>{signed(wow(t))}</td>
   </>;
@@ -102,6 +106,8 @@ export default function OverviewAll() {
   const [weekId, setWeekId] = useState("");
   const [focus, setFocus] = useState<OverviewProduct>("POST");
   const [shopPick, setShopPick] = useState("");
+  const page = useRef<HTMLElement>(null);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -113,6 +119,35 @@ export default function OverviewAll() {
     const timer = window.setInterval(sync, 5 * 60 * 1000);
     return () => { controller.abort(); window.clearInterval(timer); };
   }, []);
+
+  const capture = async () => {
+    const node = page.current;
+    if (!node) return;
+    setSaving(true);
+    // จัดหน้าเป็นความกว้างจอคอมก่อนถ่าย ภาพจึงคมและอ่านง่ายแม้กดจากมือถือ
+    node.classList.add("ov-capturing");
+    try {
+      await new Promise((resolve) => window.setTimeout(resolve, 150));
+      await document.fonts.ready;
+      const height = node.scrollHeight;
+      const blob = await toBlob(node, {
+        width: 1280, height, pixelRatio: Math.min(2, 14000 / height), backgroundColor: "#f3f6fb",
+        style: { margin: "0" }, filter: (el) => !(el instanceof HTMLElement && el.dataset.noCapture !== undefined),
+      });
+      if (!blob) throw new Error("empty image");
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `BMAV-All-Product-${view}-${view === "indy" ? people?.asOf : month.asOf}.png`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+    } catch (error) {
+      console.error(error);
+      window.alert("บันทึกภาพไม่สำเร็จ ลองกรองข้อมูลให้สั้นลงแล้วกดใหม่");
+    } finally {
+      node.classList.remove("ov-capturing");
+      setSaving(false);
+    }
+  };
 
   const months = Object.keys(data).filter((m) => m >= "2026-11").sort();
   const monthKey = months.includes(picked) ? picked : months[months.length - 1];
@@ -175,11 +210,14 @@ export default function OverviewAll() {
   const unitText = (p: OverviewProduct) => unitOf(mode, p) === "qty" ? "Qty" : "บาท";
   const ranked = PRODUCTS.filter((p) => ach(area[p]) !== null).sort((a, b) => ach(area[b])! - ach(area[a])!);
 
-  return <main className="ov-page">
+  return <main className="ov-page" ref={page}>
     <header className="ov-hero">
       <div><span>BMAV-CENTRAL • ALL PRODUCT</span><h1>สรุปภาพรวม Performance</h1>
         <p>Postpay • TOL • Device • GIA • Prepay • TVS — มุม Area / Shop / Indy</p></div>
-      <a href="#/">กลับ Dashboard</a>
+      <div className="ov-actions" data-no-capture>
+        <button type="button" onClick={capture} disabled={saving}>{saving ? "กำลังบันทึก…" : "📷 บันทึกภาพ"}</button>
+        <a href="#/">กลับ Dashboard</a>
+      </div>
     </header>
 
     <section className="ov-bar">
