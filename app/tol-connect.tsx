@@ -84,6 +84,7 @@ export default function TolConnect() {
   const [group, setGroup] = useState("");
   const [shop, setShop] = useState("");
   const [search, setSearch] = useState("");
+  const [funcs, setFuncs] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
   const page = useRef<HTMLElement>(null);
   const key = months.includes(picked) ? picked : months[months.length - 1];
@@ -92,7 +93,9 @@ export default function TolConnect() {
 
   const shopRows = m.shops.filter((s) => inGroup(group, s.name));
   const allPeople = m.people.filter((p) => inGroup(group, p.shop!));
-  const people = allPeople.filter((p) => (!shop || p.shop === shop) && p.name.toLowerCase().includes(search.trim().toLowerCase()));
+  const functions = [...new Set(allPeople.map((p) => p.position!))].sort();
+  const picks = funcs.filter((f) => functions.includes(f));
+  const people = allPeople.filter((p) => (!shop || p.shop === shop) && (!picks.length || picks.includes(p.position!)) && p.name.toLowerCase().includes(search.trim().toLowerCase()));
   const rows = view === "shop" ? shopRows : people;
   const lines: Line[] = rows.map((r, i) => ({ key: `${i}-${r.name}`, name: view === "shop" ? short(r.name) : r.name,
     sub: view === "shop" ? "" : `${short(r.shop!)} • ${r.position}`, t: totalOf(m, [r]) }));
@@ -173,13 +176,19 @@ export default function TolConnect() {
       </>}
       <small className="ov-asof">ข้อมูลถึง {new Date(`${m.asOf}T00:00:00+07:00`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })} • อัปเดตทุกวันประมาณ 10:00 น.</small>
     </section>
+    {view === "indy" && <section className="ov-chips" role="group" aria-label="กรองตาม Function">
+      <span>Function</span>
+      <button type="button" aria-pressed={!picks.length} onClick={() => setFuncs([])}>ทั้งหมด ({allPeople.length})</button>
+      {functions.map((f) => <button key={f} type="button" aria-pressed={picks.includes(f)}
+        onClick={() => setFuncs(picks.includes(f) ? picks.filter((x) => x !== f) : [...picks, f])}>{f} ({allPeople.filter((p) => p.position === f).length})</button>)}
+    </section>}
     <section className="ov-cards" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(320px,100%),1fr))", marginBottom: 12 }}>
       {card(`Connect • ${groupName}`, area.c, area.tc, areaX.cRR, areaX.cAch, areaX.cMom)}
       {card(`Register • ${groupName}`, area.r, area.tr, areaX.rRR, areaX.rAch, areaX.rMom)}
     </section>
     <Table key={view} head={view === "shop" ? "สาขา" : "พนักงาน"} lines={lines} cols={[...connect, ...register]} total={total}
       totalLabel={view === "shop" ? `รวม ${groupName}` : `รวม ${lines.length} คน`} />
-    <Brief title={`${view === "shop" ? "รายสาขา" : "รายคน"} • ${shop && view === "indy" ? short(shop) : groupName}`} data={insight(m, lines, total, view === "shop" ? "สาขา" : "คน")} />
+    <Brief title={`${view === "shop" ? "รายสาขา" : "รายคน"} • ${shop && view === "indy" ? short(shop) : groupName}${view === "indy" && picks.length ? ` • ${picks.join(", ")}` : ""}`} data={insight(m, lines, total, view === "shop" ? "สาขา" : "คน")} />
     <footer className="ov-note">ที่มา: dashboard Performance TrueOnline (kittiphanaum.github.io) เฉพาะ BMA V - Central • %RR = Run Rate ÷ Target (เขียว ≥100%, เหลือง 85–99%, แดง &lt;85%) • MoM = Run Rate เทียบเดือนก่อนเต็มเดือน • Pending = รอติดตั้ง ณ วันที่ข้อมูลล่าสุด • เป้ารายคนรวมกันไม่เท่าเป้ารายร้าน และรายคนไม่มีเป้า Register</footer>
   </main>;
 }
