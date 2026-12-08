@@ -48,6 +48,14 @@ function metricNote(m: Metric, t: Total) {
 }
 const ach = (t?: Total) => t && t.target > 0 ? t.rr / t.target : null;
 
+const GROUPS: Record<string, { label: string; shops: string[] }> = {
+  pornthep: { label: "FRM พรเทพ", shops: [
+    "True Shop Station Lotus's Rama 4", "Kiosk Lotus's Ramindra", "True Shop Fortune Town 1Fl.",
+    "True Shop Supreme Complex (D)", "True Shop Makro Sri Ayutthaya",
+  ] },
+};
+const inGroup = (group: string, shop: string) => !GROUPS[group] || GROUPS[group].shops.includes(shop);
+
 type SortKey = OverviewProduct | "name" | "pass";
 type Line = { key: string; name: string; sub: string; cells: Record<OverviewProduct, Total>; pass: number };
 const passCount = (cells: Record<OverviewProduct, Total>) => PRODUCTS.filter((p) => (ach(cells[p]) ?? 0) >= 1).length;
@@ -78,7 +86,7 @@ function Matrix({ lines, head, metric }: { lines: Line[]; head: string; metric: 
 const changeClass = (v: number | null) => v === null ? "" : v >= 0 ? "ov-up" : "ov-down";
 type DetailRow = { key: string; label: React.ReactNode; total: Total };
 
-function Detail({ head, rows, footer }: { head: string; rows: DetailRow[]; footer?: Total }) {
+function Detail({ head, rows, footer, footerLabel }: { head: string; rows: DetailRow[]; footer?: Total; footerLabel?: string }) {
   const cells = (t: Total) => <>
     <td>{t.target ? <Num n={t.target} /> : "—"}</td><td><Num n={t.mtd} /></td><td><Num n={t.rr} /></td>
     <td className={`ov-${tone(ach(t))}`}><strong>{pct(ach(t))}</strong></td>
@@ -89,7 +97,7 @@ function Detail({ head, rows, footer }: { head: string; rows: DetailRow[]; foote
   return <div className="ov-table-wrap"><table className="ov-table ov-detail">
     <thead><tr><th>#</th><th>{head}</th><th>Target</th><th>Actual</th><th>Run Rate</th><th>%Achieve</th><th>Gap ถึงเป้า</th><th>MoM</th><th>WoW</th></tr></thead>
     <tbody>{rows.map((r, i) => <tr key={r.key}><td>{i + 1}</td><th scope="row">{r.label}</th>{cells(r.total)}</tr>)}</tbody>
-    {footer && <tfoot><tr><td /><th scope="row">รวม Area</th>{cells(footer)}</tr></tfoot>}
+    {footer && <tfoot><tr><td /><th scope="row">{footerLabel}</th>{cells(footer)}</tr></tfoot>}
   </table></div>;
 }
 
@@ -108,6 +116,8 @@ export default function OverviewAll() {
   const [shopPick, setShopPick] = useState("");
   const page = useRef<HTMLElement>(null);
   const [saving, setSaving] = useState(false);
+  const [group, setGroup] = useState("");
+  const groupName = GROUPS[group]?.label ?? "Area";
 
   useEffect(() => {
     const controller = new AbortController();
@@ -137,7 +147,7 @@ export default function OverviewAll() {
       if (!blob) throw new Error("empty image");
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = `BMAV-All-Product-${view}-${view === "indy" ? people?.asOf : month.asOf}.png`;
+      link.download = `BMAV-All-Product-${group ? `${group}-` : ""}${view}-${view === "indy" ? people?.asOf : month.asOf}.png`;
       link.click();
       window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
     } catch (error) {
@@ -177,7 +187,7 @@ export default function OverviewAll() {
       return { total, missing };
     };
     for (const [name, p, unit, target, mtd, rr, prev] of month.rows) {
-      if (unit !== unitOf(mode, p)) continue;
+      if (unit !== unitOf(mode, p) || !inGroup(group, name)) continue;
       if (!shops.has(name)) shops.set(name, blank());
       const current = period(`${name}|${p}|${unit}`, window?.currentStart ?? "");
       const base = period(`${name}|${p}|${unit}`, window?.baseStart ?? "");
@@ -187,17 +197,17 @@ export default function OverviewAll() {
       }
     }
     return { area: areaTotal, shopLines: [...shops].map(([name, cells]) => ({ key: name, name: short(name), sub: "", cells, pass: passCount(cells) })) };
-  }, [data, month, mode, week]);
+  }, [data, month, mode, week, group]);
 
   const previousKey = new Date(Date.UTC(Number(monthKey?.slice(0, 4)), Number(monthKey?.slice(5)) - 2, 1)).toISOString().slice(0, 7);
-  const indyLines = useMemo(() => (people?.people ?? []).map((person, i) => {
+  const indyLines = useMemo(() => (people?.people ?? []).filter((person) => inGroup(group, person.shop)).map((person, i) => {
     const before = indy[previousKey]?.people.find((x) => x.name === person.name);
     const cells = Object.fromEntries(PRODUCTS.map((p) => {
       const o = unitOf(mode, p) === "qty" ? 0 : 3;
       return [p, { ...empty(), target: person.v[p][o], mtd: person.v[p][o + 1], rr: person.v[p][o + 2], prev: before?.v[p][o + 1] ?? 0, weekMissing: true }];
     })) as Record<OverviewProduct, Total>;
     return { key: `${i}`, name: person.name, sub: `${short(person.shop)} • ${person.position}`, cells, pass: passCount(cells), shop: person.shop, position: person.position };
-  }), [people, previousKey, mode]);
+  }), [people, previousKey, mode, group]);
 
   const shops = [...new Set(indyLines.map((l) => l.shop))].sort();
   const positions = [...new Set(indyLines.map((l) => l.position))].sort();
@@ -212,7 +222,7 @@ export default function OverviewAll() {
 
   return <main className="ov-page" ref={page}>
     <header className="ov-hero">
-      <div><span>BMAV-CENTRAL • ALL PRODUCT</span><h1>สรุปภาพรวม Performance</h1>
+      <div><span>BMAV-CENTRAL • ALL PRODUCT</span><h1>สรุปภาพรวม Performance{GROUPS[group] ? ` • ${GROUPS[group].label}` : ""}</h1>
         <p>Postpay • TOL • Device • GIA • Prepay • TVS — มุม Area / Shop / Indy</p></div>
       <div className="ov-actions" data-no-capture>
         <button type="button" onClick={capture} disabled={saving}>{saving ? "กำลังบันทึก…" : "📷 บันทึกภาพ"}</button>
@@ -223,6 +233,9 @@ export default function OverviewAll() {
     <section className="ov-bar">
       <div className="ov-tabs" role="tablist">{([["area", "Area"], ["shop", "Shop"], ["indy", "Indy"]] as const).map(([key, label]) =>
         <button key={key} type="button" role="tab" aria-selected={view === key} onClick={() => setView(key)}>{label}</button>)}</div>
+      <label>กลุ่มสาขา<select className="ov-group" value={group} onChange={(e) => { setGroup(e.target.value); setShop(""); setPosition(""); setShopPick(""); }}>
+        <option value="">ทั้ง Area (ทุกสาขา)</option>
+        {Object.entries(GROUPS).map(([key, g]) => <option key={key} value={key}>{g.label} ({g.shops.length} สาขา)</option>)}</select></label>
       <label>เดือน<select value={monthKey} onChange={(e) => { setPicked(e.target.value); setShop(""); setPosition(""); }}>
         {months.map((m) => <option key={m} value={m}>{new Date(`${m}-01T00:00:00+07:00`).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</option>)}</select></label>
       <label>หน่วย<select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
@@ -260,7 +273,7 @@ export default function OverviewAll() {
       })}</section>
       {!!ranked.length && <p className="ov-insight">เรียงตาม %RR เทียบเป้า: {ranked.map((p) => `${LABEL[p]} ${pct(ach(area[p]))}`).join(" › ")}</p>}
       <h2 className="ov-title" style={{ borderLeftColor: COLOR[focus] }}>{LABEL[focus]} รายสาขา <small>หน่วย {unitText(focus)} • เรียงตาม {METRICS.find(([key]) => key === metric)![1]} • กดชื่อสาขาเพื่อดูทุก Product</small></h2>
-      <Detail head="สาขา" footer={area[focus]} rows={[...shopLines]
+      <Detail head="สาขา" footer={area[focus]} footerLabel={`รวม ${groupName}`} rows={[...shopLines]
         .sort((a, b) => (metricValue(metric, b.cells[focus]) ?? -Number.MAX_VALUE) - (metricValue(metric, a.cells[focus]) ?? -Number.MAX_VALUE) || a.name.localeCompare(b.name, "th"))
         .map((line) => ({ key: line.key, total: line.cells[focus], label: <button type="button" className="ov-link" onClick={() => { setShopPick(line.key); setView("shop"); }}>{line.name}</button> }))} />
     </>}
@@ -269,7 +282,7 @@ export default function OverviewAll() {
       <section className="ov-bar">
         <label className="ov-shop-pick">เลือกสาขา<select value={shopValue} onChange={(e) => setShopPick(e.target.value)}>
           {[...shopLines].sort((a, b) => a.name.localeCompare(b.name, "th")).map((line) => <option key={line.key} value={line.key}>{line.name}</option>)}
-          <option value={ALL_SHOPS}>เปรียบเทียบทุกสาขา</option></select></label>
+          <option value={ALL_SHOPS}>เปรียบเทียบทุกสาขา{GROUPS[group] ? `ของ ${GROUPS[group].label}` : ""}</option></select></label>
         {shopLine && <small className="ov-asof">ผ่านเป้า {shopLine.pass}/{PRODUCTS.filter((p) => shopLine.cells[p].target > 0).length} Product</small>}
       </section>
       {shopLine
