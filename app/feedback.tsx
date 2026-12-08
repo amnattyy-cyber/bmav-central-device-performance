@@ -1,0 +1,206 @@
+"use client";
+
+// หน้า Feedback Postpaid / Feedback TOL สำหรับนำเสนอผู้บริหาร: ยอด 1–7 ธ.ค. 2026 (ภาพนิ่ง ไม่เปลี่ยนตามข้อมูลรายวัน)
+import shopJson from "./overview-shop.json";
+import type { ShopData } from "./overview-data";
+
+type Kind = "POST" | "TOL";
+const shopData = shopJson as unknown as ShopData;
+const DAYS = 7; // ยอดวันที่ 1–7 ธ.ค.
+const fmt = (n: number) => new Intl.NumberFormat("th-TH", { maximumFractionDigits: 0 }).format(n);
+const fmt1 = (n: number) => new Intl.NumberFormat("th-TH", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
+const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
+const short = (s: string) => s.replace(/^True Shop (Station |at )?/, "").replace(/^Kiosk /, "");
+
+// No Sales รายคนต่อร้าน (คนที่มีเป้า) จาก PDT By Indy ณ 7 ธ.ค. 2026: [ยังไม่มียอด, คนที่มีเป้า]
+const NO_SALES: Record<Kind, Record<string, [number, number]>> = {
+  POST: {
+    "True Shop Supreme Complex (D)": [0, 3], "True Shop Central Festival East Ville": [2, 17], "True Shop Central Rama 3": [1, 15],
+    "True Shop Central Rama 9": [0, 6], "True Shop Central Rama 9 4Fl.": [0, 15], "True Shop Central World 4Fl.": [1, 22],
+    "True Shop Emquartier": [0, 14], "True Shop Fortune Town 1Fl.": [0, 4], "Kiosk Lotus's Ramindra": [1, 2],
+    "True Shop Mahboon Krong 4Fl.": [0, 5], "True Shop Makro Sri Ayutthaya": [1, 3], "True Shop Silom Complex": [1, 8],
+    "True Shop Station Lotus's Rama 4": [0, 2], "True Shop Terminal 21": [1, 7], "True Shop at Chamchuri Square 1": [1, 5],
+  },
+  TOL: {
+    "True Shop Supreme Complex (D)": [3, 3], "True Shop Central Festival East Ville": [5, 15], "True Shop Central Rama 3": [7, 13],
+    "True Shop Central Rama 9": [2, 6], "True Shop Central Rama 9 4Fl.": [4, 13], "True Shop Central World 4Fl.": [13, 20],
+    "True Shop Emquartier": [3, 13], "True Shop Fortune Town 1Fl.": [3, 4], "Kiosk Lotus's Ramindra": [2, 2],
+    "True Shop Mahboon Krong 4Fl.": [2, 5], "True Shop Makro Sri Ayutthaya": [3, 3], "True Shop Silom Complex": [5, 8],
+    "True Shop Station Lotus's Rama 4": [2, 2], "True Shop Terminal 21": [2, 7], "True Shop at Chamchuri Square 1": [4, 5],
+  },
+};
+
+type PdtRow = { type: string; people: number; target: number; pdt: number; ach: number; noSales: number; low: number };
+type Content = {
+  title: string; unit: string; unitLong: string; rank: { area: string; areaAvg: string; second: string; third: string; kpi: string };
+  pdtNote: string; pdt: PdtRow[]; pdtRank: string; push: string[]; extra?: { title: string; text: string };
+  causes: { title: string; points: string[] }[]; evidence: string;
+  plan: [string, string, string][]; follow: [string, string, string, string][];
+};
+
+// PDT By Indy ณ 7 ธ.ค. 2026 (เป้ารายคน Individual Target ธ.ค.)
+const CONTENT: Record<Kind, Content> = {
+  POST: {
+    title: "Postpaid (เบอร์รายเดือน)", unit: "บาท", unitLong: "Revenue (Net Amount, บาท)",
+    rank: { area: "66.5%", areaAvg: "80.7%", second: "UPC – Upper North 70.3%", third: "UPC – West 72.9%", kpi: "%RR Achieve" },
+    pdtNote: "PDT = Revenue Run Rate ต่อคน (บาท/คน/เดือน) · %ACH = Run Rate ÷ เป้ารายคน",
+    pdt: [
+      { type: "RR_Multi", people: 62, target: 21853, pdt: 8689, ach: 0.398, noSales: 8, low: 36 },
+      { type: "RR_ITF", people: 21, target: 37419, pdt: 21367, ach: 0.571, noSales: 0, low: 9 },
+      { type: "RR_ITF_Apple", people: 9, target: 43548, pdt: 27036, ach: 0.621, noSales: 0, low: 3 },
+      { type: "Ret_chpn_1", people: 36, target: 15484, pdt: 12086, ach: 0.781, noSales: 1, low: 17 },
+      { type: "BMA V รวม", people: 128, target: 24141, pdt: 13015, ach: 0.539, noSales: 9, low: 65 },
+      { type: "เฉลี่ย 15 Area", people: 1637, target: 20156, pdt: 15628, ach: 0.775, noSales: 250, low: 386 },
+    ],
+    pdtRank: "PDT Revenue 13,015 บาท/คน อันดับ 12 จาก 15 Area · กลุ่ม RR_Multi ฉุดหลัก",
+    push: ["RR_Multi 62 คน PDT 8,689 → 13,000 บาท/คน ภายใน 22 ธ.ค.", "No Sales 9 คน → 0 คน ภายใน 12 ธ.ค.", "ต่ำกว่า 50% ของเป้า 65 คน → ไม่เกิน 40 คน ภายใน 22 ธ.ค."],
+    extra: { title: "เบอร์มงคล", text: "ใช้เป็นตัวเปิดการขายใน Telesales ทุกวัน · ยอดเบอร์มงคล ธ.ค. ยังไม่เข้า จะติดตามรายสาขาเมื่อได้ไฟล์ [ใส่เป้าเบอร์มงคล ธ.ค.]" },
+    causes: [
+      { title: "1 · ลูกค้าและหน้าร้านไม่เอื้อต่อการขาย", points: [
+        "ย่านออฟฟิศ ลูกค้าหยุดเสาร์–อาทิตย์ ยอดวันหยุด (5–6 ธ.ค.) เฉลี่ย 50,492 บาท/วัน เทียบ 54,774 บาท/วันในวันทำงาน",
+        "กลุ่มผู้สูงอายุและผู้ใช้ซิมรายปีมาก",
+        "คิวบริการหลังการขายมากกว่าคิวขาย และพนักงานเสียเวลารับเคสซ่อมค้างของเพื่อน"] },
+      { title: "2 · โปรโมชันและการแข่งขัน", points: [
+        "ระบบล็อกรหัส Convergent เข้มขึ้น ยกเลิกส่วนลด Value Bundle / Convergent 100% และมีเคส BU2 Online Reject",
+        "พนักงานยึดแพ็ก 599 มากกว่า 499",
+        "ลูกค้า Dtac เดิมย้ายออก เพราะโปรเดิมถูกกว่า และคู่แข่งมี Content (Netflix, DramaBox)"] },
+    ],
+    evidence: "RR_Multi ทำได้ 39.8% ของเป้ารายคน และ 7 สาขาต่ำกว่า 50% ส่วนใหญ่เป็นสาขาย่านออฟฟิศ",
+    plan: [
+      ["9 ธ.ค. → ทุกวัน", "Telesales ฐานลูกค้าเดิม: โปร 499–599, เบอร์มงคล, แพ็กหนีน้ำ", "สายโทร/คน/วัน · Revenue ที่ปิดได้"],
+      ["9 ธ.ค. → ทุกสิ้นวัน", "ติดตาม CFR Indy รายคนทุกสิ้นวัน", "No Sales 9 → 0 คน ภายใน 12 ธ.ค."],
+      ["9–22 ธ.ค.", "หัวหน้างานประกบกลุ่ม Bottom และ Multi-skill (คธาวุธ, เศรษฐวุฒิ, วรเมธ) รายวัน", "PDT RR_Multi 8,689 → 13,000 บาท/คน"],
+      ["10 ธ.ค. → ทุกวัน", "ลูกค้า Dtac รายเดือนเดิมที่เปลี่ยนโปรยาก: เสนอ Device Bundle รุ่นเริ่มต้น ร่วมกับ PC ในร้าน (เช่น Samsung)", "ยอด Device Bundle ต่อวัน"],
+    ],
+    follow: [["%RR Revenue", "69.9%", "80%", "90%"], ["No Sales (คน)", "9", "0", "0"], ["PDT RR_Multi (บาท/คน)", "8,689", "11,000", "13,000"], ["เบอร์มงคล", "รอข้อมูล ธ.ค.", "[เป้า]", "[เป้า]"]],
+  },
+  TOL: {
+    title: "TrueOnline (TOL)", unit: "ราย", unitLong: "Qty (ราย)",
+    rank: { area: "65.9%", areaAvg: "91.7%", second: "Lower South 69.1%", third: "BMA II – South West 79.7%", kpi: "%Ach QTY" },
+    pdtNote: "PDT = Run Rate ต่อคน (ราย/คน/เดือน) · %ACH = Run Rate ÷ เป้ารายคน",
+    pdt: [
+      { type: "RR_Multi", people: 62, target: 6.9, pdt: 2.4, ach: 0.343, noSales: 38, low: 0 },
+      { type: "RR_ITF", people: 21, target: 9.0, pdt: 4.2, ach: 0.469, noSales: 9, low: 6 },
+      { type: "Ret_chpn_1", people: 36, target: 7.0, pdt: 4.4, ach: 0.633, noSales: 13, low: 0 },
+      { type: "BMA V รวม", people: 119, target: 7.3, pdt: 3.3, ach: 0.454, noSales: 60, low: 6 },
+      { type: "เฉลี่ย 15 Area", people: 1595, target: 6.5, pdt: 5.0, ach: 0.758, noSales: 647, low: 48 },
+    ],
+    pdtRank: "ครึ่งหนึ่งของทีมยังไม่มียอด TOL · PDT 3.3 ราย/คน อันดับ 13 จาก 15 Area",
+    push: ["No Sales 60 คน → ไม่เกิน 40 คน ภายใน 15 ธ.ค. และไม่เกิน 25 คน ภายใน 22 ธ.ค.", "PDT 3.3 → 5.0 ราย/คน (เท่าค่าเฉลี่ยประเทศ) ภายใน 22 ธ.ค.", "RR_Multi 38 คนที่ยังไม่มียอด ต้องได้ยอดแรกก่อน"],
+    causes: [
+      { title: "1 · ติดตั้งไม่ได้ ลูกค้ายกเลิกไป AIS", points: [
+        "อาคารใหญ่หลายแห่งคู่สายเต็ม (เช่น Emporio)",
+        "การเปลี่ยนเป็นไฟเบอร์ล่าช้า และสายภายในชำรุด (เช่น จามจุรี เรสซิเดนซ์)",
+        "ขั้นตอนผูก Address ID แบบ Manual ใช้เวลานาน"] },
+      { title: "2 · ทักษะและการติดตามของพนักงาน", points: [
+        "ยังหาและตรวจสอบคู่สายหน้าร้านไม่แม่น จึงไม่กล้าเสนอขาย",
+        "ยอดส่งลิงก์ TOL และค่าเฉลี่ย IT Friend ลดลง",
+        "จัดลำดับงานตามคำสั่งที่เปลี่ยนบ่อยไม่ทัน และขาดความต่อเนื่องเมื่อไม่ถึงเป้า"] },
+    ],
+    evidence: "No Sales 60 จาก 119 คน · ยอดวันหยุดเหลือครึ่งเดียว (8 จาก 16 ราย/วัน) · MoM −7.3%",
+    plan: [
+      ["9 ธ.ค. → ทุกวัน", "Telesales ฐานลูกค้าเดิม เสนอโปรใหม่ 579 (เน็ต+กล่องทีวี) และส่งลิงก์ TOL ทุกวัน", "ลิงก์ TOL/คน/วัน · ยอดปิด"],
+      ["9 ธ.ค. → ทุกสิ้นวัน", "ติดตาม CFR Indy รายคน เริ่มจาก RR_Multi 38 คนที่ยังไม่มียอด", "No Sales 60 → ≤40 (15 ธ.ค.) → ≤25 (22 ธ.ค.)"],
+      ["9–13 ธ.ค.", "ประกบ 4 สาขาที่ยังเป็นศูนย์ (Makro Sri Ayutthaya, Lotus’s Rama 4, Lotus’s Ramindra, Supreme Complex) และ Central World ให้ได้ยอดแรก", "ทุกสาขามียอด ≥1 ภายใน 13 ธ.ค."],
+      ["10–11 ธ.ค.", "อบรมพนักงานหน้าสาขาเรื่องตรวจสอบและหาคู่สาย TOL ให้แม่นยำ", "พนักงานผ่านอบรมครบ"],
+      ["12 ธ.ค.", "รวบรวมปัญหาโครงสร้างพื้นฐาน (คู่สายเต็ม, ไฟเบอร์ในอาคาร, ผูก Address ID แบบ Manual) ส่งทีมที่เกี่ยวข้อง", "ส่งรายการอาคาร/เคสครบ"],
+    ],
+    follow: [["%RR (ราย)", "67.2%", "80%", "90%"], ["No Sales (คน)", "60", "≤40", "≤25"], ["PDT (ราย/คน)", "3.3", "4.0", "5.0"]],
+  },
+};
+
+export default function Feedback({ kind }: { kind: Kind }) {
+  const c = CONTENT[kind];
+  const month = shopData["2026-12"];
+  const unit = kind === "TOL" ? "qty" : "amt";
+  const shops = month.rows.filter((r) => r[1] === kind && r[2] === unit).map((r) => {
+    const actual = r[7].slice(0, DAYS).reduce((s, v) => s + (v || 0), 0);
+    const rr = actual / DAYS * month.days;
+    return { name: r[0], target: r[3], actual, rr, ach: r[3] > 0 ? rr / r[3] : 0, prev: r[6], daily: r[7].slice(0, DAYS) };
+  }).sort((a, b) => a.ach - b.ach);
+  const tot = shops.reduce((o, s) => ({ target: o.target + s.target, actual: o.actual + s.actual, rr: o.rr + s.rr, prev: o.prev + s.prev }), { target: 0, actual: 0, rr: 0, prev: 0 });
+  const ach = tot.rr / tot.target, gap = Math.max(0, tot.target - tot.rr);
+  const daysLeft = month.days - DAYS, perDay = tot.actual / DAYS, needDay = (tot.target - tot.actual) / daysLeft;
+  const mom = tot.prev > 0 ? tot.rr / tot.prev - 1 : null;
+  const daily = Array.from({ length: DAYS }, (_, d) => shops.reduce((s, x) => s + (x.daily[d] || 0), 0));
+  const below50 = shops.filter((s) => s.ach < 0.5).length;
+  const n = (v: number) => kind === "TOL" ? fmt1(v) : fmt(v);
+  const other: Kind = kind === "POST" ? "TOL" : "POST";
+
+  return <main className="ov-page fb-page">
+    <header className="ov-hero">
+      <div><span>BMAV-CENTRAL • FEEDBACK • ยอด 1–7 ธ.ค. 2026</span><h1>Feedback {c.title}</h1>
+        <p>ผลงานเทียบเป้า → สาเหตุหลัก → Action พร้อมวันที่ • มุม {c.unitLong}</p></div>
+      <div className="ov-actions">
+        <a href={other === "POST" ? "#/feedback-post" : "#/feedback-tol"}>Feedback {other === "POST" ? "Postpaid" : "TOL"} →</a>
+        <a href="#/">กลับ Dashboard</a>
+      </div>
+    </header>
+
+    <section className="fb-sec">
+      <h2><b>1</b> ผลงานเทียบเป้า</h2>
+      <div className="fb-rank">
+        <div><small>อันดับใน 15 Area ({c.rank.kpi})</small><strong>15 / 15</strong><span>BMA V {c.rank.area} · 15 Area {c.rank.areaAvg}</span></div>
+        <p>Bottom 3: <b>BMA V – Central {c.rank.area}</b> › {c.rank.second} › {c.rank.third}</p>
+      </div>
+      <div className="fb-kpis">
+        <div><small>เป้าเดือน ({c.unit})</small><strong>{fmt(tot.target)}</strong></div>
+        <div><small>ยอดจริง 1–7 ธ.ค.</small><strong>{fmt(tot.actual)}</strong><span>{pct(tot.actual / tot.target)} ของเป้า</span></div>
+        <div className="fb-bad"><small>Run Rate สิ้นเดือน</small><strong>{pct(ach)}</strong><span>{fmt(tot.rr)} {c.unit}</span></div>
+        <div className="fb-bad"><small>Gap ถึงเป้า (RR)</small><strong>{fmt(gap)}</strong><span>{c.unit}</span></div>
+        <div><small>ต้องทำต่อวัน (8–31 ธ.ค.)</small><strong>{fmt(needDay)}</strong><span>ตอนนี้ {fmt(perDay)}/วัน (+{((needDay / perDay - 1) * 100).toFixed(0)}%)</span></div>
+        <div className={mom !== null && mom < 0 ? "fb-bad" : ""}><small>MoM (RR เทียบยอดจริง พ.ย.)</small><strong>{mom === null ? "—" : `${mom >= 0 ? "+" : "−"}${Math.abs(mom * 100).toFixed(1)}%`}</strong><span>ยอดรายวัน: {daily.map((v) => fmt(v)).join(" · ")}</span></div>
+      </div>
+      <h3>รายสาขา · {below50} สาขาต่ำกว่า 50%</h3>
+      <div className="fb-tbox"><table className="fb-table">
+        <thead><tr><th className="l">สาขา</th><th>เป้า ({c.unit})</th><th>ยอด 1–7 ธ.ค.</th><th>Run Rate</th><th>%RR</th><th>No Sales รายคน</th></tr></thead>
+        <tbody>{shops.map((s) => {
+          const ns = NO_SALES[kind][s.name];
+          return <tr key={s.name}><td className="l">{short(s.name)}</td><td>{fmt(s.target)}</td><td>{fmt(s.actual)}</td><td>{fmt(s.rr)}</td>
+            <td className={s.ach < 0.5 ? "fb-r" : s.ach >= 0.9 ? "fb-g" : ""}>{pct(s.ach)}</td>
+            <td className={ns && ns[0] / ns[1] >= 0.5 ? "fb-r" : ""}>{ns ? `${ns[0]} จาก ${ns[1]}` : "—"}</td></tr>;
+        })}</tbody>
+        <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(tot.target)}</td><td>{fmt(tot.actual)}</td><td>{fmt(tot.rr)}</td><td>{pct(ach)}</td><td>{CONTENT[kind].pdt.find((p) => p.type === "BMA V รวม")?.noSales} คน</td></tr></tfoot>
+      </table></div>
+      <p className="fb-src">ที่มา: Google Sheet Dashboard_Data (เป้าร้าน) ยอดวันที่ 1–7 ธ.ค. 2026 · Run Rate = ยอด 7 วัน ÷ 7 × 31 · อันดับ 15 Area จากตาราง Bottom 3 · No Sales จาก PDT By Indy ณ 7 ธ.ค. · สีแดง = ต่ำกว่า 50%</p>
+    </section>
+
+    <section className="fb-sec">
+      <h2><b>2</b> PDT และ No Sales รายคน</h2>
+      <p className="fb-lead">{c.pdtRank}</p>
+      <div className="fb-split">
+        <div className="fb-tbox"><table className="fb-table">
+          <thead><tr><th className="l">Type Indy</th><th>คน</th><th>เป้า/คน</th><th>PDT</th><th>%ACH</th><th>No Sales</th><th>&lt;50%</th></tr></thead>
+          <tbody>{c.pdt.map((r) => <tr key={r.type} className={r.type === "BMA V รวม" ? "fb-me" : r.type.startsWith("เฉลี่ย") ? "fb-avg" : ""}>
+            <td className="l">{r.type}</td><td>{fmt(r.people)}</td><td>{n(r.target)}</td><td className={r.ach < 0.5 ? "fb-r" : ""}>{n(r.pdt)}</td>
+            <td className={r.ach < 0.5 ? "fb-r" : ""}>{pct(r.ach)}</td><td>{fmt(r.noSales)}{kind === "TOL" ? ` (${Math.round(r.noSales / r.people * 100)}%)` : ""}</td><td>{fmt(r.low)}</td></tr>)}</tbody>
+        </table></div>
+        <div className="fb-side">
+          <div className="fb-card"><b>ต้องขยับขึ้น</b><ul>{c.push.map((t) => <li key={t}>{t}</li>)}</ul></div>
+          {c.extra && <div className="fb-card fb-blue"><b>{c.extra.title}</b><p>{c.extra.text}</p></div>}
+        </div>
+      </div>
+      <p className="fb-src">{c.pdtNote} · ที่มา: PDT By Indy (เป้ารายคน Individual Target ธ.ค.) ข้อมูล ณ 7 ธ.ค. 2026 · เป้าที่ “ต้องขยับขึ้น” เป็นค่าที่เสนอ</p>
+    </section>
+
+    <section className="fb-sec">
+      <h2><b>3</b> สาเหตุหลัก</h2>
+      <div className="fb-causes">{c.causes.map((x) => <div key={x.title} className="fb-card"><b>{x.title}</b><ul>{x.points.map((p) => <li key={p}>{p}</li>)}</ul></div>)}</div>
+      <p className="fb-evidence">ผลที่เห็นในตัวเลข: <b>{c.evidence}</b></p>
+    </section>
+
+    <section className="fb-sec">
+      <h2><b>4</b> Action Plan พร้อมวันที่</h2>
+      <div className="fb-tbox"><table className="fb-table fb-plan">
+        <thead><tr><th className="l">วันที่</th><th className="l">Action</th><th className="l">ตัวชี้วัด</th></tr></thead>
+        <tbody>{c.plan.map(([d, a, k]) => <tr key={a}><td className="l fb-date">{d}</td><td className="l">{a}</td><td className="l">{k}</td></tr>)}</tbody>
+      </table></div>
+      <h3>จุดตรวจผล</h3>
+      <div className="fb-tbox"><table className="fb-table">
+        <thead><tr><th className="l">ตัวชี้วัด</th><th>1–7 ธ.ค.</th><th>15 ธ.ค.</th><th>22 ธ.ค.</th></tr></thead>
+        <tbody>{c.follow.map(([k, a, b, d]) => <tr key={k}><td className="l">{k}</td><td className="fb-r">{a}</td><td>{b}</td><td>{d}</td></tr>)}</tbody>
+      </table></div>
+      <p className="fb-src">Action จากการสรุปกับทีมพื้นที่ BMA V · วันที่และเป้าที่ 15 / 22 ธ.ค. เป็นค่าที่เสนอ</p>
+    </section>
+  </main>;
+}

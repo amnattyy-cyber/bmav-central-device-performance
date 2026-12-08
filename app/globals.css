@@ -227,3 +227,40 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .ov-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.ov-chips span{font-size:15px;color:#51627d}
 .ov-chips button{min-height:40px;border:1px solid #cfd9e8;background:#fff;color:#0b1f3a;border-radius:999px;padding:6px 16px;font:700 16px/1.3 inherit;font-family:inherit;cursor:pointer}
 .ov-chips button[aria-pressed="true"]{background:#0b1f3a;border-color:#0b1f3a;color:#fff}
+/* Feedback Postpaid / TOL (นำเสนอผู้บริหาร) */
+.fb-page{display:flex;flex-direction:column;gap:18px}
+.fb-sec{background:#fff;border:1px solid #dde5f0;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.fb-sec h2{margin:0;font-size:24px;display:flex;align-items:center;gap:10px}
+.fb-sec h2 b{display:inline-flex;width:32px;height:32px;border-radius:50%;background:#0b1f3a;color:#fff;align-items:center;justify-content:center;font-size:16px}
+.fb-sec h3{margin:6px 0 0;font-size:19px}
+.fb-rank{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#fff4ee;border:1px solid #f3c6ad;border-radius:14px;padding:14px 18px}
+.fb-rank div{display:flex;flex-direction:column}.fb-rank small{color:#8a4b2a;font-size:14px}.fb-rank strong{font-size:34px;color:#b23a0a;line-height:1.1}.fb-rank span{font-size:15px;color:#5b6475}
+.fb-rank p{margin:0;font-size:17px;flex:1;min-width:16rem}
+.fb-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fb-kpis div{border:1px solid #dde5f0;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.fb-kpis small{font-size:14px;color:#6b7a93}.fb-kpis strong{font-size:28px}.fb-kpis span{font-size:14px;color:#5b6475;overflow-wrap:anywhere}
+.fb-kpis .fb-bad{background:#fff4ee;border-color:#f3c6ad}.fb-kpis .fb-bad strong{color:#b23a0a}
+.fb-tbox{overflow-x:auto}
+.fb-table{width:100%;border-collapse:collapse;font-size:16px}
+.fb-table th{background:#eef3fa;text-align:right;padding:9px 10px;font-size:14px;white-space:normal}
+.fb-table td{text-align:right;padding:8px 10px;border-bottom:1px solid #e6ebf3}
+.fb-table .l{text-align:left}
+.fb-table tfoot th,.fb-table tfoot td{font-weight:800;border-top:2px solid #0b1f3a;background:#eef3fa;text-align:right;padding:9px 10px}
+.fb-table tfoot th.l{text-align:left}
+.fb-r{color:#b23a0a;font-weight:700}.fb-g{color:#1e6b45;font-weight:700}
+.fb-table tr.fb-me td{background:#fff4ee;font-weight:800}.fb-table tr.fb-avg td{color:#5b6475}
+.fb-plan td{vertical-align:top;line-height:1.45}.fb-date{font-weight:800;color:#b23a0a;white-space:nowrap}
+.fb-src{margin:0;font-size:13px;color:#6b7a93}
+.fb-lead{margin:0;font-size:18px;font-weight:700}
+.fb-split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
+.fb-side{display:flex;flex-direction:column;gap:12px}
+.fb-card{border:1px solid #dde5f0;border-left:6px solid #c2410c;border-radius:12px;padding:12px 16px;font-size:16px;line-height:1.5}
+.fb-card b{color:#c2410c;font-size:17px}.fb-card ul{margin:6px 0 0;padding-left:20px}.fb-card p{margin:6px 0 0}
+.fb-card.fb-blue{border-left-color:#2e6db4}.fb-card.fb-blue b{color:#2e6db4}
+.fb-causes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fb-evidence{margin:0;background:#0b1f3a;color:#fff;border-radius:12px;padding:12px 16px;font-size:16px}.fb-evidence b{color:#ffcf9e}
+@container (max-width:900px){.fb-kpis{grid-template-columns:repeat(2,1fr)}.fb-split,.fb-causes{grid-template-columns:1fr}}
+.fb-page .fb-table{min-width:0}
+.fb-page .fb-table th,.fb-page .fb-table td{border-top:0}
+.fb-page .fb-card ul{list-style:disc}
+.fb-page .fb-card b,.fb-page .fb-evidence b{display:inline}
