@@ -10,7 +10,7 @@ import { type Branch, type DashboardData, loadGoogleSheetData, type ProductName 
 import { loadGooglePersonPerformance, PERSON_PERFORMANCE_SHEET_URL, type PersonPerformanceData } from "./google-person-data";
 import { downloadExcelWorkbook, type ExcelSheet } from "./excel-export";
 import { calculateWow, findDefaultWowWeek, formatWowRange, WOW_WEEKS, wowTone } from "./wow";
-import MongkolDashboard from "./mongkol-dashboard";
+// import MongkolDashboard from "./mongkol-dashboard"; // ปิดไว้ก่อน
 
 const ALL_BRANCHES = "ทุกสาขา";
 const ALL_DAYS = "all";
@@ -533,7 +533,7 @@ export default function Home() {
     setCaptureMode((current) => !current);
   };
 
-  if (dashboardRoute === "#/mongkol") return <MongkolDashboard />;
+  // if (dashboardRoute === "#/mongkol") return <MongkolDashboard />; // ปิดไว้ก่อนจนกว่าจะมีข้อมูลใหม่
 
   return (
     <main className={captureMode ? "capture-mode" : ""} style={{ "--product": theme.color, "--product-soft": theme.accent } as React.CSSProperties}>
@@ -564,9 +564,7 @@ export default function Home() {
           <a className="mongkol-nav-link" href="pdt-by-indy/" aria-label="เปิดหน้า PDT By Indy 15 Area และ Device Entry Model">
             <i>PDT</i><span>PDT By Indy 15 Area • Device Entry Model</span><b>เปิดหน้า</b>
           </a>
-          <a className="mongkol-nav-link" href="#/mongkol" aria-label="เปิดหน้า Performance เบอร์มงคล">
-            <i>MNG</i><span>Performance เบอร์มงคล</span><b>เปิดหน้า</b>
-          </a>
+          {/* เบอร์มงคล: ปิดไว้ก่อนจนกว่าจะมีข้อมูลใหม่ (ธ.ค. 2026) — เปิดคืนโดยใส่ลิงก์ href="#/mongkol" กลับมา */}
         </div>
         <label><span>เลือกเดือน</span><select value={monthKey} onChange={(event) => changeMonth(event.target.value)}>
           {monthOptions.map((month) => <option key={month.meta.monthKey ?? month.meta.asOf.slice(0, 7)} value={month.meta.monthKey ?? month.meta.asOf.slice(0, 7)}>{month.meta.month}</option>)}
