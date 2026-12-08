@@ -257,7 +257,7 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .fb-card{border:1px solid #dde5f0;border-left:6px solid #c2410c;border-radius:12px;padding:12px 16px;font-size:16px;line-height:1.5}
 .fb-card b{color:#c2410c;font-size:17px}.fb-card ul{margin:6px 0 0;padding-left:20px}.fb-card p{margin:6px 0 0}
 .fb-card.fb-blue{border-left-color:#2e6db4}.fb-card.fb-blue b{color:#2e6db4}
-.fb-causes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fb-causes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
 .fb-evidence{margin:0;background:#0b1f3a;color:#fff;border-radius:12px;padding:12px 16px;font-size:16px}.fb-evidence b{color:#ffcf9e}
 @container (max-width:900px){.fb-kpis{grid-template-columns:repeat(2,1fr)}.fb-split,.fb-causes{grid-template-columns:1fr}}
 .fb-page .fb-table{min-width:0}
