@@ -561,6 +561,9 @@ export default function Home() {
           <a className="mongkol-nav-link" href="#/tol" aria-label="เปิดหน้า TOL Connect / Register">
             <i>TOL</i><span>TOL Connect / Register • Shop / Indy</span><b>เปิดหน้า</b>
           </a>
+          <a className="mongkol-nav-link" href="pdt-by-indy/" aria-label="เปิดหน้า PDT By Indy 15 Area และ Device Entry Model">
+            <i>PDT</i><span>PDT By Indy 15 Area • Device Entry Model</span><b>เปิดหน้า</b>
+          </a>
           <a className="mongkol-nav-link" href="#/mongkol" aria-label="เปิดหน้า Performance เบอร์มงคล">
             <i>MNG</i><span>Performance เบอร์มงคล</span><b>เปิดหน้า</b>
           </a>
