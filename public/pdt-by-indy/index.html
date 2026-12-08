@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDT By Indy · 15 Area</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="shim.js"></script>
+</head>
+<body>
+<div id="dash-root">
+<p class="pi-updated" id="pi-updated">กำลังโหลดข้อมูล…</p>
+<div class="pi">
+  <nav class="pi-tabs" role="tablist" aria-label="กระดาน">
+    <button type="button" class="pi-tabbtn" role="tab" data-tab="pdt" aria-pressed="true">PDT By Indy</button>
+    <button type="button" class="pi-tabbtn" role="tab" data-tab="entry" aria-pressed="false">Device Entry Model · ธ.ค.</button>
+    <button type="button" class="pi-capbtn" aria-pressed="false" title="ขยายตารางเต็ม ไม่มีแถบเลื่อน สำหรับแคปหน้าจอ · กด Esc เพื่อออก">📷 โหมด Capture</button>
+  </nav>
+  <div class="pi-tab" data-tab="pdt" id="pdt">
+  <header class="pi-head" id="top">
+    <h1 class="pi-title">PDT By Indy · เทียบ 15 Area</h1>
+    <p class="pi-sub">เป้ารายคนรายเดือน (พ.ย. / ธ.ค. 2026) · %ACH = ACTUAL-RR ÷ TARGET · No Sales = ACTUAL = 0 (นับเฉพาะคนที่มีเป้าใน Product นั้น) · PDT = ACTUAL-RR เฉลี่ยต่อคนที่มีเป้า</p>
+    <p class="pi-take" data-draw="take" data-source="summary">—</p>
+  </header>
+
+  <div class="pi-controls" id="filters">
+    <div class="pi-crow">
+      <div class="pi-field"><span>เดือน</span>
+        <div class="pi-seg" role="group" aria-label="เลือกเดือน">
+          <button type="button" class="pi-month" data-month="2026-11" aria-pressed="true">พ.ย. 2026 · ทั้งเดือน</button>
+          <button type="button" class="pi-month" data-month="2026-12" aria-pressed="false">ธ.ค. 2026 · MTD</button>
+        </div>
+      </div>
+      <div class="pi-field"><span>Product</span>
+        <div class="pi-seg" role="group" aria-label="เลือก Product">
+          <button type="button" class="pi-prod" data-prod="POST" aria-pressed="true">Postpaid</button>
+          <button type="button" class="pi-prod" data-prod="PRE" aria-pressed="false">Prepaid</button>
+          <button type="button" class="pi-prod" data-prod="DEVICE" aria-pressed="false">Device</button>
+          <button type="button" class="pi-prod" data-prod="GIA" aria-pressed="false">GIA</button>
+          <button type="button" class="pi-prod" data-prod="TOL" aria-pressed="false">TOL</button>
+          <button type="button" class="pi-prod" data-prod="TVS" aria-pressed="false">TVS</button>
+        </div>
+      </div>
+      <div class="pi-field"><span>มุมมอง</span>
+        <div class="pi-seg" role="group" aria-label="มุมมอง Qty หรือ Net Amount">
+          <button type="button" class="pi-metric" data-metric="qty" aria-pressed="true">Qty</button>
+          <button type="button" class="pi-metric" data-metric="amt" aria-pressed="false">Net Amount</button>
+        </div>
+      </div>
+    </div>
+    <div class="pi-crow">
+      <div class="pi-field"><span>Area</span><details class="pi-ms" id="ms-area"><summary data-draw="msl" data-name="area" data-source="indy_all">—</summary><div class="pi-ms-panel" data-draw="ms" data-name="area" data-source="indy_all"></div></details></div>
+      <div class="pi-field"><span>Shop Type</span><details class="pi-ms" id="ms-stype"><summary data-draw="msl" data-name="stype" data-source="indy_all">—</summary><div class="pi-ms-panel" data-draw="ms" data-name="stype" data-source="indy_all"></div></details></div>
+      <div class="pi-field"><span>Type Indy</span><details class="pi-ms" id="ms-pos"><summary data-draw="msl" data-name="pos" data-source="indy_all">—</summary><div class="pi-ms-panel" data-draw="ms" data-name="pos" data-source="indy_all"></div></details></div>
+      <button type="button" class="pi-chip pi-shopchip" hidden data-draw="shopchip">—</button>
+      <button type="button" class="pi-reset">ล้างตัวกรอง</button>
+    </div>
+  </div>
+
+  <section class="pi-sec" id="products">
+    <div class="pi-sh"><span class="pi-num">1</span><div><h2>ภาพรวม 6 Product</h2><p class="pi-note">%ACH, Target, Actual, Actual-RR และ No Sales ตามตัวกรอง · วันที่ข้อมูลอยู่มุมขวาบนของการ์ด</p></div></div>
+    <div class="pi-cards">
+      <article class="pi-card" id="card-POST"><div class="pi-card-h"><h3>Postpaid</h3><span class="pi-asof" data-draw="asof" data-product="POST" data-source="product_asof">—</span></div><div data-draw="pcard" data-product="POST" data-source="summary"></div></article>
+      <article class="pi-card" id="card-PRE"><div class="pi-card-h"><h3>Prepaid</h3><span class="pi-asof" data-draw="asof" data-product="PRE" data-source="product_asof">—</span></div><div data-draw="pcard" data-product="PRE" data-source="summary"></div></article>
+      <article class="pi-card" id="card-DEVICE"><div class="pi-card-h"><h3>Device</h3><span class="pi-asof" data-draw="asof" data-product="DEVICE" data-source="product_asof">—</span></div><div data-draw="pcard" data-product="DEVICE" data-source="summary"></div></article>
+      <article class="pi-card" id="card-GIA"><div class="pi-card-h"><h3>GIA (Accessory)</h3><span class="pi-asof" data-draw="asof" data-product="GIA" data-source="product_asof">—</span></div><div data-draw="pcard" data-product="GIA" data-source="summary"></div></article>
+      <article class="pi-card" id="card-TOL"><div class="pi-card-h"><h3>TOL</h3><span class="pi-asof" data-draw="asof" data-product="TOL" data-source="product_asof">—</span></div><div data-draw="pcard" data-product="TOL" data-source="summary"></div></article>
+      <article class="pi-card" id="card-TVS"><div class="pi-card-h"><h3>TVS</h3><span class="pi-asof" data-draw="asof" data-product="TVS" data-source="product_asof">—</span></div><div data-draw="pcard" data-product="TVS" data-source="summary"></div></article>
+    </div>
+  </section>
+
+  <section class="pi-sec" id="buckets">
+    <div class="pi-sh"><span class="pi-num">2</span><div><h2>Executive Summary · ระดับผลงานรายคน</h2><p class="pi-note">Product ที่เลือก · คลิกการ์ดเพื่อกรองตารางรายคน คลิกซ้ำเพื่อยกเลิก · % คิดจากคนที่มีเป้า</p></div></div>
+    <div class="pi-buckets">
+      <button type="button" class="pi-bk bk-nos" data-bucket="nos" aria-pressed="false"><span class="t">No Sales</span><span class="pi-bkv" data-draw="bk" data-bucket="no_sales" data-source="summary">—</span><span class="r">ACTUAL = 0</span></button>
+      <button type="button" class="pi-bk bk-lt50" data-bucket="lt50" aria-pressed="false"><span class="t">Needs Improvement</span><span class="pi-bkv" data-draw="bk" data-bucket="lt50" data-source="summary">—</span><span class="r">0% &lt; %ACH &lt; 50%</span></button>
+      <button type="button" class="pi-bk bk-b50" data-bucket="b50" aria-pressed="false"><span class="t">Getting There</span><span class="pi-bkv" data-draw="bk" data-bucket="b50" data-source="summary">—</span><span class="r">50% ≤ %ACH &lt; 80%</span></button>
+      <button type="button" class="pi-bk bk-b80" data-bucket="b80" aria-pressed="false"><span class="t">Almost Target</span><span class="pi-bkv" data-draw="bk" data-bucket="b80" data-source="summary">—</span><span class="r">80% ≤ %ACH &lt; 100%</span></button>
+      <button type="button" class="pi-bk bk-ge100" data-bucket="ge100" aria-pressed="false"><span class="t">Target Achieved</span><span class="pi-bkv" data-draw="bk" data-bucket="ge100" data-source="summary">—</span><span class="r">%ACH ≥ 100%</span></button>
+    </div>
+    <div class="pi-tot" data-draw="tot" data-source="summary">—</div>
+  </section>
+
+  <section class="pi-sec" id="nosales">
+    <div class="pi-sh"><span class="pi-num">3</span><div><h2>No Sales Analysis · Area × Shop Type</h2><p class="pi-note">จำนวนคนที่มีเป้าแต่ยังไม่มียอด · สีเข้ม = สัดส่วน No Sales สูง · คลิกชื่อ Area หรือช่องเพื่อกรองทั้งหน้า</p></div></div>
+    <div class="pi-panel">
+      <p class="pi-lead" data-draw="nos-lead" data-source="summary">—</p>
+      <div class="pi-split">
+        <div class="pi-tbox"><table class="pi-tbl pi-avg" data-draw="nos-grid" data-source="summary"></table></div>
+        <div class="pi-side">
+          <h3>Top Area ตามจำนวนคน No Sales</h3>
+          <div class="pi-hbars" data-draw="nos-top" data-source="summary"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pi-sec" id="dist">
+    <div class="pi-sh"><span class="pi-num">4</span><div><h2>Performance Distribution</h2><p class="pi-note">จำนวนคนในแต่ละระดับ %ACH ของ Product ที่เลือก · คลิกแท่งเพื่อกรองตารางรายคน คลิกซ้ำเพื่อยกเลิก</p></div></div>
+    <div class="pi-panel">
+      <div class="pi-dchart" data-draw="distchart" data-source="summary"></div>
+    </div>
+  </section>
+
+  <section class="pi-sec" id="indy">
+    <div class="pi-sh"><span class="pi-num">5</span><div><h2>Detailed Performance Table · รายคน</h2><p class="pi-note">ค้นหาชื่อหรือร้าน · คลิกหัวคอลัมน์เพื่อเรียง</p></div></div>
+    <div class="pi-panel">
+      <div class="pi-row">
+        <div class="pi-seg" role="group" aria-label="คอลัมน์ในตาราง">
+          <button type="button" class="pi-view" data-view="one" aria-pressed="true">Product ที่เลือก</button>
+          <button type="button" class="pi-view" data-view="all" aria-pressed="false">%ACH ทุก Product</button>
+        </div>
+        <input id="pi-q" class="pi-search" type="search" placeholder="ค้นหาชื่อ / ร้าน" aria-label="ค้นหาชื่อหรือร้าน">
+      </div>
+      <p class="pi-note" data-draw="indycount" data-source="indy_wide">—</p>
+      <div class="pi-tbox long"><table class="pi-tbl" data-draw="indytbl" data-source="indy_wide" data-row-key="key"></table></div>
+      <div class="pi-pager"><span data-draw="indypage" data-source="indy_wide">—</span><button type="button" class="pi-prev">← ก่อนหน้า</button><button type="button" class="pi-next">ถัดไป →</button></div>
+    </div>
+  </section>
+
+  <section class="pi-sec" id="insights">
+    <div class="pi-sh"><span class="pi-num">6</span><div><h2>ข้อมูลเชิงลึกสำหรับผู้บริหาร</h2><p class="pi-note">สร้างอัตโนมัติจาก Product · มุมมอง · ตัวกรองที่เลือกอยู่</p></div></div>
+    <div class="pi-panel pi-ins">
+      <div class="pi-ins-col">
+        <h3>การกระจายตัวของผลงาน</h3>
+        <ul class="pi-ul" data-draw="ins-dist" data-source="summary"></ul>
+        <h3>จุดที่น่าสนใจ</h3>
+        <ul class="pi-ul" data-draw="ins-points" data-source="summary shop_wide"></ul>
+      </div>
+      <div class="pi-ins-col">
+        <h3>ข้อเสนอแนะเชิงปฏิบัติการ</h3>
+        <ul class="pi-ul" data-draw="ins-act" data-source="summary shop_wide"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pi-sec" id="avg-productivity">
+    <div class="pi-sh"><span class="pi-num">7</span><div><h2>AVG Productivity · ผลิตภาพเฉลี่ยต่อคน</h2><p class="pi-note">ตัวเลขใหญ่ = ACTUAL-RR เฉลี่ยต่อคน · ACT = ACTUAL เฉลี่ยต่อคน · n = คนที่มีเป้า · สีเข้ม = ผลิตภาพสูง · ใช้ Product · มุมมอง · Type Indy ที่เลือก</p></div></div>
+    <div class="pi-panel" id="avg-region">
+      <h3>Region × Shop Type</h3>
+      <div class="pi-tbox"><table class="pi-tbl pi-avg" data-draw="avg-region" data-source="summary"></table></div>
+    </div>
+    <div class="pi-panel" id="avg-area">
+      <h3>Area × Shop Type</h3>
+      <p class="pi-note">เรียงตามค่าเฉลี่ยของแถว · คลิกชื่อ Area หรือหัวคอลัมน์ Shop Type เพื่อกรองทั้งหน้า</p>
+      <div class="pi-tbox"><table class="pi-tbl pi-avg" data-draw="avg-area" data-source="summary"></table></div>
+    </div>
+  </section>
+
+  <section class="pi-sec" id="rev-pdt">
+    <div class="pi-sh"><span class="pi-num">8</span><div><h2>AVG PDT · Revenue (Net Amount)</h2><p class="pi-note">PDT Revenue = ACTUAL-RR Net Amount รวม ÷ จำนวนคนทั้งหมด (บาท/คน/เดือน) · ACT = ยอดจริง MTD ต่อคน · n = จำนวนคน · ใช้ตัวกรอง Type Indy</p></div></div>
+    <div class="pi-seg" role="group" aria-label="เลือก Product สำหรับ PDT Revenue">
+      <button type="button" class="pi-revp" data-revp="TOTAL" aria-pressed="true">รวม 5 Product</button>
+      <button type="button" class="pi-revp" data-revp="POST" aria-pressed="false">Postpaid</button>
+      <button type="button" class="pi-revp" data-revp="DEVICE" aria-pressed="false">Device</button>
+      <button type="button" class="pi-revp" data-revp="GIA" aria-pressed="false">GIA (ACC)</button>
+      <button type="button" class="pi-revp" data-revp="PRE" aria-pressed="false">Prepaid</button>
+      <button type="button" class="pi-revp" data-revp="TOL" aria-pressed="false">TOL</button>
+    </div>
+    <div class="pi-panel" id="rev-area-stype">
+      <h3>Area × Shop Type · PDT Revenue ต่อคน</h3>
+      <p class="pi-note">เรียงจาก PDT ของแถวสูงไปต่ำ · คลิกชื่อ Area เพื่อกรองทั้งหน้า</p>
+      <div class="pi-tbox"><table class="pi-tbl pi-avg" data-draw="rev-stype" data-source="rev_pdt"></table></div>
+    </div>
+    <div class="pi-panel" id="rev-area-prod">
+      <h3>Area × Product · PDT Revenue ต่อคน</h3>
+      <p class="pi-note">ตัวเลขเล็ก = %ACH Revenue (ACTUAL-RR ÷ TARGET Net Amount) · เรียงตาม PDT รวม 5 Product</p>
+      <div class="pi-tbox"><table class="pi-tbl pi-avg" data-draw="rev-prod" data-source="rev_pdt"></table></div>
+    </div>
+  </section>
+
+  <section class="pi-sec" id="areas">
+    <div class="pi-sh"><span class="pi-num">9</span><div><h2>เทียบ Area · %ACH</h2><p class="pi-note">Product ที่เลือก · ใช้ตัวกรอง Shop Type และ Type Indy</p></div></div>
+    <div class="pi-grid2">
+      <div class="pi-panel" id="area-rank">
+        <h3>%ACH by Area</h3>
+        <p class="pi-note">เส้นประ = 100% · คลิกแท่งเพื่อเลือก Area</p>
+        <div class="pi-chart" data-draw="rank" data-source="summary"></div>
+      </div>
+      <div class="pi-panel" id="area-type">
+        <div class="pi-ph">
+          <h3>Area × Type Indy</h3>
+          <div class="pi-seg" role="group" aria-label="ค่าที่แสดงในตาราง">
+            <button type="button" class="pi-cellv" data-cellv="ach" aria-pressed="true">%ACH</button>
+            <button type="button" class="pi-cellv" data-cellv="pdt" aria-pressed="false">PDT</button>
+            <button type="button" class="pi-cellv" data-cellv="nos" aria-pressed="false">No Sales %</button>
+          </div>
+        </div>
+        <p class="pi-note">ตัวเลขเล็ก = จำนวนคนที่มีเป้า · PDT = ACTUAL-RR ต่อคน · คลิกแถวเพื่อเลือก Area</p>
+        <div class="pi-tbox"><table class="pi-tbl" data-draw="areatype" data-source="summary"></table></div>
+      </div>
+    </div>
+    <div class="pi-panel" id="area-product">
+      <h3>Area × Product · %ACH</h3>
+      <p class="pi-note">ใช้ตัวกรอง Shop Type และ Type Indy · ตัวเลขเล็ก = No Sales (คน)</p>
+      <div class="pi-tbox"><table class="pi-tbl" data-draw="areaprod" data-source="summary"></table></div>
+    </div>
+  </section>
+
+  <section class="pi-sec" id="shops">
+    <div class="pi-sh"><span class="pi-num">10</span><div><h2>%ACH by Shop</h2><p class="pi-note">ตามตัวกรอง Area / Shop Type / Type Indy · คลิกร้านเพื่อกรองการ์ดและตารางรายคน · ตัวเลขในวงเล็บ = จำนวนคน No Sales</p></div></div>
+    <div class="pi-panel">
+      <div class="pi-tbox long"><table class="pi-tbl" data-draw="shoptbl" data-source="shop_wide" data-row-key="key"></table></div>
+    </div>
+  </section>
+
+  <p class="pi-foot">Source: Self_Refresh_All_Product_Rawdata_Latest_2_Months.xlsx (ยอด พ.ย. ทั้งเดือน และ ธ.ค. MTD) จับคู่รหัสพนักงานกับไฟล์เป้ารายคนของแต่ละเดือน (11_Retail_WW_Individual_Target_of_Nov_26 และ 12_Retail_WW_Individual_Target_of_Dec_26, ชีต Indy Target, ไม่รวม Dummy code) · วันที่ข้อมูลของแต่ละ Product แสดงที่มุมขวาบนของการ์ด</p>
+  </div>
+  <div class="pi-tab" data-tab="entry" id="entry" hidden>
+    <header class="pi-head en-head">
+      <h1 class="pi-title">Sales Mission · Device Entry Model</h1>
+      <p class="pi-sub" data-draw="en-sub" data-source="entry_models">—</p>
+      <ul class="en-kpis" data-draw="en-kpi" data-source="entry_models"></ul>
+    </header>
+
+    <div class="pi-controls en-controls">
+      <div class="pi-crow">
+        <label class="pi-field" for="en-area"><span>เจาะลึก Area</span><select id="en-area" data-draw="en-area-sel" data-source="entry_people"></select></label>
+        <div class="pi-field"><span>Shop</span><details class="pi-ms" id="en-ms-shop"><summary data-draw="en-msl" data-name="eShops" data-source="entry_people">—</summary><div class="pi-ms-panel" data-draw="en-ms" data-name="eShops" data-source="entry_people"></div></details></div>
+        <div class="pi-field"><span>Function (Type Indy)</span><details class="pi-ms" id="en-ms-pos"><summary data-draw="en-msl" data-name="ePos" data-source="entry_people">—</summary><div class="pi-ms-panel" data-draw="en-ms" data-name="ePos" data-source="entry_people"></div></details></div>
+      </div>
+      <p class="pi-note">Function กรองทุกส่วนที่นับรายคน · Shop กรองส่วนเจาะลึกและชี้เป้าของ Area ที่เลือก · ตารางรายรุ่น/แบรนด์และการ์ดยอดรวมด้านบนนับทุกร้านเสมอ</p>
+    </div>
+
+    <section class="pi-sec" id="en-overview">
+      <div class="pi-sh"><span class="pi-num">1</span><div><h2>ภาพรวม 15 Area</h2><p class="pi-note">ยอดขายทุกร้านเทียบเป้ารวมของแคมเปญ · %ACH = ACTUAL-RR ÷ เป้า · RR = คาดการณ์สิ้นเดือนจากยอด MTD</p></div></div>
+      <div class="pi-cards" data-draw="en-cards" data-source="en_total"></div>
+      <div class="en-people" data-draw="en-people-cards" data-source="en_area"></div>
+    </section>
+
+    <section class="pi-sec" id="en-models">
+      <div class="pi-sh"><span class="pi-num">2</span><div><h2>By Model และ Brand</h2><p class="pi-note">เทียบเป้ารายรุ่นตามโปสเตอร์ Sales Mission · แถบ = %ACH (RR) · เส้นตั้ง = 100%</p></div></div>
+      <div class="en-split">
+        <div class="pi-panel"><h3>รายรุ่น</h3><div class="pi-tbox"><table class="pi-tbl en-tbl" data-draw="en-model-tbl" data-source="en_model" data-row-key="code"></table></div></div>
+        <div class="pi-panel"><h3>รายแบรนด์</h3><div class="pi-tbox"><table class="pi-tbl en-tbl" data-draw="en-brand-tbl" data-source="en_brand" data-row-key="brand"></table></div></div>
+      </div>
+    </section>
+
+    <section class="pi-sec" id="en-areas">
+      <div class="pi-sh"><span class="pi-num">3</span><div><h2>By Area · KPI ต่อคน</h2><p class="pi-note">KPI ของ Area = จำนวนคน × KPI ต่อคน · % คนตาม pace = คนที่ RR ถึง KPI · คลิกชื่อ Area เพื่อเจาะลึกด้านล่าง</p></div></div>
+      <div class="pi-panel"><div class="pi-tbox"><table class="pi-tbl en-tbl" data-draw="en-area-tbl" data-source="en_area" data-row-key="key"></table></div></div>
+      <div class="pi-panel">
+        <h3>Area × รุ่น · ยอดขาย MTD (เครื่อง)</h3>
+        <p class="pi-note">สีเข้ม = ขายมากในรุ่นนั้นเมื่อเทียบกับ Area อื่น · ตัวเลขเล็ก = ต่อ 10 คน</p>
+        <div class="pi-tbox"><table class="pi-tbl en-tbl" data-draw="en-mix-tbl" data-source="en_area_model"></table></div>
+      </div>
+    </section>
+
+    <section class="pi-sec" id="en-drill">
+      <div class="pi-sh"><span class="pi-num">4</span><div><h2 data-draw="en-drill-title" data-source="entry_people">—</h2><p class="pi-note">รายร้านและรายคนของ Area ที่เลือก · คลิกหัวคอลัมน์เพื่อเรียง</p></div></div>
+      <div class="pi-panel"><h3>รายร้าน</h3><div class="pi-tbox"><table class="pi-tbl en-tbl" data-draw="en-shop-tbl" data-source="en_shop" data-row-key="key"></table></div></div>
+      <div class="pi-panel">
+        <div class="pi-row"><h3>รายคน</h3><input id="en-q" class="pi-search en-search" type="search" placeholder="ค้นหาชื่อ / ร้าน" aria-label="ค้นหาชื่อหรือร้าน"></div>
+        <p class="pi-note" data-draw="en-indy-note" data-source="en_people">—</p>
+        <div class="pi-tbox long"><table class="pi-tbl en-tbl en-indy" data-draw="en-indy-tbl" data-source="en_people" data-row-key="key"></table></div>
+      </div>
+    </section>
+
+    <section class="pi-sec" id="en-insights">
+      <div class="pi-sh"><span class="pi-num">5</span><div><h2>ประเด็นที่น่าสนใจ · บทวิเคราะห์ · ชี้เป้า</h2><p class="pi-note">สร้างอัตโนมัติจากข้อมูลล่าสุด · เน้น Area ที่เลือกเจาะลึก</p></div></div>
+      <div class="pi-panel pi-ins">
+        <div class="pi-ins-col">
+          <h3>ภาพรวม 15 Area</h3>
+          <ul class="pi-ul" data-draw="en-ins-nat" data-source="en_total en_model en_brand en_area"></ul>
+          <h3 data-draw="en-ins-area-h" data-source="entry_people">—</h3>
+          <ul class="pi-ul" data-draw="en-ins-area" data-source="en_area en_shop en_people en_area_model"></ul>
+        </div>
+        <div class="pi-ins-col en-target">
+          <h3>ชี้เป้า · สิ่งที่ต้องทำต่อ</h3>
+          <ul class="pi-ul" data-draw="en-ins-act" data-source="en_area en_shop en_people en_area_model en_model"></ul>
+        </div>
+      </div>
+    </section>
+
+    <p class="pi-foot">Source: ยอดขาย Device รายรุ่นจาก Self_Refresh_All_Product_Rawdata (SUB_MODEL) จับคู่รหัสพนักงานกับ 12_Retail_WW_Individual_Target_of_Dec_26 (เฉพาะคนที่มีเป้า Device) · เป้ารายรุ่นและ KPI ต่อคนจากโปสเตอร์ Sales Mission ธ.ค. 2569 · HONOR PLAY 20A จับคู่จากชื่อรุ่นที่ขึ้นต้นด้วย HONOR PLAY 20A</p>
+  </div>
+</div>
+</div>
+<script src="entry.js"></script>
+<script src="pdt.js"></script>
+<script>dash.start();</script>
+</body>
+</html>

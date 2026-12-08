@@ -34,3 +34,9 @@ Dashboard ดึงข้อมูลจาก Google Sheet `BMAV-Central Dashbo
 npm run build
 npm run build:pages
 ```
+
+## PDT By Indy (15 Area) · ไม่ต้อง login
+
+- หน้าเว็บ: https://amnattyy-cyber.github.io/bmav-central-device-performance/pdt-by-indy/
+- ไฟล์อยู่ที่ `public/pdt-by-indy/` (หน้าเดียวกับ Dashboard "PDT By Indy" ใน Claude: แท็บ PDT By Indy และ Device Entry Model)
+- อัปเดตข้อมูลโดยแทนที่ 4 ไฟล์ใน `public/pdt-by-indy/data/` (`indy_all.json`, `product_asof.json`, `entry_people.json`, `entry_models.json`) ที่สร้างจาก PDT_Sales_Summary, PDT_Device_Model และไฟล์เป้ารายคน แล้ว push ขึ้น main
