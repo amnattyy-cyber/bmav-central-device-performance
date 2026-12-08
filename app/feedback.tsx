@@ -3,6 +3,10 @@
 // หน้า Feedback Postpaid / Feedback TOL สำหรับนำเสนอผู้บริหาร: ยอด 1–7 ธ.ค. 2026 (ภาพนิ่ง ไม่เปลี่ยนตามข้อมูลรายวัน)
 import shopJson from "./overview-shop.json";
 import type { ShopData } from "./overview-data";
+import tolJson from "./tol-data.json";
+
+type TolRow = { name: string; tc: number; tr?: number; po: number; pn: number; co: number[]; ro: number[] };
+const tolData = tolJson as unknown as Record<string, { asOf: string; days: number; shops: TolRow[] }>;
 
 type Kind = "POST" | "TOL";
 const shopData = shopJson as unknown as ShopData;
@@ -69,9 +73,9 @@ const CONTENT: Record<Kind, Content> = {
     follow: [["%RR Revenue", "69.9%", "80%", "90%"], ["No Sales (คน)", "9", "0", "0"], ["PDT RR_Multi (บาท/คน)", "8,689", "11,000", "13,000"], ["เบอร์มงคล", "รอข้อมูล ธ.ค.", "[เป้า]", "[เป้า]"]],
   },
   TOL: {
-    title: "TrueOnline (TOL)", unit: "ราย", unitLong: "Qty (ราย)",
+    title: "TrueOnline (TOL)", unit: "Link", unitLong: "Qty (Link)",
     rank: { area: "65.9%", areaAvg: "91.7%", second: "Lower South 69.1%", third: "BMA II – South West 79.7%", kpi: "%Ach QTY" },
-    pdtNote: "PDT = Run Rate ต่อคน (ราย/คน/เดือน) · %ACH = Run Rate ÷ เป้ารายคน",
+    pdtNote: "PDT = Run Rate ต่อคน (Link/คน/เดือน) · %ACH = Run Rate ÷ เป้ารายคน",
     pdt: [
       { type: "RR_Multi", people: 62, target: 6.9, pdt: 2.4, ach: 0.343, noSales: 38, low: 0 },
       { type: "RR_ITF", people: 21, target: 9.0, pdt: 4.2, ach: 0.469, noSales: 9, low: 6 },
@@ -79,8 +83,8 @@ const CONTENT: Record<Kind, Content> = {
       { type: "BMA V รวม", people: 119, target: 7.3, pdt: 3.3, ach: 0.454, noSales: 60, low: 6 },
       { type: "เฉลี่ย 15 Area", people: 1595, target: 6.5, pdt: 5.0, ach: 0.758, noSales: 647, low: 48 },
     ],
-    pdtRank: "ครึ่งหนึ่งของทีมยังไม่มียอด TOL · PDT 3.3 ราย/คน อันดับ 13 จาก 15 Area",
-    push: ["No Sales 60 คน → ไม่เกิน 40 คน ภายใน 15 ธ.ค. และไม่เกิน 25 คน ภายใน 22 ธ.ค.", "PDT 3.3 → 5.0 ราย/คน (เท่าค่าเฉลี่ยประเทศ) ภายใน 22 ธ.ค.", "RR_Multi 38 คนที่ยังไม่มียอด ต้องได้ยอดแรกก่อน"],
+    pdtRank: "ครึ่งหนึ่งของทีมยังไม่มียอด TOL · PDT 3.3 Link/คน อันดับ 13 จาก 15 Area",
+    push: ["No Sales 60 คน → ไม่เกิน 40 คน ภายใน 15 ธ.ค. และไม่เกิน 25 คน ภายใน 22 ธ.ค.", "PDT 3.3 → 5.0 Link/คน (เท่าค่าเฉลี่ยประเทศ) ภายใน 22 ธ.ค.", "RR_Multi 38 คนที่ยังไม่มียอด ต้องได้ยอดแรกก่อน"],
     causes: [
       { title: "1 · โครงข่ายพื้นที่: ติดตั้งไม่ได้ ลูกค้าย้ายไปคู่แข่ง", points: [
         "คู่สายเต็ม (Port Full) ในบางโซน เช่น สุขุมวิท, พระราม 4",
@@ -91,17 +95,16 @@ const CONTENT: Record<Kind, Content> = {
         "ยังหาและตรวจสอบคู่สายหน้าร้านไม่แม่น ยอดส่งลิงก์ TOL ลดลง",
         "สับสนลำดับงานเมื่อคำสั่งเปลี่ยนบ่อย และถอดใจเร็วเมื่อยอดไม่ถึงเป้า"] },
     ],
-    evidence: "No Sales 60 จาก 119 คน · ยอดวันหยุดเหลือครึ่งเดียว (8 จาก 16 ราย/วัน) · MoM −7.3%",
+    evidence: "No Sales 60 จาก 119 คน · ยอดวันหยุดเหลือครึ่งเดียว (8 จาก 16 Link/วัน) · MoM −7.3%",
     plan: [
       ["9 ธ.ค. → ทุกวัน", "Telesales ฐานลูกค้าเดิม เสนอโปรใหม่ 579 (เน็ต+กล่องทีวี) และส่งลิงก์ TOL ทุกวัน", "RM / ทีมขายหน้าร้าน", "ลิงก์ TOL/คน/วัน · ยอดปิด"],
       ["9 ธ.ค. → ทุกสิ้นวัน", "ติดตาม CFR Indy รายคน เริ่มจาก RR_Multi 38 คนที่ยังไม่มียอด · ซอยเป้าเป็นรายวันและโค้ชรายคนเพื่อไม่ให้ถอดใจ", "RM", "No Sales 60 → ≤40 (15 ธ.ค.) → ≤25 (22 ธ.ค.)"],
       ["9–13 ธ.ค.", "ประกบ 4 สาขาที่ยังเป็นศูนย์ (Makro Sri Ayutthaya, Lotus’s Rama 4, Lotus’s Ramindra, Supreme Complex) และ Central World ให้ได้ยอดแรก", "RM", "ทุกสาขามียอด ≥1 ภายใน 13 ธ.ค."],
       ["10–11 ธ.ค.", "อบรมพนักงานหน้าสาขาเรื่องตรวจสอบและหาคู่สาย TOL ให้แม่นยำ", "RM", "พนักงานผ่านอบรมครบ"],
       ["12 ธ.ค.", "จัดทำ Area Watchlist: รายชื่ออาคารคู่สายเต็มและอาคารที่ปิดระบบเคเบิลรอนำสายลงดิน แจ้งหน้าร้านให้เช็กสถานะ Fiber ก่อนรับสมัครทุกครั้ง", "FC / ทีม Network / Data Support", "เคสยกเลิกเพราะติดตั้งไม่ได้ลดลง"],
-      ["12 ธ.ค.", "ประสานตรวจสอบและแก้การอัปเดตข้อมูลใน Power BI", "FC / Data Support", "Power BI อัปเดตทุกวัน"],
       ["ทุกวัน", "บรีฟงานประจำวันให้กระชับ ชัดเจน ไม่ซ้ำซ้อน เพื่อลดความสับสนของพนักงานหน้างาน", "FC / RM", "บรีฟวันละ 1 ครั้ง"],
     ],
-    follow: [["%RR (ราย)", "67.2%", "80%", "90%"], ["No Sales (คน)", "60", "≤40", "≤25"], ["PDT (ราย/คน)", "3.3", "4.0", "5.0"]],
+    follow: [["%RR (Link)", "67.2%", "80%", "90%"], ["No Sales (คน)", "60", "≤40", "≤25"], ["PDT (Link/คน)", "3.3", "4.0", "5.0"]],
   },
 };
 
@@ -122,6 +125,13 @@ export default function Feedback({ kind }: { kind: Kind }) {
   const below50 = shops.filter((s) => s.ach < 0.5).length;
   const n = (v: number) => kind === "TOL" ? fmt1(v) : fmt(v);
   const other: Kind = kind === "POST" ? "TOL" : "POST";
+  // TOL Connect / Register / Pending จากหน้า TOL Connect (Connect/Register วันที่ 1–7, Pending ณ วันที่ข้อมูลล่าสุด)
+  const tm = tolData["2026-12"];
+  const tolShop = new Map((tm?.shops ?? []).map((s) => [s.name, { c: s.co.slice(0, DAYS).reduce((x, y) => x + y, 0), r: s.ro.slice(0, DAYS).reduce((x, y) => x + y, 0), pend: s.po + s.pn, tc: s.tc, tr: s.tr ?? 0 }]));
+  const tolTot = [...tolShop.values()].reduce((o, s) => ({ c: o.c + s.c, r: o.r + s.r, pend: o.pend + s.pend, tc: o.tc + s.tc, tr: o.tr + s.tr }), { c: 0, r: 0, pend: 0, tc: 0, tr: 0 });
+  const tolRR = (v: number, tg: number) => tg > 0 ? v / DAYS * (tm?.days ?? 31) / tg : 0;
+  const isTol = kind === "TOL" && !!tm;
+  const pendDate = tm ? new Date(`${tm.asOf}T00:00:00+07:00`).toLocaleDateString("th-TH", { day: "numeric", month: "short" }) : "";
 
   return <main className="ov-page fb-page">
     <header className="ov-hero">
@@ -147,18 +157,25 @@ export default function Feedback({ kind }: { kind: Kind }) {
         <div><small>ต้องทำต่อวัน (8–31 ธ.ค.)</small><strong>{fmt(needDay)}</strong><span>ตอนนี้ {fmt(perDay)}/วัน (+{((needDay / perDay - 1) * 100).toFixed(0)}%)</span></div>
         <div className={mom !== null && mom < 0 ? "fb-bad" : ""}><small>MoM (RR เทียบยอดจริง พ.ย.)</small><strong>{mom === null ? "—" : `${mom >= 0 ? "+" : "−"}${Math.abs(mom * 100).toFixed(1)}%`}</strong><span>ยอดรายวัน: {daily.map((v) => fmt(v)).join(" · ")}</span></div>
       </div>
+      {isTol && <><h3>TOL Connect · Register · Pending</h3>
+      <div className="fb-kpis">
+        <div><small>Register 1–7 ธ.ค. (เป้า {fmt(tolTot.tr)})</small><strong>{fmt(tolTot.r)} Link</strong><span>Run Rate {pct(tolRR(tolTot.r, tolTot.tr))} ของเป้า Register</span></div>
+        <div className={tolRR(tolTot.c, tolTot.tc) < 0.85 ? "fb-bad" : ""}><small>Connect 1–7 ธ.ค. (เป้า {fmt(tolTot.tc)})</small><strong>{fmt(tolTot.c)} Link</strong><span>Run Rate {pct(tolRR(tolTot.c, tolTot.tc))} ของเป้า Connect</span></div>
+        <div className="fb-bad"><small>Pending รอติดตั้ง (ณ {pendDate})</small><strong>{fmt(tolTot.pend)} Link</strong><span>ต้องตามนัดติดตั้งให้จบเพื่อเปลี่ยนเป็น Connect</span></div>
+      </div></>}
       <h3>รายสาขา · {below50} สาขาต่ำกว่า 50%</h3>
       <div className="fb-tbox"><table className="fb-table">
-        <thead><tr><th className="l">สาขา</th><th>เป้า ({c.unit})</th><th>ยอด 1–7 ธ.ค.</th><th>Run Rate</th><th>%RR</th><th>No Sales รายคน</th></tr></thead>
+        <thead><tr><th className="l">สาขา</th><th>เป้า ({c.unit})</th><th>ยอด 1–7 ธ.ค.</th><th>Run Rate</th><th>%RR</th>{isTol && <><th>Register</th><th>Connect</th><th>Pending</th></>}<th>No Sales รายคน</th></tr></thead>
         <tbody>{shops.map((s) => {
           const ns = NO_SALES[kind][s.name];
           return <tr key={s.name}><td className="l">{short(s.name)}</td><td>{fmt(s.target)}</td><td>{fmt(s.actual)}</td><td>{fmt(s.rr)}</td>
             <td className={s.ach < 0.5 ? "fb-r" : s.ach >= 0.9 ? "fb-g" : ""}>{pct(s.ach)}</td>
+            {isTol && (() => { const x = tolShop.get(s.name); return <><td>{x ? fmt(x.r) : "—"}</td><td>{x ? fmt(x.c) : "—"}</td><td className={x && x.pend >= 5 ? "fb-r" : ""}>{x ? fmt(x.pend) : "—"}</td></>; })()}
             <td className={ns && ns[0] / ns[1] >= 0.5 ? "fb-r" : ""}>{ns ? `${ns[0]} จาก ${ns[1]}` : "—"}</td></tr>;
         })}</tbody>
-        <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(tot.target)}</td><td>{fmt(tot.actual)}</td><td>{fmt(tot.rr)}</td><td>{pct(ach)}</td><td>{CONTENT[kind].pdt.find((p) => p.type === "BMA V รวม")?.noSales} คน</td></tr></tfoot>
+        <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(tot.target)}</td><td>{fmt(tot.actual)}</td><td>{fmt(tot.rr)}</td><td>{pct(ach)}</td>{isTol && <><td>{fmt(tolTot.r)}</td><td>{fmt(tolTot.c)}</td><td>{fmt(tolTot.pend)}</td></>}<td>{CONTENT[kind].pdt.find((p) => p.type === "BMA V รวม")?.noSales} คน</td></tr></tfoot>
       </table></div>
-      <p className="fb-src">ที่มา: Google Sheet Dashboard_Data (เป้าร้าน) ยอดวันที่ 1–7 ธ.ค. 2026 · Run Rate = ยอด 7 วัน ÷ 7 × 31 · อันดับ 15 Area จากตาราง Bottom 3 · No Sales จาก PDT By Indy ณ 7 ธ.ค. · สีแดง = ต่ำกว่า 50%</p>
+      <p className="fb-src">ที่มา: Google Sheet Dashboard_Data (เป้าร้าน) ยอดวันที่ 1–7 ธ.ค. 2026 · Run Rate = ยอด 7 วัน ÷ 7 × 31 · อันดับ 15 Area จากตาราง Bottom 3 · No Sales จาก PDT By Indy ณ 7 ธ.ค.{isTol ? ` · Register / Connect / Pending จากหน้า TOL Connect (Pending ณ ${pendDate})` : ""} · สีแดง = ต่ำกว่า 50%</p>
     </section>
 
     <section className="fb-sec">
