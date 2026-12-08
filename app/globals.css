@@ -215,3 +215,9 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .ov-page .ov-table td strong,.ov-page .ov-table td small{margin-top:0}
 .ov-page .ov-table small{font-size:.76em;color:inherit}
 .ov-page .ov-table:not(.ov-detail) tbody td:last-child{white-space:nowrap}
+.ov-brief{margin-top:14px}.ov-brief h3{font-size:19px;margin:0 0 8px}
+.ov-brief>div{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ov-brief article{background:#fff;border:1px solid #dde5f0;border-left:6px solid #0b1f3a;border-radius:12px;padding:12px 14px;min-width:0}
+.ov-brief h4{margin:0 0 6px;font-size:17px}.ov-brief ul{margin:0;padding-left:20px;list-style:disc}.ov-brief li{font-size:16px;line-height:1.55;overflow-wrap:break-word}
+.ov-brief .ov-brief-risk{border-left-color:#dc2626}.ov-brief .ov-brief-fix{border-left-color:#d97706}.ov-brief .ov-brief-act{border-left-color:#15803d}
+@container (max-width:760px){.ov-brief>div{grid-template-columns:1fr}}

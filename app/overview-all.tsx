@@ -5,6 +5,7 @@ import { toBlob } from "html-to-image";
 import shopJson from "./overview-shop.json";
 import indyJson from "./overview-indy.json";
 import { addDays, formatWowRange, getWowWindow, WOW_WEEKS } from "./wow";
+import { matrixInsight, productInsight, shopInsight, type Insight } from "./overview-insight";
 import { loadShopData, OVERVIEW_PRODUCTS as PRODUCTS, type OverviewProduct, type ShopData, type Unit } from "./overview-data";
 
 type Person = { name: string; shop: string; position: string; v: Record<OverviewProduct, number[]> };
@@ -99,6 +100,17 @@ function Detail({ head, rows, footer, footerLabel }: { head: string; rows: Detai
     <tbody>{rows.map((r, i) => <tr key={r.key}><td>{i + 1}</td><th scope="row">{r.label}</th>{cells(r.total)}</tr>)}</tbody>
     {footer && <tfoot><tr><td /><th scope="row">{footerLabel}</th>{cells(footer)}</tr></tfoot>}
   </table></div>;
+}
+
+function Brief({ title, data }: { title: string; data: Insight }) {
+  const blocks = [["สรุปผู้บริหาร", data.summary, "sum"], ["ความเสี่ยง", data.risks, "risk"], ["จุดที่ต้องปรับ", data.fixes, "fix"], ["ข้อเสนอแนะ", data.actions, "act"]] as const;
+  return <section className="ov-brief" aria-label={title}>
+    <h3>{title}</h3>
+    <div>{blocks.map(([label, lines, key]) => <article key={key} className={`ov-brief-${key}`}>
+      <h4>{label}</h4>
+      <ul>{(lines.length ? lines : ["ไม่มีประเด็นตามตัวกรองนี้"]).map((line) => <li key={line}>{line}</li>)}</ul>
+    </article>)}</div>
+  </section>;
 }
 
 export default function OverviewAll() {
@@ -218,6 +230,9 @@ export default function OverviewAll() {
     ? shopPick : [...shopLines].sort((a, b) => a.name.localeCompare(b.name, "th"))[0]?.key ?? ALL_SHOPS;
   const shopLine = shopLines.find((l) => l.key === shopValue);
   const unitText = (p: OverviewProduct) => unitOf(mode, p) === "qty" ? "Qty" : "บาท";
+  const period = { daysLeft, asOfDay };
+  const items = (cells: Record<OverviewProduct, Total>) => PRODUCTS.map((p) => ({ name: LABEL[p], unit: unitText(p), t: cells[p] }));
+  const matrixProducts = PRODUCTS.map((p) => ({ key: p as string, name: LABEL[p] }));
   const ranked = PRODUCTS.filter((p) => ach(area[p]) !== null).sort((a, b) => ach(area[b])! - ach(area[a])!);
 
   return <main className="ov-page" ref={page}>
@@ -272,10 +287,12 @@ export default function OverviewAll() {
         </article>;
       })}</section>
       {!!ranked.length && <p className="ov-insight">เรียงตาม %RR เทียบเป้า: {ranked.map((p) => `${LABEL[p]} ${pct(ach(area[p]))}`).join(" › ")}</p>}
+      <Brief title={`ภาพรวมทุก Product • ${groupName}`} data={productInsight(groupName, items(area), period)} />
       <h2 className="ov-title" style={{ borderLeftColor: COLOR[focus] }}>{LABEL[focus]} รายสาขา <small>หน่วย {unitText(focus)} • เรียงตาม {METRICS.find(([key]) => key === metric)![1]} • กดชื่อสาขาเพื่อดูทุก Product</small></h2>
       <Detail head="สาขา" footer={area[focus]} footerLabel={`รวม ${groupName}`} rows={[...shopLines]
         .sort((a, b) => (metricValue(metric, b.cells[focus]) ?? -Number.MAX_VALUE) - (metricValue(metric, a.cells[focus]) ?? -Number.MAX_VALUE) || a.name.localeCompare(b.name, "th"))
         .map((line) => ({ key: line.key, total: line.cells[focus], label: <button type="button" className="ov-link" onClick={() => { setShopPick(line.key); setView("shop"); }}>{line.name}</button> }))} />
+      <Brief title={`${LABEL[focus]} รายสาขา • ${groupName}`} data={shopInsight(LABEL[focus], unitText(focus), shopLines.map((l) => ({ name: l.name, unit: unitText(focus), t: l.cells[focus] })), area[focus], period)} />
     </>}
 
     {view === "shop" && <>
@@ -288,8 +305,10 @@ export default function OverviewAll() {
       {shopLine
         ? <><h2 className="ov-title">{shopLine.name} <small>Performance ราย Product</small></h2>
           <Detail head="Product" rows={PRODUCTS.map((p) => ({ key: p, total: shopLine.cells[p],
-            label: <><i className="ov-dot" style={{ background: COLOR[p] }} />{LABEL[p]}<small>หน่วย {unitText(p)}</small></> }))} /></>
-        : <Matrix lines={shopLines} head="สาขา" metric={metric} />}
+            label: <><i className="ov-dot" style={{ background: COLOR[p] }} />{LABEL[p]}<small>หน่วย {unitText(p)}</small></> }))} />
+          <Brief title={`สรุปสาขา ${shopLine.name}`} data={productInsight(shopLine.name, items(shopLine.cells), period)} /></>
+        : <><Matrix lines={shopLines} head="สาขา" metric={metric} />
+          <Brief title={`เปรียบเทียบสาขา • ${groupName}`} data={matrixInsight("สาขา", shopLines, matrixProducts, period)} /></>}
     </>}
 
     {view === "indy" && <>
@@ -307,10 +326,13 @@ export default function OverviewAll() {
       })}</section>
       {metric === "wow" && <p className="ov-insight">มุม Indy ยังดู WoW ไม่ได้ เพราะข้อมูลรายคนเป็นยอดรวมรายเดือน ไม่มียอดรายวัน</p>}
       <Matrix lines={filtered} head="พนักงาน" metric={metric} />
+      <Brief title={`รายคน • ${shop ? short(shop) : groupName}${position ? ` • ${position}` : ""}`} data={matrixInsight("คน", filtered, matrixProducts,
+        { daysLeft: Math.max(0, month.days - Number((people?.asOf ?? month.asOf).slice(-2))), asOfDay: Number((people?.asOf ?? month.asOf).slice(-2)) })} />
     </>}
 
     <footer className="ov-note">
       <p>% = Run Rate ÷ Target (เขียว ≥100%, เหลือง 85–99.9%, แดง &lt;85%) • MoM = Run Rate เทียบ Actual เดือนก่อน • WoW = สัปดาห์ที่เลือกเทียบสัปดาห์ก่อน จำนวนวันเท่ากัน{week ? ` (${week.label} • ${formatWowRange(week.start, week.end)})` : ""}</p>
+      <p>กล่องสรุปผู้บริหารคำนวณอัตโนมัติจากตัวเลขตามตัวกรอง ข้อเสนอแนะเป็นแนวทางตั้งต้น ควรปรับตามหน้างาน</p>
       <p>Area/Shop ใช้เป้าร้านจาก Google Sheet ส่วน Indy ใช้เป้ารายคน (Individual Target) ผลรวมจึงไม่เท่ากัน • TVS นับยอดขายเฉพาะ TVS NOW ในข้อมูลรายคน เทียบเป้า TVS</p>
     </footer>
   </main>;
