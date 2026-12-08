@@ -558,6 +558,9 @@ export default function Home() {
           <a className="mongkol-nav-link" href="#/overview" aria-label="เปิดหน้าสรุปภาพรวม All Product">
             <i>ALL</i><span>ภาพรวม All Product • Area / Shop / Indy</span><b>เปิดหน้า</b>
           </a>
+          <a className="mongkol-nav-link" href="#/tol" aria-label="เปิดหน้า TOL Connect / Register">
+            <i>TOL</i><span>TOL Connect / Register • Shop / Indy</span><b>เปิดหน้า</b>
+          </a>
           <a className="mongkol-nav-link" href="#/mongkol" aria-label="เปิดหน้า Performance เบอร์มงคล">
             <i>MNG</i><span>Performance เบอร์มงคล</span><b>เปิดหน้า</b>
           </a>

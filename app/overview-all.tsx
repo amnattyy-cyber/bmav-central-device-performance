@@ -49,13 +49,13 @@ function metricNote(m: Metric, t: Total) {
 }
 const ach = (t?: Total) => t && t.target > 0 ? t.rr / t.target : null;
 
-const GROUPS: Record<string, { label: string; shops: string[] }> = {
+export const GROUPS: Record<string, { label: string; shops: string[] }> = {
   pornthep: { label: "FRM พรเทพ", shops: [
     "True Shop Station Lotus's Rama 4", "Kiosk Lotus's Ramindra", "True Shop Fortune Town 1Fl.",
     "True Shop Supreme Complex (D)", "True Shop Makro Sri Ayutthaya",
   ] },
 };
-const inGroup = (group: string, shop: string) => !GROUPS[group] || GROUPS[group].shops.includes(shop);
+export const inGroup = (group: string, shop: string) => !GROUPS[group] || GROUPS[group].shops.includes(shop);
 
 type SortKey = OverviewProduct | "name" | "pass";
 type Line = { key: string; name: string; sub: string; cells: Record<OverviewProduct, Total>; pass: number };
@@ -105,7 +105,7 @@ function Detail({ head, rows, footer, footerLabel }: { head: string; rows: Detai
   </table></div>;
 }
 
-function Brief({ title, data }: { title: string; data: Insight }) {
+export function Brief({ title, data }: { title: string; data: Insight }) {
   const blocks = [["สรุปผู้บริหาร", data.summary, "sum"], ["ความเสี่ยง", data.risks, "risk"], ["จุดที่ต้องปรับ", data.fixes, "fix"], ["ข้อเสนอแนะ", data.actions, "act"]] as const;
   return <section className="ov-brief" aria-label={title}>
     <h3>{title}</h3>
