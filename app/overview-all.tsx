@@ -27,7 +27,7 @@ const tone = (n: number | null) => n === null ? "na" : n >= 1 ? "good" : n >= 0.
 const short = (s: string) => s.replace(/^True Shop (Station |at )?/, "");
 const dateText = (iso: string) => new Date(`${iso}T00:00:00+07:00`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 
-type Total = { target: number; mtd: number; rr: number; prev: number; week: number; base: number; weekMissing: boolean };
+type Total = { target: number; mtd: number; rr: number; prev: number; week: number; base: number; weekMissing: boolean; achActual?: boolean };
 const empty = (): Total => ({ target: 0, mtd: 0, rr: 0, prev: 0, week: 0, base: 0, weekMissing: false });
 const mom = (t: Total) => t.prev > 0 ? t.rr / t.prev - 1 : null;
 const wow = (t: Total) => !t.weekMissing && t.base > 0 ? t.week / t.base - 1 : null;
@@ -47,7 +47,8 @@ function metricNote(m: Metric, t: Total) {
   if (!t.target) return "ไม่มีเป้า";
   return m === "ach" ? `${fmt(t.mtd)} / ${fmt(t.target)}` : `${pct(ach(t))} ของ ${fmt(t.target)}`;
 }
-const ach = (t?: Total) => t && t.target > 0 ? t.rr / t.target : null;
+// Indy (achActual): %Achieve = Actual ÷ Target; Area / Shop: Run Rate ÷ Target
+const ach = (t?: Total) => t && t.target > 0 ? (t.achActual ? t.mtd : t.rr) / t.target : null;
 
 export const GROUPS: Record<string, { label: string; shops: string[] }> = {
   pornthep: { label: "FRM พรเทพ", shops: [
@@ -219,7 +220,7 @@ export default function OverviewAll() {
     const before = indy[previousKey]?.people.find((x) => x.name === person.name);
     const cells = Object.fromEntries(PRODUCTS.map((p) => {
       const o = unitOf(mode, p) === "qty" ? 0 : 3;
-      return [p, { ...empty(), target: person.v[p][o], mtd: person.v[p][o + 1], rr: person.v[p][o + 2], prev: before?.v[p][o + 1] ?? 0, weekMissing: true }];
+      return [p, { ...empty(), target: person.v[p][o], mtd: person.v[p][o + 1], rr: person.v[p][o + 2], prev: before?.v[p][o + 1] ?? 0, weekMissing: true, achActual: true }];
     })) as Record<OverviewProduct, Total>;
     return { key: `${i}`, name: person.name, sub: `${short(person.shop)} • ${person.position}`, cells, pass: passCount(cells), shop: person.shop, position: person.position };
   }), [people, previousKey, mode, group]);
@@ -319,7 +320,7 @@ export default function OverviewAll() {
         <label>สาขา<select value={shop} onChange={(e) => setShop(e.target.value)}><option value="">ทุกสาขา</option>{shops.map((s) => <option key={s} value={s}>{short(s)}</option>)}</select></label>
         <label>ตำแหน่ง<select value={position} onChange={(e) => setPosition(e.target.value)}><option value="">ทุกตำแหน่ง</option>{positions.map((s) => <option key={s}>{s}</option>)}</select></label>
         <label>ค้นหาชื่อ<input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="พิมพ์ชื่อ" /></label>
-        <small className="ov-asof">{filtered.length} คน</small>
+        <small className="ov-asof">{filtered.length} คน • %Achieve = Actual ÷ Target</small>
       </section>
       <section className="ov-nosale">{PRODUCTS.map((p) => {
         const withTarget = filtered.filter((l) => l.cells[p].target > 0);
@@ -334,7 +335,7 @@ export default function OverviewAll() {
     </>}
 
     <footer className="ov-note">
-      <p>% = Run Rate ÷ Target (เขียว ≥100%, เหลือง 85–99.9%, แดง &lt;85%) • MoM = Run Rate เทียบ Actual เดือนก่อน • WoW = สัปดาห์ที่เลือกเทียบสัปดาห์ก่อน จำนวนวันเท่ากัน{week ? ` (${week.label} • ${formatWowRange(week.start, week.end)})` : ""}</p>
+      <p>% = Run Rate ÷ Target (มุม Indy: %Achieve = Actual ÷ Target ไม่ใช้ Run Rate) (เขียว ≥100%, เหลือง 85–99.9%, แดง &lt;85%) • MoM = Run Rate เทียบ Actual เดือนก่อน • WoW = สัปดาห์ที่เลือกเทียบสัปดาห์ก่อน จำนวนวันเท่ากัน{week ? ` (${week.label} • ${formatWowRange(week.start, week.end)})` : ""}</p>
       <p>กล่องสรุปผู้บริหารคำนวณอัตโนมัติจากตัวเลขตามตัวกรอง ข้อเสนอแนะเป็นแนวทางตั้งต้น ควรปรับตามหน้างาน</p>
       <p>Area/Shop ใช้เป้าร้านจาก Google Sheet ส่วน Indy ใช้เป้ารายคน (Individual Target) ผลรวมจึงไม่เท่ากัน • TVS นับยอดขายเฉพาะ TVS NOW ในข้อมูลรายคน เทียบเป้า TVS</p>
     </footer>

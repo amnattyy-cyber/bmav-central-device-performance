@@ -1,5 +1,5 @@
 // สรุปผู้บริหารแบบคำนวณจากตัวเลขตามตัวกรอง (กติกาคงที่ ไม่ได้เขียนข้อความไว้ล่วงหน้าตามเดือน)
-export type Figures = { target: number; mtd: number; rr: number; prev: number; week: number; base: number; weekMissing: boolean };
+export type Figures = { target: number; mtd: number; rr: number; prev: number; week: number; base: number; weekMissing: boolean; achActual?: boolean };
 export type Item = { name: string; unit: string; t: Figures };
 export type Insight = { summary: string[]; risks: string[]; fixes: string[]; actions: string[] };
 export type Period = { daysLeft: number; asOfDay: number };
@@ -8,7 +8,8 @@ const fmt = (n: number) => new Intl.NumberFormat("th-TH", { maximumFractionDigit
 const average = (n: number) => new Intl.NumberFormat("th-TH", { maximumFractionDigits: n < 10 ? 1 : 0 }).format(n);
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
 const signed = (n: number) => `${n >= 0 ? "+" : ""}${pct(n)}`;
-const ach = (t: Figures) => t.target > 0 ? t.rr / t.target : null;
+// Indy (achActual): %Achieve = Actual ÷ Target; Area / Shop: Run Rate ÷ Target
+const ach = (t: Figures) => t.target > 0 ? (t.achActual ? t.mtd : t.rr) / t.target : null;
 const mom = (t: Figures) => t.prev > 0 ? t.rr / t.prev - 1 : null;
 const wow = (t: Figures) => !t.weekMissing && t.base > 0 ? t.week / t.base - 1 : null;
 const list = (parts: string[], max = 4) => parts.slice(0, max).join(", ") + (parts.length > max ? ` และอีก ${parts.length - max}` : "");
