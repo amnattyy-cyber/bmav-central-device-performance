@@ -34,6 +34,21 @@ const NO_SALES: Record<Kind, Record<string, [number, number]>> = {
   },
 };
 
+// เบอร์มงคล (Postpaid Subs) รายคน BMA V จาก Retail WW Performance Dashboard · ข้อมูล ณ 2 ธ.ค. 2026
+// KPI: Matching / Non Matching 8 Sub ต่อคน, COCO / Hall 5 Sub ต่อคน · [คน, เป้า, ยอดจริง, No Sales]
+const MONGKOL = {
+  asOf: "2 ธ.ค. 2026",
+  area: { n: 128, tg: 1015, act: 62, zero: 90 },
+  all15: { n: 1536, tg: 11421, act: 646, zero: 1080 },
+  shops: [
+    ["Central World 4Fl.", 22, 176, 10, 14], ["Central Festival East Ville", 17, 136, 4, 14], ["Central Rama 3", 15, 120, 8, 10],
+    ["Central Rama 9 4Fl.", 15, 120, 16, 8], ["Central Rama 9", 7, 56, 0, 7], ["Silom Complex", 8, 64, 1, 7], ["Emquartier", 14, 112, 12, 7],
+    ["Terminal 21", 7, 56, 5, 5], ["Chamchuri Square 1", 5, 40, 0, 5], ["Supreme Complex (D)", 3, 15, 0, 3], ["Fortune Town 1Fl.", 4, 32, 1, 3],
+    ["Mahboon Krong 4Fl.", 5, 40, 4, 2], ["Lotus's Rama 4", 2, 16, 0, 2], ["U Chu Liang Building", 2, 16, 0, 2], ["Lotus's Ramindra", 2, 16, 1, 1],
+  ] as [string, number, number, number, number][],
+  types: [["RR_Multi", 61, 479, 12, 52], ["Ret_chpn_1", 37, 296, 18, 25], ["RR_ITF", 21, 168, 18, 10], ["RR_ITF_Apple", 9, 72, 14, 3]] as [string, number, number, number, number][],
+};
+
 type PdtRow = { type: string; people: number; target: number; pdt: number; ach: number; noSales: number; low: number };
 type Content = {
   title: string; unit: string; unitLong: string; rank: { area: string; areaAvg: string; second: string; third: string; kpi: string };
@@ -70,7 +85,7 @@ const CONTENT: Record<Kind, Content> = {
       ["9–22 ธ.ค.", "หัวหน้างานประกบกลุ่ม Bottom และ Multi-skill", "RM", "PDT RR_Multi 8,689 → 13,000 บาท/คน"],
       ["10 ธ.ค. → ทุกวัน", "ลูกค้า Dtac รายเดือนเดิมที่เปลี่ยนโปรยาก: เสนอ Device Bundle รุ่นเริ่มต้น ร่วมกับ PC ในร้าน (เช่น Samsung)", "RM / ทีมขายหน้าร้าน", "ยอด Device Bundle ต่อวัน"],
     ],
-    follow: [["%RR Revenue", "69.9%", "80%", "90%"], ["No Sales (คน)", "9", "0", "0"], ["PDT RR_Multi (บาท/คน)", "8,689", "11,000", "13,000"], ["เบอร์มงคล", "รอข้อมูล ธ.ค.", "[เป้า]", "[เป้า]"]],
+    follow: [["%RR Revenue", "69.9%", "80%", "90%"], ["No Sales (คน)", "9", "0", "0"], ["PDT RR_Multi (บาท/คน)", "8,689", "11,000", "13,000"], ["เบอร์มงคล No Sales (คน)", "90 (ณ 2 ธ.ค.)", "≤60", "≤40"]],
   },
   TOL: {
     title: "TrueOnline (TOL)", unit: "Link", unitLong: "Qty (Link)",
@@ -193,6 +208,28 @@ export default function Feedback({ kind }: { kind: Kind }) {
       </div>
       <p className="fb-src">{c.pdtNote} · ที่มา: PDT By Indy (เป้ารายคน Individual Target ธ.ค.) ข้อมูล ณ 7 ธ.ค. 2026 · เป้าที่ “ต้องขยับขึ้น” เป็นค่าที่เสนอ</p>
     </section>
+
+    {kind === "POST" && <section className="fb-sec">
+      <h2><b>2.1</b> เบอร์มงคล (Postpaid Subs) รายคน</h2>
+      <p className="fb-lead">No Sales {MONGKOL.area.zero} จาก {MONGKOL.area.n} คน ({pct(MONGKOL.area.zero / MONGKOL.area.n)}) · RR_Multi ยังไม่มียอด {MONGKOL.types[0][4]} จาก {MONGKOL.types[0][1]} คน</p>
+      <div className="fb-kpis">
+        <div><small>เป้า BMA V (Sub)</small><strong>{fmt(MONGKOL.area.tg)}</strong><span>8 Sub/คน (COCO 5 Sub/คน)</span></div>
+        <div className="fb-bad"><small>ยอดจริง ณ {MONGKOL.asOf}</small><strong>{fmt(MONGKOL.area.act)}</strong><span>{pct(MONGKOL.area.act / MONGKOL.area.tg)} ของเป้า · {(MONGKOL.area.act / MONGKOL.area.n).toFixed(2)} Sub/คน</span></div>
+        <div className="fb-bad"><small>No Sales</small><strong>{MONGKOL.area.zero} คน</strong><span>เฉลี่ย 15 Area {pct(MONGKOL.all15.zero / MONGKOL.all15.n)} ({fmt(MONGKOL.all15.zero)} จาก {fmt(MONGKOL.all15.n)} คน)</span></div>
+      </div>
+      <div className="fb-split">
+        <div className="fb-tbox"><table className="fb-table">
+          <thead><tr><th className="l">สาขา</th><th>คน</th><th>เป้า</th><th>ยอดจริง</th><th>No Sales</th></tr></thead>
+          <tbody>{MONGKOL.shops.map(([s, n, tg, a, z]) => <tr key={s}><td className="l">{s}</td><td>{n}</td><td>{tg}</td><td>{a}</td><td className={z / n >= 0.7 ? "fb-r" : ""}>{z} จาก {n}</td></tr>)}</tbody>
+          <tfoot><tr><th className="l">BMA V รวม</th><td>{MONGKOL.area.n}</td><td>{fmt(MONGKOL.area.tg)}</td><td>{MONGKOL.area.act}</td><td>{MONGKOL.area.zero} จาก {MONGKOL.area.n}</td></tr></tfoot>
+        </table></div>
+        <div className="fb-tbox"><table className="fb-table">
+          <thead><tr><th className="l">Type Indy</th><th>คน</th><th>ยอดจริง</th><th>Sub/คน</th><th>No Sales</th></tr></thead>
+          <tbody>{MONGKOL.types.map(([s, n, , a, z]) => <tr key={s}><td className="l">{s}</td><td>{n}</td><td>{a}</td><td>{(a / n).toFixed(2)}</td><td className={z / n >= 0.7 ? "fb-r" : ""}>{z} ({Math.round(z / n * 100)}%)</td></tr>)}</tbody>
+        </table></div>
+      </div>
+      <p className="fb-src">ที่มา: Retail WW Performance Dashboard · เบอร์มงคล (Indi) · รายชื่อผู้เข้าร่วมการแข่งขันเบอร์มงคล · ข้อมูล ณ {MONGKOL.asOf} (ยอด 2 วันแรกของเดือน) · สีแดง = No Sales ตั้งแต่ 70%</p>
+    </section>}
 
     <section className="fb-sec">
       <h2><b>3</b> สาเหตุหลัก</h2>
