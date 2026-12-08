@@ -187,3 +187,11 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .ov-empty{text-align:center;padding:20px}footer.ov-note{display:block;font-size:12px;color:#6b7a93;margin-top:12px}
 @media(max-width:600px){.ov-page{padding:8px}.ov-asof{margin-left:0;width:100%}.ov-cards{grid-template-columns:1fr}.ov-table tbody th{min-width:120px}}
 .ov-table td:last-child strong{display:inline}
+.ov-card{cursor:pointer}.ov-card.ov-selected{border-color:#0b1f3a;box-shadow:0 0 0 2px #0b1f3a}
+.ov-title{font-size:18px;margin:18px 0 8px;padding-left:10px;border-left:5px solid #0b1f3a}.ov-title small{font-size:12px;font-weight:400;color:#6b7a93;margin-left:8px}
+.ov-table.ov-detail{min-width:720px}.ov-detail td,.ov-detail tbody th{padding-top:11px;padding-bottom:11px}
+.ov-detail tfoot td,.ov-detail tfoot th{background:#eef3fa;font-weight:800;text-align:right}.ov-detail tfoot th{text-align:left;position:sticky;left:0}
+.ov-link{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#1d4ed8;cursor:pointer;text-align:left;text-decoration:underline}
+.ov-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.ov-bar .ov-shop-pick select{min-width:280px;font-size:16px;font-weight:700}
+.ov-table-wrap:has(.ov-detail){max-height:none}

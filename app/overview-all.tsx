@@ -71,6 +71,24 @@ function Matrix({ lines, head, metric }: { lines: Line[]; head: string; metric: 
   </table>{!sorted.length && <p className="ov-empty">ไม่พบข้อมูลตามตัวกรอง</p>}</div>;
 }
 
+const changeClass = (v: number | null) => v === null ? "" : v >= 0 ? "ov-up" : "ov-down";
+type DetailRow = { key: string; label: React.ReactNode; total: Total };
+
+function Detail({ head, rows, footer }: { head: string; rows: DetailRow[]; footer?: Total }) {
+  const cells = (t: Total) => <>
+    <td>{t.target ? fmt(t.target) : "—"}</td><td>{fmt(t.mtd)}</td><td>{fmt(t.rr)}</td>
+    <td className={`ov-${tone(ach(t))}`}><strong>{pct(ach(t))}</strong></td>
+    <td>{t.target ? fmt(Math.max(0, t.target - t.mtd)) : "—"}</td>
+    <td className={changeClass(mom(t))}>{signed(mom(t))}</td>
+    <td className={changeClass(wow(t))}>{signed(wow(t))}</td>
+  </>;
+  return <div className="ov-table-wrap"><table className="ov-table ov-detail">
+    <thead><tr><th>#</th><th>{head}</th><th>Target</th><th>Actual</th><th>Run Rate</th><th>%Achieve</th><th>Gap ถึงเป้า</th><th>MoM</th><th>WoW</th></tr></thead>
+    <tbody>{rows.map((r, i) => <tr key={r.key}><td>{i + 1}</td><th scope="row">{r.label}</th>{cells(r.total)}</tr>)}</tbody>
+    {footer && <tfoot><tr><td /><th scope="row">รวม Area</th>{cells(footer)}</tr></tfoot>}
+  </table></div>;
+}
+
 export default function OverviewAll() {
   const [data, setData] = useState(fallback);
   const [live, setLive] = useState(false);
@@ -82,6 +100,8 @@ export default function OverviewAll() {
   const [search, setSearch] = useState("");
   const [metric, setMetric] = useState<Metric>("ach");
   const [weekId, setWeekId] = useState("");
+  const [focus, setFocus] = useState<OverviewProduct>("POST");
+  const [shopPick, setShopPick] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -148,6 +168,10 @@ export default function OverviewAll() {
   const positions = [...new Set(indyLines.map((l) => l.position))].sort();
   const filtered = indyLines.filter((l) => (!shop || l.shop === shop) && (!position || l.position === position)
     && l.name.toLowerCase().includes(search.trim().toLowerCase()));
+  const ALL_SHOPS = "__all__";
+  const shopValue = shopPick === ALL_SHOPS || shopLines.some((l) => l.key === shopPick)
+    ? shopPick : [...shopLines].sort((a, b) => a.name.localeCompare(b.name, "th"))[0]?.key ?? ALL_SHOPS;
+  const shopLine = shopLines.find((l) => l.key === shopValue);
   const unitText = (p: OverviewProduct) => unitOf(mode, p) === "qty" ? "Qty" : "บาท";
   const ranked = PRODUCTS.filter((p) => ach(area[p]) !== null).sort((a, b) => ach(area[b])! - ach(area[a])!);
 
@@ -167,7 +191,7 @@ export default function OverviewAll() {
         <option value="std">มาตรฐาน (TOL = Qty, อื่นๆ = บาท)</option><option value="amt">Net Amount ทั้งหมด</option><option value="qty">Qty ทั้งหมด</option></select></label>
       <label>มุมมอง<select value={metric} onChange={(e) => setMetric(e.target.value as Metric)}>
         {METRICS.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
-      {metric === "wow" && view !== "indy" && week && <label>Week<select value={week.id} onChange={(e) => setWeekId(e.target.value)}>
+      {view !== "indy" && week && <label>Week<select value={week.id} onChange={(e) => setWeekId(e.target.value)}>
         {weeks.map((w) => <option key={w.id} value={w.id}>{w.label} • {formatWowRange(w.start, w.end)}{w.end > month.asOf ? " (ยังไม่ครบ)" : ""}</option>)}</select></label>}
       <small className="ov-asof">{view === "indy"
         ? (people ? `ข้อมูลรายคนถึง ${dateText(people.asOf)} • PDT By Indy` : "")
@@ -179,7 +203,9 @@ export default function OverviewAll() {
         const t = area[p];
         const a = ach(t);
         const change = mom(t), weekly = wow(t);
-        return <article key={p} className="ov-card" style={{ borderTopColor: COLOR[p] }}>
+        return <article key={p} className={`ov-card${focus === p ? " ov-selected" : ""}`} style={{ borderTopColor: COLOR[p] }}
+          role="button" tabIndex={0} aria-pressed={focus === p} onClick={() => setFocus(p)}
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFocus(p); } }}>
           <header><h2>{LABEL[p]}</h2><span className={`ov-pill ov-${metricTone(metric, t)}`}>{metricText(metric, t)}</span></header>
           <div className="ov-meter"><i style={{ width: `${Math.min((a ?? 0) * 100, 100)}%`, background: COLOR[p] }} /></div>
           <dl>
@@ -195,9 +221,25 @@ export default function OverviewAll() {
         </article>;
       })}</section>
       {!!ranked.length && <p className="ov-insight">เรียงตาม %RR เทียบเป้า: {ranked.map((p) => `${LABEL[p]} ${pct(ach(area[p]))}`).join(" › ")}</p>}
+      <h2 className="ov-title" style={{ borderLeftColor: COLOR[focus] }}>{LABEL[focus]} รายสาขา <small>หน่วย {unitText(focus)} • เรียงตาม {METRICS.find(([key]) => key === metric)![1]} • กดชื่อสาขาเพื่อดูทุก Product</small></h2>
+      <Detail head="สาขา" footer={area[focus]} rows={[...shopLines]
+        .sort((a, b) => (metricValue(metric, b.cells[focus]) ?? -Number.MAX_VALUE) - (metricValue(metric, a.cells[focus]) ?? -Number.MAX_VALUE) || a.name.localeCompare(b.name, "th"))
+        .map((line) => ({ key: line.key, total: line.cells[focus], label: <button type="button" className="ov-link" onClick={() => { setShopPick(line.key); setView("shop"); }}>{line.name}</button> }))} />
     </>}
 
-    {view === "shop" && <Matrix lines={shopLines} head="สาขา" metric={metric} />}
+    {view === "shop" && <>
+      <section className="ov-bar">
+        <label className="ov-shop-pick">เลือกสาขา<select value={shopValue} onChange={(e) => setShopPick(e.target.value)}>
+          {[...shopLines].sort((a, b) => a.name.localeCompare(b.name, "th")).map((line) => <option key={line.key} value={line.key}>{line.name}</option>)}
+          <option value={ALL_SHOPS}>เปรียบเทียบทุกสาขา</option></select></label>
+        {shopLine && <small className="ov-asof">ผ่านเป้า {shopLine.pass}/{PRODUCTS.filter((p) => shopLine.cells[p].target > 0).length} Product</small>}
+      </section>
+      {shopLine
+        ? <><h2 className="ov-title">{shopLine.name} <small>Performance ราย Product</small></h2>
+          <Detail head="Product" rows={PRODUCTS.map((p) => ({ key: p, total: shopLine.cells[p],
+            label: <><i className="ov-dot" style={{ background: COLOR[p] }} />{LABEL[p]}<small>หน่วย {unitText(p)}</small></> }))} /></>
+        : <Matrix lines={shopLines} head="สาขา" metric={metric} />}
+    </>}
 
     {view === "indy" && <>
       <section className="ov-bar">
