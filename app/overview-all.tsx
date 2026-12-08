@@ -61,7 +61,7 @@ type SortKey = OverviewProduct | "name" | "pass";
 type Line = { key: string; name: string; sub: string; cells: Record<OverviewProduct, Total>; pass: number };
 const passCount = (cells: Record<OverviewProduct, Total>) => PRODUCTS.filter((p) => (ach(cells[p]) ?? 0) >= 1).length;
 
-function Matrix({ lines, head, metric }: { lines: Line[]; head: string; metric: Metric }) {
+function Matrix({ lines, head, metric, total, totalLabel }: { lines: Line[]; head: string; metric: Metric; total?: Record<OverviewProduct, Total>; totalLabel?: string }) {
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "pass", dir: -1 });
   const value = (l: Line, k: SortKey) => k === "pass" ? l.pass : k === "name" ? 0 : metricValue(metric, l.cells[k]) ?? -Number.MAX_VALUE;
   const sorted = [...lines].sort((a, b) => sort.dir * (sort.key === "name" ? a.name.localeCompare(b.name, "th") : value(a, sort.key) - value(b, sort.key))
@@ -69,18 +69,21 @@ function Matrix({ lines, head, metric }: { lines: Line[]; head: string; metric: 
   const th = (key: SortKey, label: string) => <th key={key} aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
     <button type="button" onClick={() => setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : key === "name" ? 1 : -1 }))}>
       {label}{sort.key === key ? (sort.dir === 1 ? " ▲" : " ▼") : ""}</button></th>;
+  const productCells = (cells: Record<OverviewProduct, Total>) => PRODUCTS.map((p) => {
+    const c = cells[p];
+    return <td key={p} className={`ov-${metricTone(metric, c)}`} title={`${LABEL[p]} • Target ${fmt(c.target)} • Actual ${fmt(c.mtd)} • RR ${fmt(c.rr)}`}>
+      <strong>{metric === "actual" || metric === "rr" ? <Num n={metric === "actual" ? c.mtd : c.rr} /> : metricText(metric, c)}</strong><small>{metricNote(metric, c)}</small></td>;
+  });
   return <div className="ov-table-wrap"><table className="ov-table">
     <thead><tr><th>#</th>{th("name", head)}{PRODUCTS.map((p) => th(p, LABEL[p]))}{th("pass", "ผ่านเป้า")}</tr></thead>
     <tbody>{sorted.map((l, i) => <tr key={l.key}>
       <td>{i + 1}</td>
       <th scope="row">{l.name}{l.sub && <small>{l.sub}</small>}</th>
-      {PRODUCTS.map((p) => {
-        const c = l.cells[p];
-        return <td key={p} className={`ov-${metricTone(metric, c)}`} title={`${LABEL[p]} • Target ${fmt(c.target)} • Actual ${fmt(c.mtd)} • RR ${fmt(c.rr)}`}>
-          <strong>{metric === "actual" || metric === "rr" ? <Num n={metric === "actual" ? c.mtd : c.rr} /> : metricText(metric, c)}</strong><small>{metricNote(metric, c)}</small></td>;
-      })}
+      {productCells(l.cells)}
       <td><strong>{l.pass}</strong>/{PRODUCTS.filter((p) => l.cells[p].target > 0).length}</td>
     </tr>)}</tbody>
+    {total && <tfoot><tr><td /><th scope="row">{totalLabel}</th>{productCells(total)}
+      <td><strong>{passCount(total)}</strong>/{PRODUCTS.filter((p) => total[p].target > 0).length}</td></tr></tfoot>}
   </table>{!sorted.length && <p className="ov-empty">ไม่พบข้อมูลตามตัวกรอง</p>}</div>;
 }
 
@@ -307,7 +310,7 @@ export default function OverviewAll() {
           <Detail head="Product" rows={PRODUCTS.map((p) => ({ key: p, total: shopLine.cells[p],
             label: <><i className="ov-dot" style={{ background: COLOR[p] }} />{LABEL[p]}<small>หน่วย {unitText(p)}</small></> }))} />
           <Brief title={`สรุปสาขา ${shopLine.name}`} data={productInsight(shopLine.name, items(shopLine.cells), period)} /></>
-        : <><Matrix lines={shopLines} head="สาขา" metric={metric} />
+        : <><Matrix lines={shopLines} head="สาขา" metric={metric} total={area} totalLabel={`รวม ${groupName}`} />
           <Brief title={`เปรียบเทียบสาขา • ${groupName}`} data={matrixInsight("สาขา", shopLines, matrixProducts, period)} /></>}
     </>}
 
