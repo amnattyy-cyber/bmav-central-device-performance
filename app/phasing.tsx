@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toBlob } from "html-to-image";
 import portionJson from "./week-portion.json";
+import decJson from "./phasing-dec.json";
 import shopJson from "./overview-shop.json";
 import { loadShopData, OVERVIEW_PRODUCTS as PRODUCTS, type OverviewProduct, type ShopData, type ShopRow } from "./overview-data";
 import { GROUPS, inGroup } from "./overview-all";
@@ -13,6 +14,7 @@ const portion = portionJson as unknown as { days: Record<string, number[]>; shee
 const fallback = shopJson as unknown as ShopData;
 const LABEL: Record<OverviewProduct, string> = { POST: "Postpaid", TOL: "True Online", DEVICE: "Device", GIA: "GIA", PRE: "Prepaid", TVS: "TrueVisions" };
 const SHEET: Partial<Record<OverviewProduct, string>> = { POST: "POST", TOL: "TOL", DEVICE: "Device", GIA: "GIA", PRE: "PREPAID" };
+const decFile = decJson as unknown as { month: string; periods: number[]; fraction: Record<string, number[]> };
 const DOW = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const GREEN = "#0f766e", RED = "#c0392b", GREY = "#cbd5e1", NAVY = "#0f2a2e";
 type Metric = "std" | "qty" | "amt";
@@ -85,10 +87,19 @@ export default function Phasing() {
   const ratioOf = (p: OverviewProduct) => weekendRatio(Object.entries(data).filter(([k, m]) => k < monthKey && m.asOf >= `${k}-${String(m.days).padStart(2, "0")}`)
     .map(([k, m]) => ({ month: k, daily: Array.from({ length: m.days }, (_, d) => m.rows.filter((r) => r[1] === p && r[2] === unitOf(metric, p)).reduce((s, r) => s + (r[7][d] || 0), 0)) })));
 
+  const fileKey = (p: OverviewProduct) => (p === "DEVICE" ? "DEVICE" : p) in decFile.fraction ? (p === "DEVICE" ? "DEVICE" : p) : "";
+  const phaseOf = (p: OverviewProduct, share: number[]) => {
+    const k = fileKey(p);
+    if (monthKey === decFile.month && k && decFile.fraction[k].length === days) {
+      const base = phase(monthKey, days, lens, share, 1), fraction = decFile.fraction[k];
+      return { ...base, fraction, periodShare: lens.map((len, i) => fraction.slice(starts[i] - 1, starts[i] - 1 + len).reduce((a, b) => a + b, 0)) };
+    }
+    return phase(monthKey, days, lens, share, ratioOf(p));
+  };
   const calcFor = (p: OverviewProduct, rows: ShopRow[]): Calc => {
     const sheet = SHEET[p] ? sheets[SHEET[p]!] : undefined;
     const share = sheet ? sheet.share : lens.map((n) => n / days);
-    const ph = phase(monthKey, days, lens, share, ratioOf(p));
+    const ph = phaseOf(p, share);
     const target = rows.reduce((s, r) => s + r[3], 0);
     const daily = sumDaily(rows);
     const dayTarget = ph.fraction.map((f) => f * target);
@@ -110,7 +121,8 @@ export default function Phasing() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [month, data, metric, group, shopValue]);
   const c = all[product];
-  const ph = phase(monthKey, days, lens, (SHEET[product] ? sheets[SHEET[product]!] : undefined)?.share ?? lens.map((n) => n / days), ratioOf(product));
+  const ph = phaseOf(product, (SHEET[product] ? sheets[SHEET[product]!] : undefined)?.share ?? lens.map((n) => n / days));
+  const fromFile = monthKey === decFile.month && !!fileKey(product);
   const unitName = unitOf(metric, product) === "qty" ? "QTY" : "Net Amount";
 
   const shopCalcs = useMemo(() => [...new Set(sel(month.rows, product).map((r) => r[0]))].map((n) => ({ name: n, c: calcFor(product, sel(month.rows, product, n)) })).filter((x) => x.c.target > 0),
@@ -189,7 +201,7 @@ export default function Phasing() {
       <div className="ph-title">
         <span>DAILY TARGET PHASING • 8-7-7-9 • BMA V - CENTRAL</span>
         <h1>🗓️ 8-7-7-9 — เป้ารายวันตามจังหวะเดือน</h1>
-        <p>เป้าแต่ละช่วง = เป้าเดือน × Portion จากไฟล์ Summary 877X • กระจายรายวันโดยให้เสาร์-อาทิตย์หนักกว่าวันทำงานตามประวัติ BMA V (Weekday : Weekend = 1 : {ph.weights.find((w, i) => ph.weekend[i])?.toFixed(2) ?? "1"}) • ข้อมูลจริงถึง {dateText(month.asOf)} • {live ? "Google Sheet Live" : "ข้อมูลสำรอง"}</p>
+        <p>{fromFile ? `เป้ารายวัน = % Phasing จากไฟล์ December Phasing Weekday/Weekend 8-7-7-9 (Portion รายช่วง × สัดส่วนวันธรรมดา/วันหยุดจากยอด Oct) • P1 ${lens[0]} วัน · P2 ${lens[1]} · P3 ${lens[2]} · P4 ${lens[3]}` : `เป้าแต่ละช่วง = เป้าเดือน × Portion จากไฟล์ Summary 877X • กระจายรายวันโดยให้เสาร์-อาทิตย์หนักกว่าวันทำงานตามประวัติ BMA V`} • ข้อมูลจริงถึง {dateText(month.asOf)} • {live ? "Google Sheet Live" : "ข้อมูลสำรอง"}</p>
       </div>
       <div className="ph-actions" data-no-capture><button type="button" onClick={capture} disabled={saving}>{saving ? "กำลังบันทึก…" : "📷 บันทึกภาพ"}</button></div>
       <div className="ph-periods">{lens.map((len, k) => <button key={k} type="button" aria-pressed={period === k} onClick={() => setPeriod(k)}>
@@ -329,6 +341,6 @@ export default function Phasing() {
           shopAch.map((x) => [short(x.name), Math.round(x.c.target), Math.round(x.c.tToDate), x.c.actual, (x.a * 100).toFixed(1), x.c.evenAch === null ? "" : (x.c.evenAch * 100).toFixed(1), Math.round(x.c.actual - x.c.tToDate)]))}>Export CSV</button>
       </Card>
     </div>
-    <footer className="ov-note">เป้าช่วง P1–P4 = เป้าเดือน × Portion (ไฟล์ Summary 877X, ค่าเฉลี่ย Aug–Oct) • กระจายรายวันโดยวันเสาร์-อาทิตย์หนักกว่าวันธรรมดาตามประวัติยอดขาย BMA V เดือนก่อน • %Ach = Actual ÷ Target สะสม (เขียว ≥100%, เหลือง 85–99%, แดง &lt;85%) • "ปรับตาม Gap" = กระจายเป้าที่ขาดไปให้วันที่เหลือตามสัดส่วน Phasing • Portion ของ TOL ในไฟล์เป็น Net Amount ใช้กับ QTY • * = ไม่มี Portion ในไฟล์ ใช้สัดส่วนตามจำนวนวัน</footer>
+    <footer className="ov-note">เป้าช่วง P1–P4 = เป้าเดือน × Portion (ไฟล์ Summary 877X, ค่าเฉลี่ย Aug–Oct) • กระจายรายวันโดยวันเสาร์-อาทิตย์หนักกว่าวันธรรมดาตามประวัติยอดขาย BMA V เดือนก่อน • %Ach = Actual ÷ Target สะสม (เขียว ≥100%, เหลือง 85–99%, แดง &lt;85%) • "ปรับตาม Gap" = กระจายเป้าที่ขาดไปให้วันที่เหลือตามสัดส่วน Phasing • ธ.ค. ใช้ % Phasing รายวันจากไฟล์ December Phasing (WD/WE) • Portion ของ TOL เป็น Net Amount ใช้กับ QTY • * = ไม่มี Portion ในไฟล์ ใช้สัดส่วนตามจำนวนวัน</footer>
   </main>;
 }
