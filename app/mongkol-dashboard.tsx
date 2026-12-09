@@ -39,9 +39,11 @@ export default function MongkolDashboard() {
         }
       }
     };
-    void sync();
-    const interval = window.setInterval(sync, 5 * 60 * 1000);
-    const onVisibility = () => { if (document.visibilityState === "visible") void sync(); };
+    // ปิด Google Sheet sync ไว้ก่อน (ชีตยังเป็นข้อมูล ต.ค.) · ใช้ข้อมูลจาก Lucky Number by Employee ที่อัปเดตใน mongkol-data.json
+    const USE_SHEET = false;
+    if (USE_SHEET) void sync();
+    const interval = window.setInterval(() => { if (USE_SHEET) void sync(); }, 5 * 60 * 1000);
+    const onVisibility = () => { if (USE_SHEET && document.visibilityState === "visible") void sync(); };
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
       active = false;
@@ -77,15 +79,14 @@ export default function MongkolDashboard() {
   return <main className={`mongkol-page${captureMode ? " mongkol-capture-mode" : ""}`}>
     <section className="panel mongkol-panel" aria-label="Performance เบอร์มงคล">
       <div className="section-head mongkol-heading">
-        <div><span>OCTOBER 2026 • SPECIAL NUMBER PERFORMANCE</span><h1>Performance เบอร์มงคล</h1><p>{data.meta.area} • Data as of {dataAsOfLabel} • {syncSource === "sheet" ? "Google Sheet Live • อัปเดตทุก 5 นาที" : "ข้อมูลสำรอง • Google Sheet ยังไม่พร้อมใช้งาน"}</p></div>
+        <div><span>{data.meta.month.toUpperCase()} • SPECIAL NUMBER PERFORMANCE</span><h1>Performance เบอร์มงคล</h1><p>{data.meta.area} • Data as of {dataAsOfLabel} • {syncSource === "sheet" ? "Google Sheet Live • อัปเดตทุก 5 นาที" : "ข้อมูลจาก Lucky Number by Employee (Lucky Number FLAG = Y)"}</p></div>
         <div className="mongkol-actions">
-          <a href="https://docs.google.com/spreadsheets/d/1HnloV7TpFMWDrHgcCEUTaJKKDz2Zgb8WjQPCSvfn-Ns/edit">Google Sheet</a>
           <a href={backHref}>กลับ Dashboard หลัก</a>
         </div>
       </div>
       <div className="mongkol-kpis">
         <article><span>Target เดือน</span><strong>{money(totals.target)} QTY</strong></article>
-        <article><span>Actual ถึง {dayCount} ต.ค.</span><strong>{money(totals.actual)} QTY</strong></article>
+        <article><span>Actual ถึง {dayCount} {({ January: "ม.ค.", February: "ก.พ.", March: "มี.ค.", April: "เม.ย.", May: "พ.ค.", June: "มิ.ย.", July: "ก.ค.", August: "ส.ค.", September: "ก.ย.", October: "ต.ค.", November: "พ.ย.", December: "ธ.ค." } as Record<string, string>)[data.meta.month.split(" ")[0]] ?? ""}</span><strong>{money(totals.actual)} QTY</strong></article>
         <article><span>%ACH</span><strong>{percent(totals.target ? totals.actual / totals.target : 0)}</strong></article>
         <article><span>Forecast สิ้นเดือน</span><strong>{money(totals.forecast)} QTY</strong></article>
         <article><span>No Sale</span><strong>{money(totals.noSale)} / {money(totals.indyCount)}</strong><small>Indy</small></article>
@@ -109,10 +110,10 @@ export default function MongkolDashboard() {
         <article className="indy-track"><span>On Track</span><strong>{data.indySummary.onTrack}</strong><small>Forecast ถึง Target</small></article>
       </div>
       <div className="mongkol-indy-directory">
-        <div className="mongkol-indy-directory-head"><h2>ราย Indy • ข้อมูล 1–{dayCount} Oct</h2><div className="mongkol-indy-directory-controls"><label><span>เลือกสาขา</span><select aria-label="เลือกสาขา" value={shopFilter} onChange={(event) => setShopFilter(event.target.value)}><option value="all">ทุกสาขา</option>{indyShops.map((shop) => <option key={shop.shopCode} value={shop.shopCode}>{shop.shopName}</option>)}</select></label><label><span className="sr-only">ค้นหา Indy</span><input aria-label="ค้นหา Indy" placeholder="ค้นหาชื่อหรือสาขา" value={nameQuery} onChange={(event) => setNameQuery(event.target.value)} /></label></div></div>
+        <div className="mongkol-indy-directory-head"><h2>ราย Indy • ข้อมูล {data.meta.actualLabel || `1–${dayCount}`}</h2><div className="mongkol-indy-directory-controls"><label><span>เลือกสาขา</span><select aria-label="เลือกสาขา" value={shopFilter} onChange={(event) => setShopFilter(event.target.value)}><option value="all">ทุกสาขา</option>{indyShops.map((shop) => <option key={shop.shopCode} value={shop.shopCode}>{shop.shopName}</option>)}</select></label><label><span className="sr-only">ค้นหา Indy</span><input aria-label="ค้นหา Indy" placeholder="ค้นหาชื่อหรือสาขา" value={nameQuery} onChange={(event) => setNameQuery(event.target.value)} /></label></div></div>
         <div className="table-wrap mongkol-indy-name-wrap"><table className="mongkol-indy-name-table"><thead><tr>
           <th>name_eng</th><th>sname_eng</th><th>emp_type_2</th><th>shop_code</th><th>Shop Name</th><th>Shop Type</th><th>Target</th>
-          <th>Actual<br />{data.meta.actualLabel || "1–6 Oct"}</th><th>%ACH</th>
+          <th>Actual<br />{data.meta.actualLabel}</th><th>%ACH</th>
         </tr></thead><tbody>
           {filteredIndies.map((indy, index) => <tr key={`${indy.firstName}-${indy.lastName}-${indy.shopCode}-${index}`}>
             <td>{indy.firstName}</td><td>{indy.lastName}</td><td>{indy.employeeType}</td><td>{indy.shopCode}</td><td>{indy.shopName}</td><td>{indy.shopType}</td><td>{money(indy.target)}</td>
