@@ -200,7 +200,7 @@ export default function Phasing() {
     <header className="ph-hero">
       <div className="ph-title">
         <span>DAILY TARGET PHASING • 8-7-7-9 • BMA V - CENTRAL</span>
-        <h1>🗓️ 8-7-7-9 — เป้ารายวันตามจังหวะเดือน</h1>
+        <h1>🗓️ 8-7-7-9</h1>
         <p>{fromFile ? `เป้ารายวัน = % Phasing จากไฟล์ December Phasing Weekday/Weekend 8-7-7-9 (Portion รายช่วง × สัดส่วนวันธรรมดา/วันหยุดจากยอด Oct) • P1 ${lens[0]} วัน · P2 ${lens[1]} · P3 ${lens[2]} · P4 ${lens[3]}` : `เป้าแต่ละช่วง = เป้าเดือน × Portion จากไฟล์ Summary 877X • กระจายรายวันโดยให้เสาร์-อาทิตย์หนักกว่าวันทำงานตามประวัติ BMA V`} • ข้อมูลจริงถึง {dateText(month.asOf)} • {live ? "Google Sheet Live" : "ข้อมูลสำรอง"}</p>
       </div>
       <div className="ph-actions" data-no-capture><button type="button" onClick={capture} disabled={saving}>{saving ? "กำลังบันทึก…" : "📷 บันทึกภาพ"}</button></div>
