@@ -264,3 +264,35 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .fb-page .fb-table th,.fb-page .fb-table td{border-top:0}
 .fb-page .fb-card ul{list-style:disc}
 .fb-page .fb-card b,.fb-page .fb-evidence b{display:inline}
+/* เบอร์มงคล: ตัวอักษรใหญ่ขึ้น ตารางพอดีหน้า และบันทึกภาพความละเอียดสูง */
+.mongkol-heading > div:first-child > span { font-size: 13px; }
+.mongkol-heading p { font-size: 15px; }
+.mongkol-actions a, .mongkol-save { font-size: 14px; min-height: 42px; }
+.mongkol-save { padding: 0 14px; border: 1px solid #f2c94c; border-radius: 11px; color: #3b2a00; background: #ffd65a; font: inherit; font-size: 14px; font-weight: 850; cursor: pointer; }
+.mongkol-save:disabled { opacity: .6; cursor: wait; }
+.mongkol-kpis span { font-size: 14px; }
+.mongkol-kpis strong { font-size: clamp(28px,2.8vw,40px); }
+.mongkol-kpis small { font-size: 13px; }
+.mongkol-toolbar > small, .mongkol-tabs button { font-size: 14px; }
+.mongkol-capture-toggle { font-size: 14px; }
+.mongkol-table-wrap, .mongkol-indy-name-wrap { overflow-x: auto; }
+.mongkol-page .mongkol-table, .mongkol-page .mongkol-indy-name-table { min-width: 0; width: 100%; table-layout: auto; }
+.mongkol-table th { font-size: 14px; white-space: normal; }
+.mongkol-table td { font-size: 16px; }
+.mongkol-table th:nth-child(1), .mongkol-table td:nth-child(1) { width: 6%; }
+.mongkol-table th:nth-child(2), .mongkol-table td:nth-child(2) { width: auto; overflow-wrap: anywhere; }
+.mongkol-indy-name-table th { font-size: 13px; white-space: normal; overflow-wrap: anywhere; }
+.mongkol-indy-name-table td { font-size: 15px; overflow-wrap: anywhere; }
+.mongkol-privacy-note { font-size: 13px; }
+.mongkol-indy-summary span { font-size: 14px; }
+.mongkol-indy-summary strong { font-size: 32px; }
+.mongkol-indy-summary small { font-size: 13px; }
+.mongkol-indy-directory-head h2 { font-size: 24px; }
+.mongkol-indy-directory-controls label > span { font-size: 13px; }
+.mongkol-indy-directory-controls select, .mongkol-indy-directory-controls input { font-size: 14px; }
+.mongkol-capture-mode .mongkol-table th { font-size: 14px; padding: 9px 10px; }
+.mongkol-capture-mode .mongkol-table td { font-size: 16px; padding: 9px 10px; }
+.mongkol-capturing { width: 1400px !important; max-width: none !important; }
+.mongkol-capturing .mongkol-table-wrap, .mongkol-capturing .mongkol-indy-name-wrap { overflow: visible !important; max-height: none !important; }
+@media (max-width: 720px) { .mongkol-table th { font-size: 12px; } .mongkol-table td { font-size: 14px; } .mongkol-indy-name-table th { font-size: 11px; } .mongkol-indy-name-table td { font-size: 12px; } }
+.mongkol-table tfoot td { text-align: right; font-size: 16px; } .mongkol-table tfoot th { text-align: left; font-size: 15px; }
