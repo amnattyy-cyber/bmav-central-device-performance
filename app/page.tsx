@@ -1,5 +1,6 @@
 "use client";
 
+import MonthCompare from "./month-compare";
 import { useEffect, useMemo, useRef, useState } from "react";
 import fallbackData from "./sales-product-data.json";
 import devicePersonData from "./device-person-performance.json";
@@ -227,6 +228,9 @@ export default function Home() {
     setPositionFilters([]);
     setShowNoSales(false);
   }, [product]);
+
+  const previousKey = (() => { const [y, m] = monthKey.split("-").map(Number); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`; })();
+  const previousData = dashboardMonths.find((month) => (month.meta.monthKey ?? month.meta.asOf.slice(0, 7)) === previousKey);
 
   const selectedBranches = useMemo(
     () => selectedBranchNames.length === 0
@@ -558,6 +562,9 @@ export default function Home() {
           <a className="mongkol-nav-link" href="#/overview" aria-label="เปิดหน้าสรุปภาพรวม All Product">
             <i>ALL</i><span>ภาพรวม All Product • Area / Shop / Indy</span><b>เปิดหน้า</b>
           </a>
+          <a className="mongkol-nav-link" href="#/week-portion" aria-label="เปิดหน้า Performance เทียบ Week 8-7-7-9 ตาม Portion">
+            <i>WK</i><span>Performance เทียบ Week 8-7-7-9 ตาม Portion</span><b>เปิดหน้า</b>
+          </a>
           <a className="mongkol-nav-link" href="#/tol" aria-label="เปิดหน้า TOL Connect / Register">
             <i>TOL</i><span>TOL Connect / Register • Shop / Indy</span><b>เปิดหน้า</b>
           </a>
@@ -730,6 +737,17 @@ export default function Home() {
             return <tr key={branch.name}><td><strong>{shortShop(branch.name)}</strong><small>{branch.ww ? `WW ${branch.ww}` : "รอรหัสสาขา"}</small></td><td><b>{displayValue(branch.mtd)}</b><small>{isDailyView ? "เฉพาะวันที่เลือก" : `วันที่ ${String(asOfDay).padStart(2, "0")} ${shortMonth} ${displayValue(branch.today)}`}</small></td><td>{displayValue(branch.target)}</td><td>{percent(branch.target ? branch.mtd / branch.target : 0)}</td><td>{displayValue(branch.targetMtd)}</td><td><strong>{percent(branch.pace)}</strong></td><td><b className="rr-value">{displayValue(branch.runrate)}</b></td><td><strong className={`rr-percent ${status(branch.runrateAchievement).key}`}>{percent(branch.runrateAchievement)}</strong></td><td><div className="trend-badges"><strong className={`trend-badge ${momTone(branch.mom)}`}><small>MoM</small>{momPercent(branch.mom)}</strong><strong className={`trend-badge ${wowTone(branch.wow)}`}><small>WoW {wowUnit}</small>{momPercent(branch.wow)}</strong></div></td><td>{displayValue(branch.forecast)}</td><td><span className={`status ${currentStatus.key}`}>{currentStatus.label}</span></td></tr>;
           })}</tbody></table></div>
       </section>
+
+      {(product === "Postpay" || product === "TrueOnline") && previousData && (() => {
+        const names = new Set(selectedBranches.map((branch) => branch.name));
+        const prevDaily = Array.from({ length: previousData.meta.daysInMonth }, (_, index) =>
+          (previousData.branches as Branch[]).filter((branch) => names.has(branch.name)).reduce((sum, branch) => sum + (branch.products[product]?.daily[index] ?? 0), 0));
+        if (!prevDaily.some((value) => value > 0)) return null;
+        const label = (iso: string) => new Date(`${iso}-01T00:00:00+07:00`).toLocaleDateString("th-TH", { month: "short" });
+        return <MonthCompare daily={metrics.daily} prevDaily={prevDaily} asOfDay={asOfDay} days={data.meta.daysInMonth} target={metrics.target}
+          curLabel={label(monthKey)} prevLabel={label(previousKey)} color={theme.color} unit={isQtyProduct ? "QTY" : "บาท (Net Amount)"}
+          productLabel={product === "TrueOnline" ? "TOL" : "POSTPAY"} scope={analysisScope} />;
+      })()}
 
       <section className="panel auto-executive-analysis">
         <div className="analysis-heading"><div><span>AUTO-GENERATED EXECUTIVE INSIGHT</span><h2>ข้อมูลเชิงลึกสำหรับผู้บริหาร</h2><p>วิเคราะห์อัตโนมัติตาม {product} • {analysisScope} • {analysisPeriod}</p></div><b>{planSignal}</b></div>

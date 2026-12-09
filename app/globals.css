@@ -296,3 +296,18 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .mongkol-capturing .mongkol-table-wrap, .mongkol-capturing .mongkol-indy-name-wrap { overflow: visible !important; max-height: none !important; }
 @media (max-width: 720px) { .mongkol-table th { font-size: 12px; } .mongkol-table td { font-size: 14px; } .mongkol-indy-name-table th { font-size: 11px; } .mongkol-indy-name-table td { font-size: 12px; } }
 .mongkol-table tfoot td { text-align: right; font-size: 16px; } .mongkol-table tfoot th { text-align: left; font-size: 15px; }
+.month-compare .mc-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 14px}
+.month-compare .mc-tiles div{background:#f6f8fc;border:1px solid #e1e8f3;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.month-compare .mc-tiles small{font-size:12px;color:#6b7a93}.month-compare .mc-tiles strong{font-size:24px;color:#0b1f3a}.month-compare .mc-tiles span{font-size:12px;color:#51627d}
+.month-compare .mc-up{color:#15803d!important}.month-compare .mc-down{color:#b91c1c!important}
+.month-compare .mc-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.month-compare figure{margin:0;background:#fff;border:1px solid #e1e8f3;border-radius:12px;padding:10px}
+.month-compare figcaption{font-weight:700;font-size:15px;color:#0b1f3a;margin-bottom:4px}
+.month-compare svg{width:100%;height:auto;display:block}
+.month-compare .mc-legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:4px 0 0;font-size:12px;color:#51627d}
+.month-compare .mc-legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.month-compare .mc-legend i.mc-dash{background:none;border-top:2px dashed;height:0}.month-compare .mc-legend i.mc-dot{background:none;border-top:2px dotted #16a34a;height:0}
+.month-compare .mc-read{margin:6px 0 0;font-size:13px;background:#f6f8fc;border-radius:8px;padding:6px 10px;color:#0b1f3a}
+@media(max-width:900px){.month-compare .mc-tiles{grid-template-columns:repeat(2,1fr)}.month-compare .mc-charts{grid-template-columns:1fr}}
+.wp-table tbody td{vertical-align:top}.wp-table thead th small{display:block;font-weight:400;opacity:.85}
+.wp-table tbody th small{font-weight:400}
