@@ -6,7 +6,7 @@ import type { ShopData } from "./overview-data";
 import tolJson from "./tol-data.json";
 
 type TolRow = { name: string; tc: number; tr?: number; po: number; pn: number; co: number[]; ro: number[] };
-const tolData = tolJson as unknown as Record<string, { asOf: string; days: number; shops: TolRow[] }>;
+const tolData = tolJson as unknown as Record<string, { asOf: string; days: number; connectDay: number; registerDay: number; shops: TolRow[] }>;
 
 type Kind = "POST" | "TOL";
 const shopData = shopJson as unknown as ShopData;
@@ -142,11 +142,12 @@ export default function Feedback({ kind }: { kind: Kind }) {
   const below50 = shops.filter((s) => s.ach < 0.5).length;
   const n = (v: number) => kind === "TOL" ? fmt1(v) : fmt(v);
   const other: Kind = kind === "POST" ? "TOL" : "POST";
-  // TOL Connect / Register / Pending จากหน้า TOL Connect (Connect/Register วันที่ 1–7, Pending ณ วันที่ข้อมูลล่าสุด)
+  // TOL Connect / Register / Pending จากหน้า TOL Connect (ใช้ข้อมูลล่าสุดจากต้นทาง อัปเดตตามรอบดึงข้อมูล ส่วนอื่นของหน้านี้เป็นยอด 1–7)
   const tm = tolData["2026-12"];
-  const tolShop = new Map((tm?.shops ?? []).map((s) => [s.name, { c: s.co.slice(0, DAYS).reduce((x, y) => x + y, 0), r: s.ro.slice(0, DAYS).reduce((x, y) => x + y, 0), pend: s.po + s.pn, tc: s.tc, tr: s.tr ?? 0 }]));
+  const cDay = tm?.connectDay ?? DAYS, rDay = tm?.registerDay ?? DAYS;
+  const tolShop = new Map((tm?.shops ?? []).map((s) => [s.name, { c: s.co.slice(0, cDay).reduce((x, y) => x + y, 0), r: s.ro.slice(0, rDay).reduce((x, y) => x + y, 0), pend: s.po + s.pn, tc: s.tc, tr: s.tr ?? 0 }]));
   const tolTot = [...tolShop.values()].reduce((o, s) => ({ c: o.c + s.c, r: o.r + s.r, pend: o.pend + s.pend, tc: o.tc + s.tc, tr: o.tr + s.tr }), { c: 0, r: 0, pend: 0, tc: 0, tr: 0 });
-  const tolRR = (v: number, tg: number) => tg > 0 ? v / DAYS * (tm?.days ?? 31) / tg : 0;
+  const tolRR = (v: number, tg: number, d: number) => tg > 0 ? v / d * (tm?.days ?? 31) / tg : 0;
   const isTol = kind === "TOL" && !!tm;
   const pendDate = tm ? new Date(`${tm.asOf}T00:00:00+07:00`).toLocaleDateString("th-TH", { day: "numeric", month: "short" }) : "";
 
@@ -176,13 +177,13 @@ export default function Feedback({ kind }: { kind: Kind }) {
       </div>
       {isTol && <><h3>TOL Connect · Register · Pending</h3>
       <div className="fb-kpis">
-        <div><small>Register 1–7 ธ.ค. (เป้า {fmt(tolTot.tr)})</small><strong>{fmt(tolTot.r)} Link</strong><span>Run Rate {pct(tolRR(tolTot.r, tolTot.tr))} ของเป้า Register</span></div>
-        <div className={tolRR(tolTot.c, tolTot.tc) < 0.85 ? "fb-bad" : ""}><small>Connect 1–7 ธ.ค. (เป้า {fmt(tolTot.tc)})</small><strong>{fmt(tolTot.c)} Link</strong><span>Run Rate {pct(tolRR(tolTot.c, tolTot.tc))} ของเป้า Connect</span></div>
+        <div><small>Register 1–{rDay} ธ.ค. (เป้า {fmt(tolTot.tr)})</small><strong>{fmt(tolTot.r)} Link</strong><span>Run Rate {pct(tolRR(tolTot.r, tolTot.tr, rDay))} ของเป้า Register</span></div>
+        <div className={tolRR(tolTot.c, tolTot.tc, cDay) < 0.85 ? "fb-bad" : ""}><small>Connect 1–{cDay} ธ.ค. (เป้า {fmt(tolTot.tc)})</small><strong>{fmt(tolTot.c)} Link</strong><span>Run Rate {pct(tolRR(tolTot.c, tolTot.tc, cDay))} ของเป้า Connect</span></div>
         <div className="fb-bad"><small>Pending รอติดตั้ง (ณ {pendDate})</small><strong>{fmt(tolTot.pend)} Link</strong><span>ต้องตามนัดติดตั้งให้จบเพื่อเปลี่ยนเป็น Connect</span></div>
       </div></>}
       <h3>รายสาขา · {below50} สาขาต่ำกว่า 50%</h3>
       <div className="fb-tbox"><table className="fb-table">
-        <thead><tr><th className="l">สาขา</th><th>เป้า ({c.unit})</th><th>ยอด 1–7 ธ.ค.</th><th>Run Rate</th><th>%RR</th>{isTol && <><th>Register</th><th>Connect</th><th>Pending</th></>}<th>No Sales รายคน</th></tr></thead>
+        <thead><tr><th className="l">สาขา</th><th>เป้า ({c.unit})</th><th>ยอด 1–7 ธ.ค.</th><th>Run Rate</th><th>%RR</th>{isTol && <><th>Register 1–{rDay}</th><th>Connect 1–{cDay}</th><th>Pending</th></>}<th>No Sales รายคน</th></tr></thead>
         <tbody>{shops.map((s) => {
           const ns = NO_SALES[kind][s.name];
           return <tr key={s.name}><td className="l">{short(s.name)}</td><td>{fmt(s.target)}</td><td>{fmt(s.actual)}</td><td>{fmt(s.rr)}</td>
@@ -192,7 +193,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
         })}</tbody>
         <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(tot.target)}</td><td>{fmt(tot.actual)}</td><td>{fmt(tot.rr)}</td><td>{pct(ach)}</td>{isTol && <><td>{fmt(tolTot.r)}</td><td>{fmt(tolTot.c)}</td><td>{fmt(tolTot.pend)}</td></>}<td>{CONTENT[kind].pdt.find((p) => p.type === "BMA V รวม")?.noSales} คน</td></tr></tfoot>
       </table></div>
-      <p className="fb-src">ที่มา: Google Sheet Dashboard_Data (เป้าร้าน) ยอดวันที่ 1–7 ธ.ค. 2026 · Run Rate = ยอด 7 วัน ÷ 7 × 31 · อันดับ 15 Area จากตาราง Bottom 3 · No Sales จาก PDT By Indy ณ 7 ธ.ค.{isTol ? ` · Register / Connect / Pending จากหน้า TOL Connect (Pending ณ ${pendDate})` : ""} · สีแดง = ต่ำกว่า 50%</p>
+      <p className="fb-src">ที่มา: Google Sheet Dashboard_Data (เป้าร้าน) ยอดวันที่ 1–7 ธ.ค. 2026 · Run Rate = ยอด 7 วัน ÷ 7 × 31 · อันดับ 15 Area จากตาราง Bottom 3 · No Sales จาก PDT By Indy ณ 7 ธ.ค.{isTol ? ` · Register / Connect / Pending จากหน้า TOL Connect ข้อมูลถึง ${pendDate} (คนละช่วงกับยอดร้าน 1–7)` : ""} · สีแดง = ต่ำกว่า 50%</p>
     </section>
 
     <section className="fb-sec">
