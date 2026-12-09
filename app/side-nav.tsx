@@ -2,7 +2,7 @@
 
 const MENU: { title: string; items: [string, string, string][] }[] = [
   { title: "ภาพรวม", items: [["#/", "📊", "Dashboard"], ["#/overview", "🧭", "All Product"]] },
-  { title: "Performance", items: [["#/week-portion", "📅", "Week"], ["#/tol", "🌐", "TOL Regis"], ["#/mongkol", "🎰", "เบอร์มงคล"], ["pdt-by-indy/", "👥", "PDT & Indy"]] },
+  { title: "Performance", items: [["#/phasing", "🗓️", "8-7-7-9"], ["#/week-portion", "📅", "Week"], ["#/tol", "🌐", "TOL Regis"], ["#/mongkol", "🎰", "เบอร์มงคล"], ["pdt-by-indy/", "👥", "PDT & Indy"]] },
   { title: "Feedback", items: [["#/feedback-post", "💬", "Postpaid"], ["#/feedback-tol", "💬", "TOL"]] },
 ];
 
