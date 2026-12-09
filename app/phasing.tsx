@@ -16,7 +16,7 @@ const LABEL: Record<OverviewProduct, string> = { POST: "Postpaid", TOL: "True On
 const SHEET: Partial<Record<OverviewProduct, string>> = { POST: "POST", TOL: "TOL", DEVICE: "Device", GIA: "GIA", PRE: "PREPAID" };
 const decFile = decJson as unknown as { month: string; periods: number[]; fraction: Record<string, number[]> };
 const DOW = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-const GREEN = "#0f766e", RED = "#c0392b", GREY = "#cbd5e1", NAVY = "#0f2a2e";
+const GREEN = "#7f93d8", RED = "#d98a82", GREY = "#d5dbe8", NAVY = "#56628f";
 type Metric = "std" | "qty" | "amt";
 const unitOf = (m: Metric, p: OverviewProduct) => m === "std" ? (p === "TOL" ? "qty" : "amt") : m;
 const nf = new Intl.NumberFormat("th-TH", { maximumFractionDigits: 0 });
@@ -134,7 +134,7 @@ export default function Phasing() {
   const forecast = c.target * (c.ach ?? 0);
   const needPerDay = left > 0 ? Math.max(0, c.target - c.actual) / left : 0;
   const evenPerDay = c.target / days;
-  const bands = [["< 70%", (a: number) => a < 0.7, "#9b1c1c"], ["70–90%", (a: number) => a >= 0.7 && a < 0.9, "#e74c3c"], ["90–100%", (a: number) => a >= 0.9 && a < 1, "#f59e0b"], ["100–120%", (a: number) => a >= 1 && a < 1.2, "#22c55e"], ["≥ 120%", (a: number) => a >= 1.2, "#15803d"]] as const;
+  const bands = [["< 70%", (a: number) => a < 0.7, "#c97a76"], ["70–90%", (a: number) => a >= 0.7 && a < 0.9, "#e8a39b"], ["90–100%", (a: number) => a >= 0.9 && a < 1, "#f2cf8b"], ["100–120%", (a: number) => a >= 1 && a < 1.2, "#a9d8b9"], ["≥ 120%", (a: number) => a >= 1.2, "#7fbf9a"]] as const;
   const shopAch = shopCalcs.map((x) => ({ ...x, a: x.c.ach ?? 0 })).sort((a, b) => b.a - a.a);
   const bandOf = (a: number) => bands.find((b) => b[1](a))?.[2] ?? "#64748b";
 
@@ -245,9 +245,9 @@ export default function Phasing() {
     <div className="ph-grid ph-grid2">
       <Card title="📊 รายวัน: Actual vs Target 8-7-7-9" note="แท่งเข้ม = วันหยุด (Sat/Sun) • เส้นประ = เป้าเฉลี่ยเท่ากันทุกวัน">
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Actual vs Target รายวัน"><Axis max={dailyMax} n={days} label={dayLabel} />
-          {c.daily.slice(0, asOfDay).map((v, i) => <rect key={i} x={L + i * slot + slot * 0.12} width={slot * 0.76} y={yD(v)} height={yD(0) - yD(v)} fill={v >= c.dayTarget[i] ? "#16a34a" : "#e07a6c"} opacity={ph.weekend[i] ? 1 : 0.78}><title>{`${dayLabel(i)}: Actual ${fmt(v)} • Target ${fmt(c.dayTarget[i])}`}</title></rect>)}
+          {c.daily.slice(0, asOfDay).map((v, i) => <rect key={i} x={L + i * slot + slot * 0.12} width={slot * 0.76} y={yD(v)} height={yD(0) - yD(v)} fill={v >= c.dayTarget[i] ? "#8fc7a8" : "#e8a9a0"} opacity={ph.weekend[i] ? 1 : 0.78}><title>{`${dayLabel(i)}: Actual ${fmt(v)} • Target ${fmt(c.dayTarget[i])}`}</title></rect>)}
           <path d={stepPath} fill="none" stroke={NAVY} strokeWidth="2" /><line x1={L} x2={W - R} y1={yD(evenPerDay)} y2={yD(evenPerDay)} stroke="#94a3b8" strokeDasharray="5 4" /></svg>
-        <Legend items={[[NAVY, "Target 8-7-7-9"], ["#94a3b8", "Target เฉลี่ยรายวัน", true], ["#e07a6c", "Actual ต่ำกว่าเป้า"], ["#16a34a", "Actual ถึงเป้า"]]} />
+        <Legend items={[[NAVY, "Target 8-7-7-9"], ["#94a3b8", "Target เฉลี่ยรายวัน", true], ["#e8a9a0", "Actual ต่ำกว่าเป้า"], ["#8fc7a8", "Actual ถึงเป้า"]]} />
       </Card>
       <Card title="📈 สะสม: Actual vs เป้าสะสม 8-7-7-9" note="เส้นประ = เป้าแบบเฉลี่ยรายวัน (Linear)">
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="ยอดสะสม"><Axis max={cumMax} n={days} />
@@ -270,10 +270,10 @@ export default function Phasing() {
       </Card>
       <Card title="🌗 Weekday vs Weekend" note="%Ach ของวันธรรมดา vs เสาร์-อาทิตย์">
         <svg viewBox="0 0 320 250" role="img" aria-label="Weekday vs Weekend">{pAch.map((p, i) => { const x = 20 + i * (290 / pAch.length), w = all[p].wd[1] > 0 ? all[p].wd[0] / all[p].wd[1] : 0, e = all[p].we[1] > 0 ? all[p].we[0] / all[p].we[1] : 0, bw = 290 / pAch.length / 2.6, sc = 190 / wdweMax;
-          return <g key={p}><rect x={x} y={205 - Math.min(w, wdweMax) * sc} width={bw} height={Math.min(w, wdweMax) * sc} fill="#7fd1b9" /><rect x={x + bw + 2} y={205 - Math.min(e, wdweMax) * sc} width={bw} height={Math.min(e, wdweMax) * sc} fill="#0f766e" />
+          return <g key={p}><rect x={x} y={205 - Math.min(w, wdweMax) * sc} width={bw} height={Math.min(w, wdweMax) * sc} fill="#c5d0f3" /><rect x={x + bw + 2} y={205 - Math.min(e, wdweMax) * sc} width={bw} height={Math.min(e, wdweMax) * sc} fill="#7f93d8" />
             <text x={x + bw} y="222" textAnchor="middle" fontSize="9" fill="#334155">{LABEL[p].replace("True", "").replace("Visions", "Vis.")}</text></g>; })}
           <line x1="14" x2="310" y1={205 - 190 / wdweMax} y2={205 - 190 / wdweMax} stroke="#c0392b" strokeDasharray="3 3" /><text x="16" y={200 - 190 / wdweMax} fontSize="9" fill="#c0392b">100%</text></svg>
-        <Legend items={[["#7fd1b9", "Weekday"], ["#0f766e", "Weekend"]]} />
+        <Legend items={[["#c5d0f3", "Weekday"], ["#7f93d8", "Weekend"]]} />
       </Card>
       <Card title="🎯 แผนไล่ตามเป้า (Catch-up)" note="เฉลี่ยต่อวันของแต่ละช่วง: เดิม vs ปรับตาม Gap">
         <svg viewBox="0 0 320 250" role="img" aria-label="Catch-up">{lens.map((len, k) => { const orig = c.periodTarget[k] / len, adj = c.adjusted.slice(starts[k] - 1, starts[k] - 1 + len).reduce((s, v) => s + v, 0) / len;
