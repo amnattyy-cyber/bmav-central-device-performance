@@ -3,7 +3,7 @@
     "product": "TrueOnline",
     "asOf": "2026-12-07",
     "area": "Regional Management BMA V - Central",
-    "source": "PDT By Indy • sum.csv • 12_Retail_WW_Individual_Target_of_Dec_26_20261101_V.1.xlsx"
+    "source": "PDT By Indy • sum.csv • 12_Retail_WW_Individual_Target_of_Dec_26_20261204_V.2.xlsx"
   },
   "people": [
     {
@@ -883,18 +883,6 @@
       "tenure": "7ปี 4เดือน  4วัน"
     },
     {
-      "id": "12810550",
-      "name": "ณัฐกานต์ สิงห์คำ",
-      "position": "RR_Multi",
-      "shopName": "True Shop Central Festival East Ville",
-      "area": "Regional Management BMA V - Central",
-      "target": 7.0,
-      "actual": 0.0,
-      "actualRunrate": 0.0,
-      "runrateAchievement": 0.0,
-      "tenure": "0ปี 2เดือน  1วัน"
-    },
-    {
       "id": "010H4234",
       "name": "ธนพัฒน์ รัตนอยู่สุข",
       "position": "Ret_chpn_1",
@@ -943,16 +931,16 @@
       "tenure": "13ปี 5เดือน  27วัน"
     },
     {
-      "id": "12809770",
-      "name": "นันทพร วัชระมนตรีสกุล",
-      "position": "RR_Multi",
-      "shopName": "True Shop Terminal 21",
+      "id": "01070015",
+      "name": "นุจรี มานะกุล",
+      "position": "Ret_chpn_1",
+      "shopName": "True Shop Central Rama 9",
       "area": "Regional Management BMA V - Central",
-      "target": 7.0,
+      "target": 1.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "0ปี 7เดือน  28วัน"
+      "tenure": "11ปี 9เดือน  26วัน"
     },
     {
       "id": "010E4956",
@@ -979,6 +967,18 @@
       "tenure": "2ปี 3เดือน  3วัน"
     },
     {
+      "id": "12810710",
+      "name": "ปารณีย์ ทาสีภู",
+      "position": "RR_Multi",
+      "shopName": "True Shop Central Rama 9 4Fl.",
+      "area": "Regional Management BMA V - Central",
+      "target": 6.0,
+      "actual": 0.0,
+      "actualRunrate": 0.0,
+      "runrateAchievement": 0.0,
+      "tenure": "0ปี 0เดือน  27วัน"
+    },
+    {
       "id": "12809779",
       "name": "ปิยฉัตร โตอินทร์",
       "position": "RR_Multi",
@@ -994,7 +994,7 @@
       "id": "12809370",
       "name": "พงศ์ภัค เขียวโพธิ์",
       "position": "RR_Multi",
-      "shopName": "True Shop Silom Complex",
+      "shopName": "True Shop at Chamchuri Square 1",
       "area": "Regional Management BMA V - Central",
       "target": 7.0,
       "actual": 0.0,
@@ -1013,6 +1013,18 @@
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
       "tenure": "0ปี 2เดือน  6วัน"
+    },
+    {
+      "id": "12810722",
+      "name": "พัชราภา รักรอด",
+      "position": "RR_Multi",
+      "shopName": "True Shop Central Rama 9 4Fl.",
+      "area": "Regional Management BMA V - Central",
+      "target": 6.0,
+      "actual": 0.0,
+      "actualRunrate": 0.0,
+      "runrateAchievement": 0.0,
+      "tenure": "0ปี 0เดือน  21วัน"
     },
     {
       "id": "12810221",
@@ -1056,11 +1068,23 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 5.0,
+      "target": 6.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "0ปี 1เดือน  4วัน"
+      "tenure": "0ปี 1เดือน  5วัน"
+    },
+    {
+      "id": "12810702",
+      "name": "ภูริณัฐ อรุณโชติ",
+      "position": "RR_Multi",
+      "shopName": "True Shop Central World 4Fl.",
+      "area": "Regional Management BMA V - Central",
+      "target": 6.0,
+      "actual": 0.0,
+      "actualRunrate": 0.0,
+      "runrateAchievement": 0.0,
+      "tenure": "0ปี 0เดือน  24วัน"
     },
     {
       "id": "12809534",
@@ -1078,7 +1102,7 @@
       "id": "01025994",
       "name": "มนทนา เกษสุวรรณ์",
       "position": "RR_Multi",
-      "shopName": "True Shop Central World 4Fl.",
+      "shopName": "True Shop Terminal 21",
       "area": "Regional Management BMA V - Central",
       "target": 7.0,
       "actual": 0.0,
@@ -1219,18 +1243,6 @@
       "tenure": "11ปี 6เดือน  6วัน"
     },
     {
-      "id": "12809926",
-      "name": "ศราวุฒิ มุสิถาวร",
-      "position": "RR_Multi",
-      "shopName": "True Shop at Chamchuri Square 1",
-      "area": "Regional Management BMA V - Central",
-      "target": 7.0,
-      "actual": 0.0,
-      "actualRunrate": 0.0,
-      "runrateAchievement": 0.0,
-      "tenure": "0ปี 5เดือน  27วัน"
-    },
-    {
       "id": "12808680",
       "name": "ศิริวรรณ เอี่ยมสะอาด",
       "position": "RR_Multi",
@@ -1361,18 +1373,6 @@
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
       "tenure": "6ปี 1เดือน  6วัน"
-    },
-    {
-      "id": "12810665",
-      "name": "อาทิตย์ อุยเอก",
-      "position": "RR_Multi",
-      "shopName": "True Shop Central Rama 3",
-      "area": "Regional Management BMA V - Central",
-      "target": 5.0,
-      "actual": 0.0,
-      "actualRunrate": 0.0,
-      "runrateAchievement": 0.0,
-      "tenure": "0ปี 1เดือน  5วัน"
     },
     {
       "id": "12809262",

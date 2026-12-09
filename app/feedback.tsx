@@ -19,17 +19,17 @@ const short = (s: string) => s.replace(/^True Shop (Station |at )?/, "").replace
 // No Sales รายคนต่อร้าน (คนที่มีเป้า) จาก PDT By Indy ณ 7 ธ.ค. 2026: [ยังไม่มียอด, คนที่มีเป้า]
 const NO_SALES: Record<Kind, Record<string, [number, number]>> = {
   POST: {
-    "True Shop Supreme Complex (D)": [0, 3], "True Shop Central Festival East Ville": [2, 17], "True Shop Central Rama 3": [1, 15],
-    "True Shop Central Rama 9": [0, 6], "True Shop Central Rama 9 4Fl.": [0, 15], "True Shop Central World 4Fl.": [1, 22],
+    "True Shop Supreme Complex (D)": [0, 3], "True Shop Central Festival East Ville": [1, 16], "True Shop Central Rama 3": [0, 14],
+    "True Shop Central Rama 9": [1, 7], "True Shop Central Rama 9 4Fl.": [2, 17], "True Shop Central World 4Fl.": [1, 22],
     "True Shop Emquartier": [0, 14], "True Shop Fortune Town 1Fl.": [0, 4], "Kiosk Lotus's Ramindra": [1, 2],
-    "True Shop Mahboon Krong 4Fl.": [0, 5], "True Shop Makro Sri Ayutthaya": [1, 3], "True Shop Silom Complex": [1, 8],
+    "True Shop Mahboon Krong 4Fl.": [0, 5], "True Shop Makro Sri Ayutthaya": [1, 3], "True Shop Silom Complex": [0, 7],
     "True Shop Station Lotus's Rama 4": [0, 2], "True Shop Terminal 21": [1, 7], "True Shop at Chamchuri Square 1": [1, 5],
   },
   TOL: {
-    "True Shop Supreme Complex (D)": [3, 3], "True Shop Central Festival East Ville": [5, 15], "True Shop Central Rama 3": [7, 13],
-    "True Shop Central Rama 9": [2, 6], "True Shop Central Rama 9 4Fl.": [4, 13], "True Shop Central World 4Fl.": [13, 20],
+    "True Shop Supreme Complex (D)": [3, 3], "True Shop Central Festival East Ville": [4, 14], "True Shop Central Rama 3": [6, 12],
+    "True Shop Central Rama 9": [3, 7], "True Shop Central Rama 9 4Fl.": [6, 15], "True Shop Central World 4Fl.": [13, 20],
     "True Shop Emquartier": [3, 13], "True Shop Fortune Town 1Fl.": [3, 4], "Kiosk Lotus's Ramindra": [2, 2],
-    "True Shop Mahboon Krong 4Fl.": [2, 5], "True Shop Makro Sri Ayutthaya": [3, 3], "True Shop Silom Complex": [5, 8],
+    "True Shop Mahboon Krong 4Fl.": [2, 5], "True Shop Makro Sri Ayutthaya": [3, 3], "True Shop Silom Complex": [4, 7],
     "True Shop Station Lotus's Rama 4": [2, 2], "True Shop Terminal 21": [2, 7], "True Shop at Chamchuri Square 1": [4, 5],
   },
 };
@@ -64,43 +64,43 @@ const CONTENT: Record<Kind, Content> = {
     rank: { area: "66.5%", areaAvg: "80.7%", second: "UPC – Upper North 70.3%", third: "UPC – West 72.9%", kpi: "%RR Achieve" },
     pdtNote: "PDT = Revenue Run Rate ต่อคน (บาท/คน/เดือน) · %ACH = Run Rate ÷ เป้ารายคน",
     pdt: [
-      { type: "RR_Multi", people: 62, target: 21853, pdt: 8689, ach: 0.398, noSales: 8, low: 36 },
-      { type: "RR_ITF", people: 21, target: 37419, pdt: 21367, ach: 0.571, noSales: 0, low: 9 },
-      { type: "RR_ITF_Apple", people: 9, target: 43548, pdt: 27036, ach: 0.621, noSales: 0, low: 3 },
-      { type: "Ret_chpn_1", people: 36, target: 15484, pdt: 12086, ach: 0.781, noSales: 1, low: 17 },
-      { type: "BMA V รวม", people: 128, target: 24141, pdt: 13015, ach: 0.539, noSales: 9, low: 65 },
-      { type: "เฉลี่ย 15 Area", people: 1637, target: 20156, pdt: 15628, ach: 0.775, noSales: 250, low: 386 },
+      { type: "RR_Multi", people: 61, target: 22377, pdt: 8836, ach: 0.395, noSales: 7, low: 36 },
+      { type: "RR_ITF", people: 21, target: 38667, pdt: 21367, ach: 0.553, noSales: 0, low: 9 },
+      { type: "RR_ITF_Apple", people: 9, target: 45000, pdt: 27036, ach: 0.601, noSales: 0, low: 3 },
+      { type: "Ret_chpn_1", people: 37, target: 15596, pdt: 11759, ach: 0.754, noSales: 2, low: 17 },
+      { type: "BMA V รวม", people: 128, target: 24680, pdt: 13017, ach: 0.527, noSales: 9, low: 65 },
+      { type: "เฉลี่ย 15 Area", people: 1596, target: 20770, pdt: 16101, ach: 0.775, noSales: 203, low: 410 },
     ],
-    pdtRank: "PDT Revenue 13,015 บาท/คน อันดับ 12 จาก 15 Area · กลุ่ม RR_Multi ฉุดหลัก",
-    push: ["RR_Multi 62 คน PDT 8,689 → 13,000 บาท/คน ภายใน 22 ธ.ค.", "No Sales 9 คน → 0 คน ภายใน 12 ธ.ค.", "ต่ำกว่า 50% ของเป้า 65 คน → ไม่เกิน 40 คน ภายใน 22 ธ.ค."],
+    pdtRank: "PDT Revenue 13,017 บาท/คน อันดับ 12 จาก 15 Area · กลุ่ม RR_Multi ฉุดหลัก",
+    push: ["RR_Multi 61 คน PDT 8,836 → 13,000 บาท/คน ภายใน 22 ธ.ค.", "No Sales 9 คน → 0 คน ภายใน 12 ธ.ค.", "ต่ำกว่า 50% ของเป้า 65 คน → ไม่เกิน 40 คน ภายใน 22 ธ.ค."],
     causes: [
       { title: "1 · ลูกค้าและหน้าร้านไม่เอื้อต่อการขาย", points: [
         "ย่านออฟฟิศ ลูกค้าหยุดเสาร์–อาทิตย์ ยอดวันหยุด (5–6 ธ.ค.) เฉลี่ย 50,492 บาท/วัน เทียบ 54,774 บาท/วันในวันทำงาน",
         "กลุ่มผู้สูงอายุและผู้ใช้ซิมรายปีมาก"] },
     ],
-    evidence: "RR_Multi ทำได้ 39.8% ของเป้ารายคน และ 7 สาขาต่ำกว่า 50% ส่วนใหญ่เป็นสาขาย่านออฟฟิศ",
+    evidence: "RR_Multi ทำได้ 39.5% ของเป้ารายคน และ 7 สาขาต่ำกว่า 50% ส่วนใหญ่เป็นสาขาย่านออฟฟิศ",
     plan: [
       ["9 ธ.ค. → ทุกวัน", "Telesales ฐานลูกค้าเดิม: โปร 499–599, เบอร์มงคล, แพ็กหนีน้ำ", "RM / ทีมขายหน้าร้าน", "สายโทร/คน/วัน · Revenue ที่ปิดได้"],
       ["9 ธ.ค. → ทุกสิ้นวัน", "ติดตาม CFR Indy รายคนทุกสิ้นวัน", "RM", "No Sales 9 → 0 คน ภายใน 12 ธ.ค."],
       ["9–13 ธ.ค.", "เบอร์มงคล: เสนอเบอร์มงคลกับลูกค้า Postpaid ทุกราย · เร่ง 5 สาขาที่ยังไม่มียอด (Central Rama 9, Chamchuri Square 1, Supreme Complex, Lotus’s Rama 4, U Chu Liang) และ RR_Multi 52 คนให้ได้ยอดแรก", "RM / ทีมขายหน้าร้าน", "No Sales เบอร์มงคล 90 → ≤60 (15 ธ.ค.) → ≤40 (22 ธ.ค.)"],
-      ["9–22 ธ.ค.", "หัวหน้างานประกบกลุ่ม Bottom และ Multi-skill", "RM", "PDT RR_Multi 8,689 → 13,000 บาท/คน"],
+      ["9–22 ธ.ค.", "หัวหน้างานประกบกลุ่ม Bottom และ Multi-skill", "RM", "PDT RR_Multi 8,836 → 13,000 บาท/คน"],
       ["10 ธ.ค. → ทุกวัน", "ลูกค้า Dtac รายเดือนเดิมที่เปลี่ยนโปรยาก: เสนอ Device Bundle รุ่นเริ่มต้น ร่วมกับ PC ในร้าน (เช่น Samsung)", "RM / ทีมขายหน้าร้าน", "ยอด Device Bundle ต่อวัน"],
     ],
-    follow: [["%RR Revenue", "69.9%", "80%", "90%"], ["No Sales (คน)", "9", "0", "0"], ["PDT RR_Multi (บาท/คน)", "8,689", "11,000", "13,000"], ["เบอร์มงคล No Sales (คน)", "90 (ณ 2 ธ.ค.)", "≤60", "≤40"]],
+    follow: [["%RR Revenue", "69.9%", "80%", "90%"], ["No Sales (คน)", "9", "0", "0"], ["PDT RR_Multi (บาท/คน)", "8,836", "11,000", "13,000"], ["เบอร์มงคล No Sales (คน)", "90 (ณ 2 ธ.ค.)", "≤60", "≤40"]],
   },
   TOL: {
     title: "TrueOnline (TOL)", unit: "Link", unitLong: "Qty (Link)",
     rank: { area: "65.9%", areaAvg: "91.7%", second: "Lower South 69.1%", third: "BMA II – South West 79.7%", kpi: "%Ach QTY" },
     pdtNote: "PDT = Run Rate ต่อคน (Link/คน/เดือน) · %ACH = Run Rate ÷ เป้ารายคน",
     pdt: [
-      { type: "RR_Multi", people: 62, target: 6.9, pdt: 2.4, ach: 0.343, noSales: 38, low: 0 },
+      { type: "RR_Multi", people: 61, target: 6.9, pdt: 2.4, ach: 0.348, noSales: 37, low: 0 },
       { type: "RR_ITF", people: 21, target: 9.0, pdt: 4.2, ach: 0.469, noSales: 9, low: 6 },
-      { type: "Ret_chpn_1", people: 36, target: 7.0, pdt: 4.4, ach: 0.633, noSales: 13, low: 0 },
-      { type: "BMA V รวม", people: 119, target: 7.3, pdt: 3.3, ach: 0.454, noSales: 60, low: 6 },
-      { type: "เฉลี่ย 15 Area", people: 1595, target: 6.5, pdt: 5.0, ach: 0.758, noSales: 647, low: 48 },
+      { type: "Ret_chpn_1", people: 37, target: 6.8, pdt: 4.3, ach: 0.630, noSales: 14, low: 0 },
+      { type: "BMA V รวม", people: 119, target: 7.2, pdt: 3.3, ach: 0.457, noSales: 60, low: 6 },
+      { type: "เฉลี่ย 15 Area", people: 1554, target: 6.5, pdt: 5.1, ach: 0.778, noSales: 603, low: 50 },
     ],
-    pdtRank: "ครึ่งหนึ่งของทีมยังไม่มียอด TOL · PDT 3.3 Link/คน อันดับ 13 จาก 15 Area",
-    push: ["No Sales 60 คน → ไม่เกิน 40 คน ภายใน 15 ธ.ค. และไม่เกิน 25 คน ภายใน 22 ธ.ค.", "PDT 3.3 → 5.0 Link/คน (เท่าค่าเฉลี่ยประเทศ) ภายใน 22 ธ.ค.", "RR_Multi 38 คนที่ยังไม่มียอด ต้องได้ยอดแรกก่อน"],
+    pdtRank: "ครึ่งหนึ่งของทีมยังไม่มียอด TOL · PDT 3.3 Link/คน อันดับ 15 จาก 15 Area",
+    push: ["No Sales 60 คน → ไม่เกิน 40 คน ภายใน 15 ธ.ค. และไม่เกิน 25 คน ภายใน 22 ธ.ค.", "PDT 3.3 → 5.1 Link/คน (เท่าค่าเฉลี่ยประเทศ) ภายใน 22 ธ.ค.", "RR_Multi 37 คนที่ยังไม่มียอด ต้องได้ยอดแรกก่อน"],
     causes: [
       { title: "1 · โครงข่ายพื้นที่: ติดตั้งไม่ได้ ลูกค้าย้ายไปคู่แข่ง", points: [
         "คู่สายเต็ม (Port Full) ในบางโซน เช่น สุขุมวิท, พระราม 4",
@@ -113,7 +113,7 @@ const CONTENT: Record<Kind, Content> = {
     evidence: "No Sales 60 จาก 119 คน · ยอดวันหยุดเหลือครึ่งเดียว (8 จาก 16 Link/วัน) · MoM −7.3%",
     plan: [
       ["9 ธ.ค. → ทุกวัน", "Telesales ฐานลูกค้าเดิม เสนอโปรใหม่ 579 (เน็ต+กล่องทีวี) และส่งลิงก์ TOL ทุกวัน", "RM / ทีมขายหน้าร้าน", "ลิงก์ TOL/คน/วัน · ยอดปิด"],
-      ["9 ธ.ค. → ทุกสิ้นวัน", "ติดตาม CFR Indy รายคน เริ่มจาก RR_Multi 38 คนที่ยังไม่มียอด · ซอยเป้าเป็นรายวันและโค้ชรายคนเพื่อไม่ให้ถอดใจ", "RM", "No Sales 60 → ≤40 (15 ธ.ค.) → ≤25 (22 ธ.ค.)"],
+      ["9 ธ.ค. → ทุกสิ้นวัน", "ติดตาม CFR Indy รายคน เริ่มจาก RR_Multi 37 คนที่ยังไม่มียอด · ซอยเป้าเป็นรายวันและโค้ชรายคนเพื่อไม่ให้ถอดใจ", "RM", "No Sales 60 → ≤40 (15 ธ.ค.) → ≤25 (22 ธ.ค.)"],
       ["9–13 ธ.ค.", "ประกบ 4 สาขาที่ยังเป็นศูนย์ (Makro Sri Ayutthaya, Lotus’s Rama 4, Lotus’s Ramindra, Supreme Complex) และ Central World ให้ได้ยอดแรก", "RM", "ทุกสาขามียอด ≥1 ภายใน 13 ธ.ค."],
       ["10–11 ธ.ค.", "อบรมพนักงานหน้าสาขาเรื่องตรวจสอบและหาคู่สาย TOL ให้แม่นยำ", "RM", "พนักงานผ่านอบรมครบ"],
       ["12 ธ.ค.", "จัดทำ Area Watchlist: รายชื่ออาคารคู่สายเต็มและอาคารที่ปิดระบบเคเบิลรอนำสายลงดิน แจ้งหน้าร้านให้เช็กสถานะ Fiber ก่อนรับสมัครทุกครั้ง", "FC / ทีม Network / Data Support", "เคสยกเลิกเพราะติดตั้งไม่ได้ลดลง"],
@@ -207,7 +207,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
           {c.extra && <div className="fb-card fb-blue"><b>{c.extra.title}</b><p>{c.extra.text}</p></div>}
         </div>
       </div>
-      <p className="fb-src">{c.pdtNote} · ที่มา: PDT By Indy (เป้ารายคน Individual Target ธ.ค.) ข้อมูล ณ 7 ธ.ค. 2026 · เป้าที่ “ต้องขยับขึ้น” เป็นค่าที่เสนอ</p>
+      <p className="fb-src">{c.pdtNote} · ที่มา: PDT By Indy (เป้ารายคน Individual Target ธ.ค. V.2) ข้อมูล ณ 7 ธ.ค. 2026 · เป้าที่ “ต้องขยับขึ้น” เป็นค่าที่เสนอ</p>
     </section>
 
     {kind === "POST" && <section className="fb-sec">

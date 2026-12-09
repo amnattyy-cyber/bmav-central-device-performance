@@ -3,7 +3,7 @@
     "product": "Device",
     "asOf": "2026-12-07",
     "area": "Regional Management BMA V - Central",
-    "source": "PDT By Indy • sum.csv • 12_Retail_WW_Individual_Target_of_Dec_26_20261101_V.1.xlsx"
+    "source": "PDT By Indy • sum.csv • 12_Retail_WW_Individual_Target_of_Dec_26_20261204_V.2.xlsx"
   },
   "people": [
     {
@@ -12,10 +12,10 @@
       "position": "RR_ITF_Apple",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 4064516.13,
+      "target": 4200000.0,
       "actual": 1387728.0,
       "actualRunrate": 5911648.34,
-      "runrateAchievement": 1.4544531626624906,
+      "runrateAchievement": 1.4075353187056359,
       "tenure": "6ปี 3เดือน  22วัน"
     },
     {
@@ -24,10 +24,10 @@
       "position": "RR_ITF_Apple",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 4064516.13,
+      "target": 4200000.0,
       "actual": 1314373.0,
       "actualRunrate": 5599159.89,
-      "runrateAchievement": 1.3775710850888552,
+      "runrateAchievement": 1.3331333081505048,
       "tenure": "11ปี 5เดือน  6วัน"
     },
     {
@@ -36,10 +36,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 833585.0,
       "actualRunrate": 3551028.29,
-      "runrateAchievement": 1.359035516595967,
+      "runrateAchievement": 1.3151956612219038,
       "tenure": "13ปี 3เดือน  5วัน"
     },
     {
@@ -48,10 +48,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Station Lotus's Rama 4",
       "area": "Regional Management BMA V - Central",
-      "target": 237096.77,
+      "target": 245000.0,
       "actual": 74608.0,
       "actualRunrate": 320994.05,
-      "runrateAchievement": 1.3538524684282547,
+      "runrateAchievement": 1.3101798081563756,
       "tenure": "11ปี 8เดือน  1วัน"
     },
     {
@@ -60,10 +60,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 320320.0,
       "actualRunrate": 1364546.36,
-      "runrateAchievement": 1.281846583813781,
+      "runrateAchievement": 1.2404966940133364,
       "tenure": "0ปี 5เดือน  24วัน"
     },
     {
@@ -72,10 +72,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 735341.0,
       "actualRunrate": 3132514.01,
-      "runrateAchievement": 1.1988633862283913,
+      "runrateAchievement": 1.160190373769411,
       "tenure": "5ปี 0เดือน  6วัน"
     },
     {
@@ -84,10 +84,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 735297.0,
       "actualRunrate": 3132326.57,
-      "runrateAchievement": 1.19879165081721,
+      "runrateAchievement": 1.160120952403752,
       "tenure": "5ปี 0เดือน  6วัน"
     },
     {
@@ -96,10 +96,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Mahboon Krong 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 2370967.74,
+      "target": 2450000.0,
       "actual": 643920.0,
       "actualRunrate": 2770406.53,
-      "runrateAchievement": 1.16847078258407,
+      "runrateAchievement": 1.1307781766942613,
       "tenure": "12ปี 2เดือน  6วัน"
     },
     {
@@ -108,10 +108,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Fortune Town 1Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 706451.61,
+      "target": 730000.0,
       "actual": 168399.0,
       "actualRunrate": 724521.2,
-      "runrateAchievement": 1.0255779513262029,
+      "runrateAchievement": 0.9924947916060027,
       "tenure": "0ปี 2เดือน  6วัน"
     },
     {
@@ -120,10 +120,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 623415.0,
       "actualRunrate": 2655715.13,
-      "runrateAchievement": 1.0163848036836973,
+      "runrateAchievement": 0.9835981971132555,
       "tenure": "12ปี 8เดือน  27วัน"
     },
     {
@@ -132,10 +132,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 594054.0,
       "actualRunrate": 2530638.82,
-      "runrateAchievement": 0.9685160898719387,
+      "runrateAchievement": 0.9372736353599408,
       "tenure": "10ปี 11เดือน  6วัน"
     },
     {
@@ -144,10 +144,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 578504.0,
       "actualRunrate": 2464396.63,
-      "runrateAchievement": 0.9431641434200854,
+      "runrateAchievement": 0.9127394936323407,
       "tenure": "7ปี 8เดือน  21วัน"
     },
     {
@@ -156,10 +156,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 574335.0,
       "actualRunrate": 2446636.91,
-      "runrateAchievement": 0.9363672132105829,
+      "runrateAchievement": 0.9061618192360481,
       "tenure": "11ปี 7เดือน  12วัน"
     },
     {
@@ -168,10 +168,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 569797.0,
       "actualRunrate": 2427305.27,
-      "runrateAchievement": 0.9289686837573027,
+      "runrateAchievement": 0.8990019520231962,
       "tenure": "11ปี 6เดือน  6วัน"
     },
     {
@@ -180,10 +180,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central Rama 3",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 544286.0,
       "actualRunrate": 2318629.75,
-      "runrateAchievement": 0.8873768184239786,
+      "runrateAchievement": 0.8587517597651407,
       "tenure": "15ปี 0เดือน  6วัน"
     },
     {
@@ -192,10 +192,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central Rama 9",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 541800.0,
       "actualRunrate": 2308039.52,
-      "runrateAchievement": 0.8833237676921891,
+      "runrateAchievement": 0.8548294526053444,
       "tenure": "10ปี 8เดือน  6วัน"
     },
     {
@@ -204,10 +204,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Emquartier",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 529600.0,
       "actualRunrate": 2256068.16,
-      "runrateAchievement": 0.8634334945916997,
+      "runrateAchievement": 0.835580801217774,
       "tenure": "11ปี 6เดือน  6วัน"
     },
     {
@@ -216,10 +216,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Mahboon Krong 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 2370967.74,
+      "target": 2450000.0,
       "actual": 475115.0,
       "actualRunrate": 2044138.56,
-      "runrateAchievement": 0.8621536772695841,
+      "runrateAchievement": 0.8343422683254041,
       "tenure": "6ปี 3เดือน  1วัน"
     },
     {
@@ -228,10 +228,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Supreme Complex (D)",
       "area": "Regional Management BMA V - Central",
-      "target": 183870.97,
+      "target": 190000.0,
       "actual": 35512.0,
       "actualRunrate": 154578.03,
-      "runrateAchievement": 0.8406875223270246,
+      "runrateAchievement": 0.8135685699938948,
       "tenure": "0ปี 5เดือน  6วัน"
     },
     {
@@ -240,10 +240,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Supreme Complex (D)",
       "area": "Regional Management BMA V - Central",
-      "target": 183870.97,
+      "target": 190000.0,
       "actual": 35349.0,
       "actualRunrate": 153868.52,
-      "runrateAchievement": 0.8368287684934078,
+      "runrateAchievement": 0.8098342920903947,
       "tenure": "5ปี 0เดือน  6วัน"
     },
     {
@@ -252,10 +252,10 @@
       "position": "RR_ITF_Apple",
       "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 4064516.13,
+      "target": 4200000.0,
       "actual": 785104.0,
       "actualRunrate": 3344501.77,
-      "runrateAchievement": 0.8228536109518381,
+      "runrateAchievement": 0.7963099460824239,
       "tenure": "10ปี 5เดือน  20วัน"
     },
     {
@@ -264,10 +264,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Mahboon Krong 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 706451.61,
+      "target": 730000.0,
       "actual": 134609.0,
       "actualRunrate": 579142.83,
-      "runrateAchievement": 0.8197912247107696,
+      "runrateAchievement": 0.7933463464942931,
       "tenure": "0ปี 5เดือน  1วัน"
     },
     {
@@ -276,10 +276,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 466297.0,
       "actualRunrate": 1986400.71,
-      "runrateAchievement": 0.7602274324539758,
+      "runrateAchievement": 0.7357039668909445,
       "tenure": "17ปี 9เดือน  25วัน"
     },
     {
@@ -288,10 +288,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central Rama 9",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 457436.0,
       "actualRunrate": 1948653.32,
-      "runrateAchievement": 0.7457808988520589,
+      "runrateAchievement": 0.7217234505019926,
       "tenure": "13ปี 5เดือน  27วัน"
     },
     {
@@ -300,10 +300,10 @@
       "position": "RR_ITF_Apple",
       "shopName": "True Shop Central Rama 3",
       "area": "Regional Management BMA V - Central",
-      "target": 4064516.13,
+      "target": 4200000.0,
       "actual": 688355.0,
       "actualRunrate": 2932356.12,
-      "runrateAchievement": 0.7214526959062137,
+      "runrateAchievement": 0.6981800282963357,
       "tenure": "14ปี 7เดือน  5วัน"
     },
     {
@@ -312,10 +312,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 178819.0,
       "actualRunrate": 761759.54,
-      "runrateAchievement": 0.7155922960508148,
+      "runrateAchievement": 0.6925086735975627,
       "tenure": "0ปี 5เดือน  26วัน"
     },
     {
@@ -324,10 +324,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Emquartier",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 435828.0,
       "actualRunrate": 1856604.37,
-      "runrateAchievement": 0.7105522905606325,
+      "runrateAchievement": 0.6876312489296444,
       "tenure": "12ปี 6เดือน  6วัน"
     },
     {
@@ -336,10 +336,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central Rama 9",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 410796.0,
       "actualRunrate": 1749969.37,
-      "runrateAchievement": 0.6697413629990433,
+      "runrateAchievement": 0.6481368029023,
       "tenure": "10ปี 10เดือน  2วัน"
     },
     {
@@ -348,10 +348,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Fortune Town 1Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 706451.61,
+      "target": 730000.0,
       "actual": 104498.0,
       "actualRunrate": 449593.03,
-      "runrateAchievement": 0.6364102207120336,
+      "runrateAchievement": 0.6158808587535808,
       "tenure": "11ปี 10เดือน  12วัน"
     },
     {
@@ -360,10 +360,10 @@
       "position": "RR_ITF_Apple",
       "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 4064516.13,
+      "target": 4200000.0,
       "actual": 606627.0,
       "actualRunrate": 2584199.13,
-      "runrateAchievement": 0.6357950251824996,
+      "runrateAchievement": 0.6152855082411286,
       "tenure": "4ปี 11เดือน  6วัน"
     },
     {
@@ -372,10 +372,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop at Chamchuri Square 1",
       "area": "Regional Management BMA V - Central",
-      "target": 706451.61,
+      "target": 730000.0,
       "actual": 103497.0,
       "actualRunrate": 445286.32,
-      "runrateAchievement": 0.6303139640283377,
+      "runrateAchievement": 0.6099812555112946,
       "tenure": "0ปี 7เดือน  6วัน"
     },
     {
@@ -384,10 +384,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central Rama 3",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 379653.0,
       "actualRunrate": 1617301.82,
-      "runrateAchievement": 0.6189673650344102,
+      "runrateAchievement": 0.5990006758397518,
       "tenure": "10ปี 6เดือน  26วัน"
     },
     {
@@ -396,10 +396,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop at Chamchuri Square 1",
       "area": "Regional Management BMA V - Central",
-      "target": 706451.61,
+      "target": 730000.0,
       "actual": 101299.0,
       "actualRunrate": 435829.62,
-      "runrateAchievement": 0.6169277780235809,
+      "runrateAchievement": 0.5970268819583041,
       "tenure": "0ปี 6เดือน  6วัน"
     },
     {
@@ -408,10 +408,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 2612903.23,
+      "target": 2700000.0,
       "actual": 374063.0,
       "actualRunrate": 1593488.72,
-      "runrateAchievement": 0.6098537071137766,
+      "runrateAchievement": 0.5901810068843,
       "tenure": "4ปี 11เดือน  6วัน"
     },
     {
@@ -420,10 +420,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Terminal 21",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 149820.0,
       "actualRunrate": 638225.33,
-      "runrateAchievement": 0.5995450024568587,
+      "runrateAchievement": 0.5802048410872828,
       "tenure": "5ปี 5เดือน  8วัน"
     },
     {
@@ -432,10 +432,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Terminal 21",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 149450.0,
       "actualRunrate": 636649.14,
-      "runrateAchievement": 0.5980643479987822,
+      "runrateAchievement": 0.5787719496762409,
       "tenure": "0ปี 8เดือน  6วัน"
     },
     {
@@ -444,10 +444,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Mahboon Krong 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 706451.61,
+      "target": 730000.0,
       "actual": 91317.0,
       "actualRunrate": 392882.99,
-      "runrateAchievement": 0.556135735849114,
+      "runrateAchievement": 0.5381958734023684,
       "tenure": "17ปี 0เดือน  6วัน"
     },
     {
@@ -456,10 +456,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 137160.0,
       "actualRunrate": 584294.39,
-      "runrateAchievement": 0.5488826093778041,
+      "runrateAchievement": 0.5311767187527137,
       "tenure": "0ปี 9เดือน  6วัน"
     },
     {
@@ -468,10 +468,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Silom Complex",
       "area": "Regional Management BMA V - Central",
-      "target": 2370967.74,
+      "target": 2450000.0,
       "actual": 301176.0,
       "actualRunrate": 1295782.02,
-      "runrateAchievement": 0.5465203075157482,
+      "runrateAchievement": 0.5288906201765307,
       "tenure": "6ปี 4เดือน  6วัน"
     },
     {
@@ -480,10 +480,10 @@
       "position": "RR_ITF_Apple",
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
-      "target": 4064516.13,
+      "target": 4200000.0,
       "actual": 497944.0,
       "actualRunrate": 2121215.27,
-      "runrateAchievement": 0.521886295894304,
+      "runrateAchievement": 0.505051254091262,
       "tenure": "11ปี 6เดือน  25วัน"
     },
     {
@@ -492,10 +492,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 128607.0,
       "actualRunrate": 547859.06,
-      "runrateAchievement": 0.5146554807834013,
+      "runrateAchievement": 0.49805369108071096,
       "tenure": "18ปี 2เดือน  21วัน"
     },
     {
@@ -504,10 +504,10 @@
       "position": "RR_ITF",
       "shopName": "True Shop Silom Complex",
       "area": "Regional Management BMA V - Central",
-      "target": 2370967.74,
+      "target": 2450000.0,
       "actual": 267455.0,
       "actualRunrate": 1150700.52,
-      "runrateAchievement": 0.48532947129460413,
+      "runrateAchievement": 0.46967368189800407,
       "tenure": "13ปี 6เดือน  6วัน"
     },
     {
@@ -516,10 +516,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 120658.0,
       "actualRunrate": 513996.74,
-      "runrateAchievement": 0.48284542054758783,
+      "runrateAchievement": 0.4672697618202464,
       "tenure": "1ปี 7เดือน  21วัน"
     },
     {
@@ -528,10 +528,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Rama 3",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 105199.0,
       "actualRunrate": 448142.21,
-      "runrateAchievement": 0.4209820765816249,
+      "runrateAchievement": 0.4074020095951209,
       "tenure": "0ปี 11เดือน  27วัน"
     },
     {
@@ -540,10 +540,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Terminal 21",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 105009.0,
       "actualRunrate": 447332.82,
-      "runrateAchievement": 0.4202217405085587,
+      "runrateAchievement": 0.40666620049215363,
       "tenure": "6ปี 9เดือน  22วัน"
     },
     {
@@ -552,10 +552,10 @@
       "position": "RR_ITF_Apple",
       "shopName": "True Shop Emquartier",
       "area": "Regional Management BMA V - Central",
-      "target": 4064516.13,
+      "target": 4200000.0,
       "actual": 400387.0,
       "actualRunrate": 1705627.57,
-      "runrateAchievement": 0.41963853034524484,
+      "runrateAchievement": 0.4061018035599143,
       "tenure": "7ปี 8เดือน  21วัน"
     },
     {
@@ -564,10 +564,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 104799.0,
       "actualRunrate": 446438.23,
-      "runrateAchievement": 0.41938136905937995,
+      "runrateAchievement": 0.4058529377994,
       "tenure": "0ปี 9เดือน  23วัน"
     },
     {
@@ -576,10 +576,10 @@
       "position": "RR_ITF_Apple",
       "shopName": "True Shop Central Rama 3",
       "area": "Regional Management BMA V - Central",
-      "target": 4064516.13,
+      "target": 4200000.0,
       "actual": 383700.0,
       "actualRunrate": 1634541.83,
-      "runrateAchievement": 0.4021491809011561,
+      "runrateAchievement": 0.3891766266785381,
       "tenure": "14ปี 1เดือน  11วัน"
     },
     {
@@ -588,10 +588,10 @@
       "position": "RR_ITF_Apple",
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
-      "target": 4064516.13,
+      "target": 4200000.0,
       "actual": 368444.0,
       "actualRunrate": 1569552.07,
-      "runrateAchievement": 0.3861596372372824,
+      "runrateAchievement": 0.37370287474575714,
       "tenure": "10ปี 5เดือน  20วัน"
     },
     {
@@ -600,10 +600,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 96110.0,
       "actualRunrate": 409423.55,
-      "runrateAchievement": 0.3846099999074135,
+      "runrateAchievement": 0.3722032257168518,
       "tenure": "11ปี 11เดือน  8วัน"
     },
     {
@@ -612,10 +612,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Rama 3",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 93398.0,
       "actualRunrate": 397870.57,
-      "runrateAchievement": 0.3737572029065924,
+      "runrateAchievement": 0.36170051894186367,
       "tenure": "4ปี 1เดือน  6วัน"
     },
     {
@@ -624,10 +624,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Makro Sri Ayutthaya",
       "area": "Regional Management BMA V - Central",
-      "target": 237096.77,
+      "target": 245000.0,
       "actual": 19398.0,
       "actualRunrate": 83458.11,
-      "runrateAchievement": 0.35200019009451106,
+      "runrateAchievement": 0.34064534525275264,
       "tenure": "4ปี 2เดือน  24วัน"
     },
     {
@@ -636,10 +636,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Supreme Complex (D)",
       "area": "Regional Management BMA V - Central",
-      "target": 183870.97,
+      "target": 190000.0,
       "actual": 13998.0,
       "actualRunrate": 60931.04,
-      "runrateAchievement": 0.33137936296276504,
+      "runrateAchievement": 0.3206897060929984,
       "tenure": "0ปี 3เดือน  6วัน"
     },
     {
@@ -648,10 +648,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Emquartier",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 82160.0,
       "actualRunrate": 349997.28,
-      "runrateAchievement": 0.3287853250691188,
+      "runrateAchievement": 0.31817934684108273,
       "tenure": "11ปี 4เดือน  29วัน"
     },
     {
@@ -660,10 +660,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Silom Complex",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 72478.0,
       "actualRunrate": 311829.92,
-      "runrateAchievement": 0.2929311407703298,
+      "runrateAchievement": 0.28348174913257723,
       "tenure": "4ปี 3เดือน  20วัน"
     },
     {
@@ -672,10 +672,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Fortune Town 1Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 706451.61,
+      "target": 730000.0,
       "actual": 45210.0,
       "actualRunrate": 194511.86,
-      "runrateAchievement": 0.27533642824160337,
+      "runrateAchievement": 0.2664546079757452,
       "tenure": "1ปี 5เดือน  2วัน"
     },
     {
@@ -684,10 +684,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 68599.0,
       "actualRunrate": 292228.13,
-      "runrateAchievement": 0.2745173382962087,
+      "runrateAchievement": 0.26566194028665363,
       "tenure": "1ปี 6เดือน  21วัน"
     },
     {
@@ -696,10 +696,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Silom Complex",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 65399.0,
       "actualRunrate": 281373.18,
-      "runrateAchievement": 0.26432025821958166,
+      "runrateAchievement": 0.25579379827701454,
       "tenure": "10ปี 0เดือน  20วัน"
     },
     {
@@ -708,10 +708,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Emquartier",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 57199.0,
       "actualRunrate": 243664.73,
-      "runrateAchievement": 0.22889717391222655,
+      "runrateAchievement": 0.22151339410860638,
       "tenure": "2ปี 1เดือน  27วัน"
     },
     {
@@ -720,10 +720,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Rama 3",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 52998.0,
       "actualRunrate": 225768.69,
-      "runrateAchievement": 0.21208574315984977,
+      "runrateAchievement": 0.20524426757404818,
       "tenure": "1ปี 8เดือน  6วัน"
     },
     {
@@ -732,10 +732,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 52700.0,
       "actualRunrate": 224499.23,
-      "runrateAchievement": 0.2108932160557766,
+      "runrateAchievement": 0.20409020908623546,
       "tenure": "0ปี 6เดือน  22วัน"
     },
     {
@@ -744,10 +744,10 @@
       "position": "RR_Multi",
       "shopName": "Kiosk Lotus's Ramindra",
       "area": "Regional Management BMA V - Central",
-      "target": 237096.77,
+      "target": 245000.0,
       "actual": 10899.0,
       "actualRunrate": 46891.94,
-      "runrateAchievement": 0.19777554757398072,
+      "runrateAchievement": 0.19139569120062652,
       "tenure": "2ปี 3เดือน  6วัน"
     },
     {
@@ -756,10 +756,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 45700.0,
       "actualRunrate": 194679.6,
-      "runrateAchievement": 0.1828808344164897,
+      "runrateAchievement": 0.1769814526611191,
       "tenure": "1ปี 2เดือน  5วัน"
     },
     {
@@ -768,10 +768,10 @@
       "position": "RR_Multi",
       "shopName": "Kiosk Lotus's Ramindra",
       "area": "Regional Management BMA V - Central",
-      "target": 237096.77,
+      "target": 245000.0,
       "actual": 9499.0,
       "actualRunrate": 40868.57,
-      "runrateAchievement": 0.17237085295946836,
+      "runrateAchievement": 0.16681050286400165,
       "tenure": "1ปี 8เดือน  6วัน"
     },
     {
@@ -780,10 +780,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Makro Sri Ayutthaya",
       "area": "Regional Management BMA V - Central",
-      "target": 237096.77,
+      "target": 245000.0,
       "actual": 9298.0,
       "actualRunrate": 40003.79,
-      "runrateAchievement": 0.16872346466124186,
+      "runrateAchievement": 0.1632807722528147,
       "tenure": "0ปี 2เดือน  6วัน"
     },
     {
@@ -792,11 +792,23 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Rama 9",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 39798.0,
       "actualRunrate": 169537.39,
-      "runrateAchievement": 0.15926239492576488,
+      "runrateAchievement": 0.15412489831525636,
       "tenure": "2ปี 1เดือน  25วัน"
+    },
+    {
+      "id": "12810710",
+      "name": "ปารณีย์ ทาสีภู",
+      "position": "RR_Multi",
+      "shopName": "True Shop Central Rama 9 4Fl.",
+      "area": "Regional Management BMA V - Central",
+      "target": 825000.0,
+      "actual": 7799.0,
+      "actualRunrate": 33223.33,
+      "runrateAchievement": 0.04027070311609237,
+      "tenure": "0ปี 0เดือน  27วัน"
     },
     {
       "id": "12808121",
@@ -804,10 +816,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 4497.0,
       "actualRunrate": 19156.98,
-      "runrateAchievement": 0.017995954318839245,
+      "runrateAchievement": 0.01741543966339282,
       "tenure": "2ปี 3เดือน  3วัน"
     },
     {
@@ -816,10 +828,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Emquartier",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 1499.0,
       "actualRunrate": 6385.66,
-      "runrateAchievement": 0.0059986514396130714,
+      "runrateAchievement": 0.005805146554464263,
       "tenure": "0ปี 5เดือน  27วัน"
     },
     {
@@ -828,10 +840,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Rama 3",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 1499.0,
       "actualRunrate": 6385.66,
-      "runrateAchievement": 0.0059986514396130714,
+      "runrateAchievement": 0.005805146554464263,
       "tenure": "0ปี 5เดือน  6วัน"
     },
     {
@@ -840,10 +852,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Silom Complex",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 1199.0,
       "actualRunrate": 5158.59,
-      "runrateAchievement": 0.004845945497718277,
+      "runrateAchievement": 0.004689624675211237,
       "tenure": "2ปี 9เดือน  6วัน"
     },
     {
@@ -852,10 +864,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Emquartier",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 1199.0,
       "actualRunrate": 5107.68,
-      "runrateAchievement": 0.004798120797929339,
+      "runrateAchievement": 0.004643342707673554,
       "tenure": "2ปี 5เดือน  2วัน"
     },
     {
@@ -864,10 +876,10 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Rama 9",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 1199.0,
       "actualRunrate": 5107.68,
-      "runrateAchievement": 0.004798120797929339,
+      "runrateAchievement": 0.004643342707673554,
       "tenure": "1ปี 10เดือน  3วัน"
     },
     {
@@ -876,7 +888,7 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
@@ -888,7 +900,7 @@
       "position": "RR_Multi",
       "shopName": "True Shop Station Lotus's Rama 4",
       "area": "Regional Management BMA V - Central",
-      "target": 237096.77,
+      "target": 245000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
@@ -900,35 +912,11 @@
       "position": "RR_Multi",
       "shopName": "True Shop Emquartier",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
       "tenure": "0ปี 11เดือน  4วัน"
-    },
-    {
-      "id": "12810550",
-      "name": "ณัฐกานต์ สิงห์คำ",
-      "position": "RR_Multi",
-      "shopName": "True Shop Central Festival East Ville",
-      "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
-      "actual": 0.0,
-      "actualRunrate": 0.0,
-      "runrateAchievement": 0.0,
-      "tenure": "0ปี 2เดือน  1วัน"
-    },
-    {
-      "id": "12809770",
-      "name": "นันทพร วัชระมนตรีสกุล",
-      "position": "RR_Multi",
-      "shopName": "True Shop Terminal 21",
-      "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
-      "actual": 0.0,
-      "actualRunrate": 0.0,
-      "runrateAchievement": 0.0,
-      "tenure": "0ปี 7เดือน  28วัน"
     },
     {
       "id": "12809806",
@@ -936,7 +924,7 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
@@ -948,7 +936,7 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
@@ -960,7 +948,7 @@
       "position": "RR_Multi",
       "shopName": "True Shop Emquartier",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
@@ -970,13 +958,25 @@
       "id": "12809370",
       "name": "พงศ์ภัค เขียวโพธิ์",
       "position": "RR_Multi",
-      "shopName": "True Shop Silom Complex",
+      "shopName": "True Shop at Chamchuri Square 1",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 730000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
       "tenure": "1ปี 0เดือน  27วัน"
+    },
+    {
+      "id": "12810722",
+      "name": "พัชราภา รักรอด",
+      "position": "RR_Multi",
+      "shopName": "True Shop Central Rama 9 4Fl.",
+      "area": "Regional Management BMA V - Central",
+      "target": 825000.0,
+      "actual": 0.0,
+      "actualRunrate": 0.0,
+      "runrateAchievement": 0.0,
+      "tenure": "0ปี 0เดือน  21วัน"
     },
     {
       "id": "12810663",
@@ -984,11 +984,23 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 745161.29,
+      "target": 825000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "0ปี 1เดือน  4วัน"
+      "tenure": "0ปี 1เดือน  5วัน"
+    },
+    {
+      "id": "12810702",
+      "name": "ภูริณัฐ อรุณโชติ",
+      "position": "RR_Multi",
+      "shopName": "True Shop Central World 4Fl.",
+      "area": "Regional Management BMA V - Central",
+      "target": 825000.0,
+      "actual": 0.0,
+      "actualRunrate": 0.0,
+      "runrateAchievement": 0.0,
+      "tenure": "0ปี 0เดือน  24วัน"
     },
     {
       "id": "12809534",
@@ -996,7 +1008,7 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
@@ -1006,9 +1018,9 @@
       "id": "01025994",
       "name": "มนทนา เกษสุวรรณ์",
       "position": "RR_Multi",
-      "shopName": "True Shop Central World 4Fl.",
+      "shopName": "True Shop Terminal 21",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
@@ -1020,7 +1032,7 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
@@ -1032,23 +1044,11 @@
       "position": "RR_Multi",
       "shopName": "True Shop Fortune Town 1Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 706451.61,
+      "target": 730000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
       "tenure": "0ปี 2เดือน  25วัน"
-    },
-    {
-      "id": "12809926",
-      "name": "ศราวุฒิ มุสิถาวร",
-      "position": "RR_Multi",
-      "shopName": "True Shop at Chamchuri Square 1",
-      "area": "Regional Management BMA V - Central",
-      "target": 706451.61,
-      "actual": 0.0,
-      "actualRunrate": 0.0,
-      "runrateAchievement": 0.0,
-      "tenure": "0ปี 5เดือน  27วัน"
     },
     {
       "id": "12809713",
@@ -1056,7 +1056,7 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
@@ -1068,7 +1068,7 @@
       "position": "RR_Multi",
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
@@ -1080,23 +1080,11 @@
       "position": "RR_Multi",
       "shopName": "True Shop Terminal 21",
       "area": "Regional Management BMA V - Central",
-      "target": 1064516.13,
+      "target": 1100000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
       "tenure": "2ปี 9เดือน  6วัน"
-    },
-    {
-      "id": "12810665",
-      "name": "อาทิตย์ อุยเอก",
-      "position": "RR_Multi",
-      "shopName": "True Shop Central Rama 3",
-      "area": "Regional Management BMA V - Central",
-      "target": 771774.19,
-      "actual": 0.0,
-      "actualRunrate": 0.0,
-      "runrateAchievement": 0.0,
-      "tenure": "0ปี 1เดือน  5วัน"
     },
     {
       "id": "12809105",
@@ -1104,7 +1092,7 @@
       "position": "RR_Multi",
       "shopName": "True Shop Makro Sri Ayutthaya",
       "area": "Regional Management BMA V - Central",
-      "target": 237096.77,
+      "target": 245000.0,
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
