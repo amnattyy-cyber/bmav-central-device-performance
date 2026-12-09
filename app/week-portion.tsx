@@ -102,17 +102,17 @@ export default function WeekPortion() {
     const ahead = gaps.filter((x) => x.a >= 1);
     return {
       summary: [
-        `${scope} • สะสมถึง ${asOfDay} ${monthName} เทียบแผนตาม Portion (Week 8-7-7-${weeks[3].days})`,
-        ...gaps.map((x) => `${LABEL[x.l.product]}: ${pct(x.a)} ของแผนสะสม (${fmt(x.l.mtd)} / ${fmt(x.l.plan)} ${unit(x.l.product)})`),
+        `${scope} • สะสมถึง ${asOfDay} ${monthName} เทียบ Target ตาม Portion (Week 8-7-7-${weeks[3].days})`,
+        ...gaps.map((x) => `${LABEL[x.l.product]}: ${pct(x.a)} ของ Target (${fmt(x.l.mtd)} / ${fmt(x.l.plan)} ${unit(x.l.product)})`),
       ],
       risks: [
-        ...behind.map((x) => `${LABEL[x.l.product]} ต่ำกว่าแผนสะสม ${pct(x.a)} ขาดอีก ${fmt(x.l.plan - x.l.mtd)} ${unit(x.l.product)}`),
-        ...(asOfDay <= 8 ? ["Week 1 ยังไม่ครบ Run Rate และ %Ach ของแผนสะสมแกว่งได้ง่าย"] : []),
+        ...behind.map((x) => `${LABEL[x.l.product]} ต่ำกว่า Target ${pct(x.a)} ขาดอีก ${fmt(x.l.plan - x.l.mtd)} ${unit(x.l.product)}`),
+        ...(asOfDay <= 8 ? ["Week 1 ยังไม่ครบ Run Rate และ %Ach ของ Targetแกว่งได้ง่าย"] : []),
       ],
       fixes: left > 0 ? active.filter((l) => l.mtd < l.target).slice(0, 4).map((l) => `${LABEL[l.product]}: ต้องทำเฉลี่ย ${fmt((l.target - l.mtd) / left)} ${unit(l.product)}/วัน ใน ${left} วันที่เหลือ (ตอนนี้ ${fmt(l.mtd / Math.max(asOfDay, 1))}/วัน)`) : [],
       actions: [
         ...(next ? active.slice(0, 5).map((l) => `Week ${next.no} (${rangeText(next)}): ${LABEL[l.product]} เป้า ${fmt(l.weeks[next.no - 1].target)} ${unit(l.product)} (${fmt(l.weeks[next.no - 1].target / next.days)}/วัน)`) : []),
-        ...(ahead.length ? [`ถอดวิธีจาก ${ahead.map((x) => LABEL[x.l.product]).join(", ")} ที่เกินแผนสะสม ไปใช้กับ Product ที่ตามหลัง`] : []),
+        ...(ahead.length ? [`ถอดวิธีจาก ${ahead.map((x) => LABEL[x.l.product]).join(", ")} ที่เกิน Target ไปใช้กับ Product ที่ตามหลัง`] : []),
       ],
     };
   })();
@@ -177,7 +177,7 @@ export default function WeekPortion() {
     {tab === "perf" && <>
       <h2 className="ov-title">{scope} • สัปดาห์ {weeks.map((w) => `W${w.no} ${rangeText(w)} (${w.days} วัน)`).join(" | ")}</h2>
       <div className="ov-table-wrap"><table className="ov-table wp-table">
-        <thead><tr><th>#</th><th>Product</th>{weeks.map((w) => <th key={w.no}>W{w.no}<small>{rangeText(w)}</small></th>)}<th>รวมถึงวันนี้<small>Actual / แผนสะสม</small></th><th>เป้าเดือน</th></tr></thead>
+        <thead><tr><th>#</th><th>Product</th>{weeks.map((w) => <th key={w.no}>W{w.no}<small>{rangeText(w)}</small></th>)}<th>รวมถึงวันนี้<small>Actual / Target</small></th><th>เป้าเดือน</th></tr></thead>
         <tbody>{lines.map((l, i) => {
           const a = l.plan > 0 ? l.mtd / l.plan : null;
           return <tr key={l.product}><td>{i + 1}</td><th scope="row">{LABEL[l.product]}{l.fallbackShare ? "*" : ""}<small>{unit(l.product)}</small></th>
@@ -192,7 +192,7 @@ export default function WeekPortion() {
             <td><strong>{l.target ? fmt(l.target) : "—"}</strong></td></tr>;
         })}</tbody>
       </table></div>
-      <p className="fb-src" style={{ marginTop: 8 }}>เทียบ{prevName} = ยอดของวันที่เดียวกันในเดือนก่อน (ถึงวันที่ผ่านมาแล้ว; Week ที่ยังไม่ถึงแสดงยอดเต็ม Week ของเดือนก่อนเป็นข้อมูลอ้างอิง) • แผนสะสม = เป้าของ Week ที่ครบ + เป้า Week ปัจจุบัน × จำนวนวันที่ผ่านมา ÷ จำนวนวันของ Week • %Ach = Actual ÷ แผน (เขียว ≥100%, เหลือง 85–99.9%, แดง &lt;85%) • หน่วยมาตรฐาน: TOL = Link, อื่นๆ = บาท (Portion ของ TOL ในไฟล์เป็น Net Amount) {lines.some((l) => l.fallbackShare) ? "• * ไม่มี Portion ในไฟล์ ใช้สัดส่วนตามจำนวนวันของ Week" : ""}</p>
+      <p className="fb-src" style={{ marginTop: 8 }}>เทียบ{prevName} = ยอดของวันที่เดียวกันในเดือนก่อน (ถึงวันที่ผ่านมาแล้ว; Week ที่ยังไม่ถึงแสดงยอดเต็ม Week ของเดือนก่อนเป็นข้อมูลอ้างอิง) • Target ถึงวันนี้ = เป้าของ Week ที่ครบ + เป้า Week ปัจจุบัน × จำนวนวันที่ผ่านมา ÷ จำนวนวันของ Week • %Ach = Actual ÷ Target ถึงวันนี้ (เขียว ≥100%, เหลือง 85–99.9%, แดง &lt;85%) • หน่วยมาตรฐาน: TOL = Link, อื่นๆ = บาท (Portion ของ TOL ในไฟล์เป็น Net Amount) {lines.some((l) => l.fallbackShare) ? "• * ไม่มี Portion ในไฟล์ ใช้สัดส่วนตามจำนวนวันของ Week" : ""}</p>
       <Brief title={`สรุป • ${scope}`} data={insight} />
     </>}
 
