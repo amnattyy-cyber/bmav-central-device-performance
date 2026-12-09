@@ -1,5 +1,6 @@
 "use client";
 
+import { DeviceBrandLink } from "./side-nav";
 import MonthCompare from "./month-compare";
 import { useEffect, useMemo, useRef, useState } from "react";
 import fallbackData from "./sales-product-data.json";
@@ -549,6 +550,7 @@ export default function Home() {
         </div>
         <div className="hero-focus">
           <span>PRODUCT IN FOCUS</span>
+          {product === "Device" && <DeviceBrandLink />}
           <strong>{product}</strong>
           <small>{selectedBranchNames.length === 0 ? `${targetedBranches.length} สาขาที่มี Target` : branchSelectionLabel} • {syncSource === "sheet" ? "Google Sheet Live" : "ข้อมูลสำรอง"}</small>
         </div>

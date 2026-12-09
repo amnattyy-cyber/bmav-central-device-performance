@@ -1,5 +1,6 @@
 "use client";
 
+import { DeviceBrandLink } from "./side-nav";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toBlob } from "html-to-image";
 import shopJson from "./overview-shop.json";
@@ -244,6 +245,7 @@ export default function OverviewAll() {
       <div><span>BMAV-CENTRAL • ALL PRODUCT</span><h1>สรุปภาพรวม Performance{GROUPS[group] ? ` • ${GROUPS[group].label}` : ""}</h1>
         <p>Postpay • TOL • Device • GIA • Prepay • TVS — มุม Area / Shop / Indy</p></div>
       <div className="ov-actions" data-no-capture>
+        {focus === "DEVICE" && <DeviceBrandLink />}
         <button type="button" onClick={capture} disabled={saving}>{saving ? "กำลังบันทึก…" : "📷 บันทึกภาพ"}</button>
         <a href="#/">กลับ Dashboard</a>
       </div>
