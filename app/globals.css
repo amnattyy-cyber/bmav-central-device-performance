@@ -312,3 +312,13 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .wp-table tbody td{vertical-align:top}.wp-table thead th small{display:block;font-weight:400;opacity:.85}
 .wp-table tbody th small{font-weight:400}
 .ov-page .wp-table small.ov-up{color:#15803d;font-weight:700}.ov-page .wp-table small.ov-down{color:#b91c1c;font-weight:700}
+.app-shell{display:flex;align-items:flex-start;min-height:100vh}
+.app-main{flex:1;min-width:0}
+.side-nav{position:sticky;top:0;align-self:flex-start;width:184px;flex:0 0 184px;height:100vh;overflow-y:auto;background:#0b1f3a;color:#dbe6f7;padding:14px 10px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;z-index:20}
+.side-brand{display:flex;flex-direction:column;color:#fff;text-decoration:none;font-weight:900;font-size:20px;letter-spacing:.06em;padding:6px 10px 12px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:6px}.side-brand small{font-size:11px;font-weight:600;letter-spacing:.14em;color:#9fc3ff;text-transform:uppercase}
+.side-group{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.side-group>span{font-size:11px;font-weight:800;letter-spacing:.12em;color:#7f9cc7;text-transform:uppercase;padding:4px 10px;background:rgba(255,255,255,.06);border-radius:8px;margin-bottom:4px}
+.side-group a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;color:#dbe6f7;text-decoration:none;font-size:14px;font-weight:700}
+.side-group a i{font-style:normal;width:20px;text-align:center}
+.side-group a:hover{background:rgba(255,255,255,.1)}.side-group a.active{background:#fff;color:#0b1f3a}
+@media(max-width:900px){.app-shell{flex-direction:column;align-items:stretch}.app-main{width:100%;flex:none}.side-nav{position:sticky;top:0;width:100%;flex:none;height:auto;flex-direction:row;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;padding:8px 10px}.side-brand{flex-direction:row;align-items:baseline;gap:6px;border:0;margin:0;padding:0 8px 0 2px;font-size:16px}.side-group{flex-direction:row;align-items:center;margin:0;gap:2px}.side-group>span{display:none}.side-group a{white-space:nowrap;padding:8px 11px;font-size:13px}}

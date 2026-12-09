@@ -559,27 +559,6 @@ export default function Home() {
           {productNames.map((name) => <button key={name} className={product === name ? "active" : ""} onClick={() => setProduct(name)}>
             <i style={{ background: productMeta[name].color }}>{productMeta[name].short}</i><span>{name}{name === "TrueOnline" ? " (QTY)" : ""}</span>
           </button>)}
-          <a className="mongkol-nav-link" href="#/overview" aria-label="เปิดหน้าสรุปภาพรวม All Product">
-            <i>ALL</i><span>ภาพรวม All Product • Area / Shop / Indy</span><b>เปิดหน้า</b>
-          </a>
-          <a className="mongkol-nav-link" href="#/week-portion" aria-label="เปิดหน้า Performance เทียบ Week 8-7-7-9 ตาม Portion">
-            <i>WK</i><span>Performance เทียบ Week 8-7-7-9 ตาม Portion</span><b>เปิดหน้า</b>
-          </a>
-          <a className="mongkol-nav-link" href="#/tol" aria-label="เปิดหน้า TOL Connect / Register">
-            <i>TOL</i><span>TOL Connect / Register • Shop / Indy</span><b>เปิดหน้า</b>
-          </a>
-          <a className="mongkol-nav-link" href="#/feedback-post" aria-label="เปิดหน้า Feedback Postpaid">
-            <i>FB</i><span>Feedback Postpaid • 1–7 ธ.ค.</span><b>เปิดหน้า</b>
-          </a>
-          <a className="mongkol-nav-link" href="#/feedback-tol" aria-label="เปิดหน้า Feedback TOL">
-            <i>FB</i><span>Feedback TOL • 1–7 ธ.ค.</span><b>เปิดหน้า</b>
-          </a>
-          <a className="mongkol-nav-link" href="pdt-by-indy/" aria-label="เปิดหน้า PDT By Indy 15 Area และ Device Entry Model">
-            <i>PDT</i><span>PDT By Indy 15 Area • Device Entry Model</span><b>เปิดหน้า</b>
-          </a>
-          <a className="mongkol-nav-link" href="#/mongkol" aria-label="เปิดหน้า Performance เบอร์มงคล">
-            <i>MNG</i><span>Performance เบอร์มงคล</span><b>เปิดหน้า</b>
-          </a>
         </div>
         <label><span>เลือกเดือน</span><select value={monthKey} onChange={(event) => changeMonth(event.target.value)}>
           {monthOptions.map((month) => <option key={month.meta.monthKey ?? month.meta.asOf.slice(0, 7)} value={month.meta.monthKey ?? month.meta.asOf.slice(0, 7)}>{month.meta.month}</option>)}
