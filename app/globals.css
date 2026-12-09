@@ -311,3 +311,4 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 @media(max-width:900px){.month-compare .mc-tiles{grid-template-columns:repeat(2,1fr)}.month-compare .mc-charts{grid-template-columns:1fr}}
 .wp-table tbody td{vertical-align:top}.wp-table thead th small{display:block;font-weight:400;opacity:.85}
 .wp-table tbody th small{font-weight:400}
+.ov-page .wp-table small.ov-up{color:#15803d;font-weight:700}.ov-page .wp-table small.ov-down{color:#b91c1c;font-weight:700}

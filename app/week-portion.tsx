@@ -29,8 +29,10 @@ const weeksOf = (days: number): Week[] => {
   return len.map((n, i) => { const w = { no: i + 1, from, to: from + n - 1, days: n }; from += n; return w; });
 };
 
-type Cell = { share: number; target: number; actual: number; plan: number; elapsed: number; state: "done" | "now" | "next" };
-type Line = { product: OverviewProduct; fallbackShare: boolean; target: number; mtd: number; plan: number; weeks: Cell[] };
+type Cell = { share: number; target: number; actual: number; plan: number; elapsed: number; prev: number | null; state: "done" | "now" | "next" };
+type Line = { product: OverviewProduct; fallbackShare: boolean; target: number; mtd: number; plan: number; prevMtd: number | null; weeks: Cell[] };
+const change = (cur: number, prev: number | null) => prev && prev > 0 ? cur / prev - 1 : null;
+const signed = (n: number | null) => n === null ? "—" : `${n >= 0 ? "+" : ""}${(n * 100).toFixed(1)}%`;
 
 export default function WeekPortion() {
   const [data, setData] = useState(fallback);
@@ -59,6 +61,8 @@ export default function WeekPortion() {
   const month = data[monthKey];
   const asOfDay = Number(month.asOf.slice(-2));
   const weeks = weeksOf(month.days);
+  const previousKey = (() => { const [y, m] = monthKey.split("-").map(Number); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`; })();
+  const previous = data[previousKey];
   const sheets = Object.fromEntries(portion.sheets.map((s) => [s.key, s]));
 
   const shopNames = useMemo(() => [...new Set(month.rows.map((r) => r[0]))].filter((n) => inGroup(group, n)).sort((a, b) => short(a).localeCompare(short(b), "th")), [month, group]);
@@ -69,21 +73,25 @@ export default function WeekPortion() {
     const rows = month.rows.filter((r) => r[1] === p && r[2] === unitOf(p) && inGroup(group, r[0]) && (shopValue === "__all__" || r[0] === shopValue));
     const target = rows.reduce((s, r) => s + r[3], 0);
     const daily = Array.from({ length: month.days }, (_, d) => rows.reduce((s, r) => s + (r[7][d] || 0), 0));
+    const prevRows = previous?.rows.filter((r) => r[1] === p && r[2] === unitOf(p) && inGroup(group, r[0]) && (shopValue === "__all__" || r[0] === shopValue)) ?? [];
+    const prevDaily = previous ? Array.from({ length: previous.days }, (_, d) => prevRows.reduce((s, r) => s + (r[7][d] || 0), 0)) : null;
+    const prevSum = (from: number, to: number) => prevDaily && prevRows.length ? prevDaily.slice(from - 1, to).reduce((s, v) => s + v, 0) : null;
     const sheet = SHEET[p] ? sheets[SHEET[p]!] : undefined;
     const cells: Cell[] = weeks.map((w, i) => {
       const share = sheet ? sheet.share[i] : w.days / month.days;
       const elapsed = Math.max(0, Math.min(w.days, asOfDay - w.from + 1));
       const actual = daily.slice(w.from - 1, Math.min(w.to, asOfDay)).reduce((s, v) => s + v, 0);
       const t = target * share;
-      return { share, target: t, actual, elapsed, plan: t * elapsed / w.days, state: asOfDay >= w.to ? "done" : asOfDay >= w.from ? "now" : "next" };
+      return { share, target: t, actual, elapsed, prev: elapsed > 0 ? prevSum(w.from, w.from + elapsed - 1) : prevSum(w.from, w.to), plan: t * elapsed / w.days, state: asOfDay >= w.to ? "done" : asOfDay >= w.from ? "now" : "next" };
     });
-    return { product: p, fallbackShare: !sheet, target, mtd: cells.reduce((s, c) => s + c.actual, 0), plan: cells.reduce((s, c) => s + c.plan, 0), weeks: cells };
-  }), [month, group, shopValue, asOfDay, sheets, weeks]);
+    return { product: p, fallbackShare: !sheet, target, mtd: cells.reduce((s, c) => s + c.actual, 0), plan: cells.reduce((s, c) => s + c.plan, 0), prevMtd: prevSum(1, asOfDay), weeks: cells };
+  }), [month, previous, group, shopValue, asOfDay, sheets, weeks]);
 
   const active = lines.filter((l) => l.target > 0);
   const current = weeks.find((w) => asOfDay >= w.from && asOfDay <= w.to) ?? weeks[weeks.length - 1];
   const next = weeks[current.no] ?? null;
   const left = month.days - asOfDay;
+  const prevName = new Date(`${previousKey}-01T00:00:00+07:00`).toLocaleDateString("th-TH", { month: "short" });
   const monthName = new Date(`${monthKey}-01T00:00:00+07:00`).toLocaleDateString("th-TH", { month: "short" });
   const rangeText = (w: Week) => `${w.from}–${w.to} ${monthName}`;
   const unit = (p: OverviewProduct) => p === "TOL" ? "Link" : "บาท";
@@ -177,15 +185,14 @@ export default function WeekPortion() {
               const ratio = c.plan > 0 ? c.actual / c.plan : null;
               return <td key={k} className={c.state === "next" || !l.target ? "ov-na" : `ov-${tone(ratio)}`}>
                 {c.state === "next" || !l.target ? <strong>{l.target ? fmt(c.target) : "—"}</strong> : <strong>{pct(ratio)}</strong>}
-                <small>{c.state === "next" ? `เป้า (${share1(c.share)})` : `${fmt(c.actual)} / ${fmt(c.target)}`}</small>
-                {c.state === "now" && <small>Portion {share1(c.share)} • ถึงวันที่ {asOfDay}</small>}
-                {c.state === "done" && <small>Portion {share1(c.share)}</small>}</td>;
+                <small>{c.state === "next" ? "เป้า Week" : `${fmt(c.actual)} / ${fmt(c.target)}`}</small>
+                {c.prev !== null && <small className={c.state === "next" ? "" : (change(c.actual, c.prev) ?? 0) >= 0 ? "ov-up" : "ov-down"}>{prevName} {fmt(c.prev)}{c.state === "next" ? "" : ` (${signed(change(c.actual, c.prev))})`}</small>}</td>;
             })}
-            <td className={`ov-${tone(a)}`}><strong>{pct(a)}</strong><small>{fmt(l.mtd)} / {fmt(l.plan)}</small></td>
+            <td className={`ov-${tone(a)}`}><strong>{pct(a)}</strong><small>{fmt(l.mtd)} / {fmt(l.plan)}</small>{l.prevMtd !== null && <small className={(change(l.mtd, l.prevMtd) ?? 0) >= 0 ? "ov-up" : "ov-down"}>{prevName} 1–{asOfDay}: {fmt(l.prevMtd)} ({signed(change(l.mtd, l.prevMtd))})</small>}</td>
             <td><strong>{l.target ? fmt(l.target) : "—"}</strong></td></tr>;
         })}</tbody>
       </table></div>
-      <p className="fb-src" style={{ marginTop: 8 }}>แผนสะสม = เป้าของ Week ที่ครบ + เป้า Week ปัจจุบัน × จำนวนวันที่ผ่านมา ÷ จำนวนวันของ Week • %Ach = Actual ÷ แผน (เขียว ≥100%, เหลือง 85–99.9%, แดง &lt;85%) • หน่วยมาตรฐาน: TOL = Link, อื่นๆ = บาท (Portion ของ TOL ในไฟล์เป็น Net Amount) {lines.some((l) => l.fallbackShare) ? "• * ไม่มี Portion ในไฟล์ ใช้สัดส่วนตามจำนวนวันของ Week" : ""}</p>
+      <p className="fb-src" style={{ marginTop: 8 }}>เทียบ{prevName} = ยอดของวันที่เดียวกันในเดือนก่อน (ถึงวันที่ผ่านมาแล้ว; Week ที่ยังไม่ถึงแสดงยอดเต็ม Week ของเดือนก่อนเป็นข้อมูลอ้างอิง) • แผนสะสม = เป้าของ Week ที่ครบ + เป้า Week ปัจจุบัน × จำนวนวันที่ผ่านมา ÷ จำนวนวันของ Week • %Ach = Actual ÷ แผน (เขียว ≥100%, เหลือง 85–99.9%, แดง &lt;85%) • หน่วยมาตรฐาน: TOL = Link, อื่นๆ = บาท (Portion ของ TOL ในไฟล์เป็น Net Amount) {lines.some((l) => l.fallbackShare) ? "• * ไม่มี Portion ในไฟล์ ใช้สัดส่วนตามจำนวนวันของ Week" : ""}</p>
       <Brief title={`สรุป • ${scope}`} data={insight} />
     </>}
 
