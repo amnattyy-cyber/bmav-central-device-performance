@@ -132,8 +132,8 @@ window.PI = {
   tok: (v) => { const a = Array.isArray(v) ? v.filter((x) => x != null && x !== '') : (v == null || v === '' ? [] : [v]); return a.length ? a.join(PI.SEP) : 'All'; },
   pick: (name, v) => { const s = PI.sel(name); dash.setParams({[name]: s.length === 1 && s[0] === v ? null : [v], shop: null}); },
   scope: () => {
-    const p = dash.params(), pos = PI.tok(p.pos);
-    return p.shop ? 'All|All|' + p.shop + '|' + pos : PI.tok(p.area) + '|' + PI.tok(p.stype) + '|All|' + pos;
+    const p = dash.params(), pos = PI.tok(p.pos), H = PI.sel('shop');
+    return H.length ? 'All|All|' + PI.tok(H) + '|' + pos : PI.tok(p.area) + '|' + PI.tok(p.stype) + '|All|' + pos;
   },
   areaScope: (a, pos) => a + '|' + PI.tok(dash.params().stype) + '|All|' + (pos ?? PI.tok(dash.params().pos)),
   // index over calc rows: exact scopes come straight from the data; a multi-select scope sums the most detailed rows
@@ -158,7 +158,7 @@ window.PI = {
       const [scope, product] = key.split('#'), parts = scope.split('|');
       const isShop = shopPart >= 0 && parts[shopPart] !== 'All';
       const src = gran.get(product + (isShop ? '#shop' : '#area')) || [];
-      const hit = src.filter(({parts: q}) => isShop ? q[shopPart] === parts[shopPart] && match(parts[posPart], q[posPart])
+      const hit = src.filter(({parts: q}) => isShop ? match(parts[shopPart], q[shopPart]) && match(parts[posPart], q[posPart])
         : match(parts[0], q[0]) && match(parts[1], q[1]) && match(parts[posPart], q[posPart]));
       if (!hit.length) return undefined;
       const o = {scope: null, product, month: hit[0].r.month, people: 0};
@@ -274,15 +274,20 @@ dash.onData(() => {
   press('.pi-cellv', 'cellv', p.cellv || 'ach');
   press('.pi-revp', 'revp', p.revp || 'TOTAL');
   press('.pi-bk', 'bucket', p.bucket || '');
-  document.querySelectorAll('.pi-shopchip').forEach((b) => { b.hidden = !p.shop; });
+  document.querySelectorAll('.pi-shopchip').forEach((b) => { b.hidden = true; });
 });
 const msOptions = (name) => {
   if (name === 'area') return PI.areas();
   if (name === 'pos') return PI.positions();
   const g = dash.data('indy_all');
+  if (name === 'shop') {
+    if (g.status !== 'ok') return [];
+    const A = PI.selSet('area'), S = PI.selSet('stype');
+    return [...new Set(g.data.filter((r) => r.month === PI.month() && (!A.size || A.has(r.area)) && (!S.size || S.has(r.shop_type))).map((r) => r.shop))].sort();
+  }
   return g.status === 'ok' ? [...new Set(g.data.filter((r) => r.month === PI.month()).map((r) => r.shop_type))].sort() : [];
 };
-const MS_ALL = {area: 'ทุก Area', stype: 'ทุก Shop Type', pos: 'ทุก Type Indy'};
+const MS_ALL = {area: 'ทุก Area', stype: 'ทุก Shop Type', pos: 'ทุก Type Indy', shop: 'ทุก Shop'};
 dash.draw('msl', (el) => {
   const name = el.dataset.name, opts = msOptions(name), sel = PI.sel(name).filter((v) => opts.includes(v));
   el.textContent = !sel.length ? MS_ALL[name] + ' (' + opts.length + ')' : sel.length === 1 ? sel[0] : 'เลือก ' + sel.length + ' จาก ' + opts.length;
@@ -290,7 +295,7 @@ dash.draw('msl', (el) => {
 dash.draw('ms', (el) => {
   const name = el.dataset.name, opts = msOptions(name);
   const cur = new Set(PI.sel(name).filter((v) => opts.includes(v)));
-  const set = (vals) => dash.setParams({[name]: !vals.length || vals.length === opts.length ? null : vals, shop: null});
+  const set = (vals) => { const v = !vals.length || vals.length === opts.length ? null : vals; dash.setParams(name === 'shop' ? {shop: v} : {[name]: v, shop: null}); };
   const bar = PI.el('div', 'pi-ms-bar');
   const all = PI.el('button', null, 'เลือกทั้งหมด'); all.type = 'button'; all.onclick = () => set([]);
   bar.append(all);
@@ -316,10 +321,10 @@ dash.draw('take', (el) => {
   const idx = PI.sumIndex();
   if (!idx) { el.textContent = '—'; return; }
   const m = PI.metric(), pr = PI.prod();
-  const rows = PI.areas().map((a) => idx.get(PI.areaScope(a) + '#' + pr)).filter((r) => r && r['ach_' + m] != null).sort((a,b) => b['ach_' + m] - a['ach_' + m]);
+  const rows = PI.areas().map((a) => { const r = idx.get(PI.areaScope(a) + '#' + pr); if (r) r._area = a; return r; }).filter((r) => r && r['ach_' + m] != null).sort((a,b) => b['ach_' + m] - a['ach_' + m]);
   if (!rows.length) { el.textContent = '—'; return; }
   const mk = (r, f, txt) => PI.el('b', null, txt);
-  const area = (r) => r.scope.split('|')[0];
+  const area = (r) => r._area;
   const parts = [PI.LABEL[pr] + (m === 'qty' ? ' มุม Qty: ' : ' มุม Net Amount: ') + 'สูงสุด ' + area(rows[0]) + ' ', mk(rows[0], 'ach_' + m, PI.pct(rows[0]['ach_' + m])),
     ' · ต่ำสุด ' + area(rows[rows.length - 1]) + ' ', mk(rows[rows.length - 1], 'ach_' + m, PI.pct(rows[rows.length - 1]['ach_' + m]))];
   const hit = rows.filter((r) => r['ach_' + m] >= 1).length;
@@ -534,8 +539,9 @@ dash.draw('shoptbl', (tbl) => {
   thead.append(hr);
   const tb = PI.el('tbody');
   for (const r of rows) {
-    const tr = PI.el('tr', 'click' + (p.shop === r.shop ? ' sel' : ''));
-    tr.addEventListener('click', () => dash.setParams({shop: p.shop === r.shop ? null : r.shop}));
+    const H = PI.selSet('shop');
+    const tr = PI.el('tr', 'click' + (H.has(r.shop) ? ' sel' : ''));
+    tr.addEventListener('click', () => dash.setParams({shop: H.size === 1 && H.has(r.shop) ? null : [r.shop]}));
     for (const c of cols) {
       let td;
       if (c.ach) {
@@ -557,8 +563,8 @@ window.PI.indyRows = () => {
   const qEl = document.getElementById('pi-q');
   const q = (qEl ? qEl.value : '').trim().toLowerCase();
   const A = PI.selSet('area'), S = PI.selSet('stype'), Z = PI.selSet('pos');
-  return g.data.filter((r) => r.month === PI.month() && (!A.size || A.has(r.area)) && (!S.size || S.has(r.shop_type)) && (!p.shop || r.shop === p.shop) && (!Z.size || Z.has(r.position))
-    && (!p.bucket || r[pr + '_bucket_' + m] === p.bucket) && (!q || (r.name + ' ' + r.shop).toLowerCase().includes(q)));
+  return g.data.filter((r) => r.month === PI.month() && (!A.size || A.has(r.area)) && (!S.size || S.has(r.shop_type)) && (!Z.size || Z.has(r.position))
+    && (!p.bucket || r[pr + '_bucket_' + m] === p.bucket) && (!PI.sel('shop').length || PI.selSet('shop').has(r.shop)) && (!q || (r.name + ' ' + r.shop).toLowerCase().includes(q)));
 };
 dash.draw('indycount', (el) => {
   const rows = PI.indyRows();
@@ -644,12 +650,13 @@ dash.draw('ins-dist', (el) => {
 });
 const insShops = (c) => {
   const {m, pr, p} = c;
-  return (PI.shopRows() || []).filter((s) => (!p.shop || s.shop === p.shop) && s[pr + '_ach_' + m] != null);
+  const H = PI.selSet('shop');
+  return (PI.shopRows() || []).filter((s) => (!H.size || H.has(s.shop)) && s[pr + '_ach_' + m] != null);
 };
-const insAreas = (c) => PI.areas().map((a) => c.idx.get(PI.areaScope(a) + '#' + c.pr)).filter((r) => r && r['ach_' + c.m] != null);
+const insAreas = (c) => PI.areas().map((a) => { const r = c.idx.get(PI.areaScope(a) + '#' + c.pr); if (r) r._area = a; return r; }).filter((r) => r && r['ach_' + c.m] != null);
 const insPos = (c) => {
-  const {idx, m, pr, p} = c, base = p.shop ? 'All|All|' + p.shop : PI.tok(p.area) + '|' + PI.tok(p.stype) + '|All', Z = PI.selSet('pos');
-  return PI.positions().filter((x) => !Z.size || Z.has(x)).map((x) => idx.get(base + '|' + x + '#' + pr)).filter((r) => r && r['with_target_' + m] >= 3);
+  const {idx, m, pr, p} = c, base = PI.sel('shop').length ? 'All|All|' + PI.tok(PI.sel('shop')) : PI.tok(p.area) + '|' + PI.tok(p.stype) + '|All', Z = PI.selSet('pos');
+  return PI.positions().filter((x) => !Z.size || Z.has(x)).map((x) => { const r = idx.get(base + '|' + x + '#' + pr); if (r) r._pos = x; return r; }).filter((r) => r && r['with_target_' + m] >= 3);
 };
 dash.draw('ins-points', (el) => {
   const c = insCtx();
@@ -663,20 +670,20 @@ dash.draw('ins-points', (el) => {
     const worst = shops.reduce((a, b) => (b[nf] > a[nf] || (b[nf] === a[nf] && b[f] < a[f])) ? b : a);
     if (worst[nf] > 0) el.append(li('ร้านที่มีคน No Sales มากที่สุด: ', insB(worst.shop), ' (' + worst.area + ') ', insB(d3.format(',')(worst[nf])), ' จาก ' + worst.people + ' คน'));
   }
-  if (!PI.sel('area').length && !c.p.shop) {
+  if (!PI.sel('area').length && !PI.sel('shop').length) {
     const ar = insAreas(c);
     if (ar.length) {
       const hi = ar.reduce((a, b) => b['ach_' + m] > a['ach_' + m] ? b : a), lo = ar.reduce((a, b) => b['ach_' + m] < a['ach_' + m] ? b : a);
-      el.append(li('Area ที่แข็งแรงที่สุด: ', insB(hi.scope.split('|')[0]), ' %ACH ', insB(PI.pct(hi['ach_' + m]))));
-      el.append(li('Area ที่อ่อนแอที่สุด: ', insB(lo.scope.split('|')[0]), ' %ACH ', insB(PI.pct(lo['ach_' + m]))));
+      el.append(li('Area ที่แข็งแรงที่สุด: ', insB(hi._area), ' %ACH ', insB(PI.pct(hi['ach_' + m]))));
+      el.append(li('Area ที่อ่อนแอที่สุด: ', insB(lo._area), ' %ACH ', insB(PI.pct(lo['ach_' + m]))));
     }
   }
   const ps = insPos(c);
   if (ps.length) {
     const rate = (r, k) => r[k + '_' + m] / r['with_target_' + m];
     const a = ps.reduce((x, y) => rate(y, 'ge100') > rate(x, 'ge100') ? y : x), n = ps.reduce((x, y) => rate(y, 'no_sales') > rate(x, 'no_sales') ? y : x);
-    el.append(li('Type Indy ', insB(a.scope.split('|')[3]), ' มีสัดส่วนคนถึงเป้าสูงสุด (', insB(d3.format('.0%')(rate(a, 'ge100'))), ')'));
-    el.append(li('Type Indy ', insB(n.scope.split('|')[3]), ' มีสัดส่วนคน No Sales สูงสุด (', insB(d3.format('.0%')(rate(n, 'no_sales'))), ')'));
+    el.append(li('Type Indy ', insB(a._pos), ' มีสัดส่วนคนถึงเป้าสูงสุด (', insB(d3.format('.0%')(rate(a, 'ge100'))), ')'));
+    el.append(li('Type Indy ', insB(n._pos), ' มีสัดส่วนคน No Sales สูงสุด (', insB(d3.format('.0%')(rate(n, 'no_sales'))), ')'));
   }
 });
 dash.draw('ins-act', (el) => {
@@ -693,11 +700,11 @@ dash.draw('ins-act', (el) => {
     if (worst[nf] > 0) el.append(li('ลงเยี่ยมร้าน / อบรมหน้างานที่ ', insB(worst.shop)));
     el.append(li('นำแนวทางของร้านต้นแบบ เช่น ', insB(best.shop), ' ไปใช้กับร้านที่ผลงานต่ำในพื้นที่เดียวกัน'));
   }
-  if (!PI.sel('area').length && !c.p.shop) {
+  if (!PI.sel('area').length && !PI.sel('shop').length) {
     const ar = insAreas(c).sort((a, b) => b['ach_' + m] - a['ach_' + m]);
     if (ar.length > 1) {
       const top = ar[0], bot = ar[ar.length - 1], hit = ar.filter((x) => x['ach_' + m] >= 1).length;
-      el.append(li('ช่องว่างระหว่าง Area อันดับ 1 (' + top.scope.split('|')[0] + ') กับอันดับสุดท้าย (' + bot.scope.split('|')[0] + ') อยู่ที่ ', insB(d3.format('.1f')((top['ach_' + m] - bot['ach_' + m]) * 100) + ' จุด'), ' · ถึงเป้าแล้ว ' + hit + '/' + ar.length + ' Area ควรแลกเปลี่ยนแนวทางจาก Area ที่ทำได้ดีไปยัง Area ท้ายตาราง'));
+      el.append(li('ช่องว่างระหว่าง Area อันดับ 1 (' + top._area + ') กับอันดับสุดท้าย (' + bot._area + ') อยู่ที่ ', insB(d3.format('.1f')((top['ach_' + m] - bot['ach_' + m]) * 100) + ' จุด'), ' · ถึงเป้าแล้ว ' + hit + '/' + ar.length + ' Area ควรแลกเปลี่ยนแนวทางจาก Area ที่ทำได้ดีไปยัง Area ท้ายตาราง'));
     }
   }
 });
