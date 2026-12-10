@@ -14,6 +14,7 @@ dim = pd.Period(mon, 'M').days_in_month if mon else 31
 d = d[d['Area'] == a.area].copy()
 d['Shop Name'] = d['Shop Name'].str.strip().replace({'True Shop Central World 4Fl.': 'True Shop Central World Fl.4'})
 d['act'] = d[filled].fillna(0).sum(axis=1)
+d['Target'] = pd.to_numeric(d['Target'], errors='coerce').fillna(0)  # บางคนไม่มี target ในไฟล์
 fr = lambda act, tg: (act / n * dim / tg) if tg > 0 and n else 0
 indies = []
 for _, r in d.sort_values(['Shop Name', 'name_eng']).iterrows():

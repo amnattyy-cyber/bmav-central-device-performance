@@ -2,24 +2,24 @@
  "meta": {
   "area": "BMA V - Central",
   "month": "December 2026",
-  "asOf": "2026-12-06",
-  "source": "Lucky Number by Employee (Lucky Number FLAG = Y), Data as of 6 Dec",
-  "actualLabel": "1–6 Dec"
+  "asOf": "2026-12-08",
+  "source": "Lucky Number by Employee (Lucky Number FLAG = Y), Data as of 8 Dec",
+  "actualLabel": "1–8 Dec"
  },
  "areas": [
   {
    "area": "BMA V - Central",
-   "branch": "True Shop (dtac) Supreme Complex Samsen",
-   "target": 15.0,
+   "branch": "Kiosk Lotus's Ramindra",
+   "target": 10.0,
    "daily": [
+    1.0,
     0.0,
     0.0,
     0.0,
     0.0,
     0.0,
     0.0,
-    null,
-    null,
+    1.0,
     null,
     null,
     null,
@@ -44,16 +44,16 @@
     null,
     null
    ],
-   "actual": 0.0,
-   "rrEndMonth": 0.0,
-   "noSaleCount": 3,
-   "indyCount": 3,
-   "achievement": 0.0
+   "actual": 2.0,
+   "rrEndMonth": 7.75,
+   "noSaleCount": 0,
+   "indyCount": 2,
+   "achievement": 0.2
   },
   {
    "area": "BMA V - Central",
    "branch": "True Shop Central Festival East Ville",
-   "target": 136.0,
+   "target": 128.0,
    "daily": [
     2.0,
     2.0,
@@ -61,8 +61,8 @@
     0.0,
     1.0,
     1.0,
-    null,
-    null,
+    0.0,
+    2.0,
     null,
     null,
     null,
@@ -87,16 +87,16 @@
     null,
     null
    ],
-   "actual": 8.0,
-   "rrEndMonth": 41.33333333333333,
-   "noSaleCount": 11,
-   "indyCount": 17,
-   "achievement": 0.058823529411764705
+   "actual": 10.0,
+   "rrEndMonth": 38.75,
+   "noSaleCount": 8,
+   "indyCount": 16,
+   "achievement": 0.078125
   },
   {
    "area": "BMA V - Central",
    "branch": "True Shop Central Rama 3",
-   "target": 120.0,
+   "target": 112.0,
    "daily": [
     3.0,
     5.0,
@@ -104,8 +104,8 @@
     1.0,
     2.0,
     5.0,
-    null,
-    null,
+    5.0,
+    2.0,
     null,
     null,
     null,
@@ -130,11 +130,11 @@
     null,
     null
    ],
-   "actual": 17.0,
-   "rrEndMonth": 87.83333333333334,
-   "noSaleCount": 5,
-   "indyCount": 15,
-   "achievement": 0.14166666666666666
+   "actual": 24.0,
+   "rrEndMonth": 93.0,
+   "noSaleCount": 2,
+   "indyCount": 14,
+   "achievement": 0.21428571428571427
   },
   {
    "area": "BMA V - Central",
@@ -147,8 +147,8 @@
     2.0,
     0.0,
     0.0,
-    null,
-    null,
+    0.0,
+    0.0,
     null,
     null,
     null,
@@ -174,7 +174,7 @@
     null
    ],
    "actual": 3.0,
-   "rrEndMonth": 15.5,
+   "rrEndMonth": 11.625,
    "noSaleCount": 5,
    "indyCount": 7,
    "achievement": 0.05357142857142857
@@ -190,8 +190,8 @@
     2.0,
     1.0,
     1.0,
-    null,
-    null,
+    7.0,
+    3.0,
     null,
     null,
     null,
@@ -216,16 +216,16 @@
     null,
     null
    ],
-   "actual": 25.0,
-   "rrEndMonth": 129.16666666666669,
-   "noSaleCount": 5,
-   "indyCount": 15,
-   "achievement": 0.20833333333333334
+   "actual": 35.0,
+   "rrEndMonth": 135.625,
+   "noSaleCount": 6,
+   "indyCount": 17,
+   "achievement": 0.2916666666666667
   },
   {
    "area": "BMA V - Central",
    "branch": "True Shop Central World Fl.4",
-   "target": 176.0,
+   "target": 168.0,
    "daily": [
     6.0,
     4.0,
@@ -233,8 +233,8 @@
     1.0,
     4.0,
     13.0,
-    null,
-    null,
+    0.0,
+    3.0,
     null,
     null,
     null,
@@ -259,11 +259,11 @@
     null,
     null
    ],
-   "actual": 30.0,
-   "rrEndMonth": 155.0,
-   "noSaleCount": 9,
+   "actual": 33.0,
+   "rrEndMonth": 127.875,
+   "noSaleCount": 8,
    "indyCount": 22,
-   "achievement": 0.17045454545454544
+   "achievement": 0.19642857142857142
   },
   {
    "area": "BMA V - Central",
@@ -276,8 +276,8 @@
     7.0,
     7.0,
     8.0,
-    null,
-    null,
+    1.0,
+    1.0,
     null,
     null,
     null,
@@ -302,11 +302,11 @@
     null,
     null
    ],
-   "actual": 38.0,
-   "rrEndMonth": 196.33333333333331,
+   "actual": 40.0,
+   "rrEndMonth": 155.0,
    "noSaleCount": 3,
    "indyCount": 14,
-   "achievement": 0.3392857142857143
+   "achievement": 0.35714285714285715
   },
   {
    "area": "BMA V - Central",
@@ -319,51 +319,8 @@
     0.0,
     0.0,
     0.0,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "actual": 1.0,
-   "rrEndMonth": 5.166666666666666,
-   "noSaleCount": 3,
-   "indyCount": 4,
-   "achievement": 0.05
-  },
-  {
-   "area": "BMA V - Central",
-   "branch": "True Shop Lotus's Ramindra",
-   "target": 10.0,
-   "daily": [
+    0.0,
     1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    null,
-    null,
     null,
     null,
     null,
@@ -388,10 +345,10 @@
     null,
     null
    ],
-   "actual": 1.0,
-   "rrEndMonth": 5.166666666666666,
-   "noSaleCount": 1,
-   "indyCount": 2,
+   "actual": 2.0,
+   "rrEndMonth": 7.75,
+   "noSaleCount": 2,
+   "indyCount": 4,
    "achievement": 0.1
   },
   {
@@ -405,8 +362,8 @@
     0.0,
     0.0,
     0.0,
-    null,
-    null,
+    0.0,
+    0.0,
     null,
     null,
     null,
@@ -432,7 +389,7 @@
     null
    ],
    "actual": 4.0,
-   "rrEndMonth": 20.666666666666664,
+   "rrEndMonth": 15.5,
    "noSaleCount": 2,
    "indyCount": 5,
    "achievement": 0.16
@@ -448,8 +405,137 @@
     0.0,
     0.0,
     0.0,
+    1.0,
+    0.0,
     null,
     null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "actual": 1.0,
+   "rrEndMonth": 3.875,
+   "noSaleCount": 2,
+   "indyCount": 3,
+   "achievement": 0.06666666666666667
+  },
+  {
+   "area": "BMA V - Central",
+   "branch": "True Shop Silom Complex",
+   "target": 35.0,
+   "daily": [
+    0.0,
+    1.0,
+    2.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "actual": 5.0,
+   "rrEndMonth": 19.375,
+   "noSaleCount": 3,
+   "indyCount": 7,
+   "achievement": 0.14285714285714285
+  },
+  {
+   "area": "BMA V - Central",
+   "branch": "True Shop Station Lotus's Rama 4",
+   "target": 10.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "actual": 0.0,
+   "rrEndMonth": 0.0,
+   "noSaleCount": 2,
+   "indyCount": 2,
+   "achievement": 0.0
+  },
+  {
+   "area": "BMA V - Central",
+   "branch": "True Shop Supreme Complex (D)",
+   "target": 15.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
     null,
     null,
     null,
@@ -482,92 +568,6 @@
   },
   {
    "area": "BMA V - Central",
-   "branch": "True Shop Silom Complex",
-   "target": 40.0,
-   "daily": [
-    0.0,
-    1.0,
-    2.0,
-    0.0,
-    1.0,
-    1.0,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "actual": 5.0,
-   "rrEndMonth": 25.833333333333336,
-   "noSaleCount": 4,
-   "indyCount": 8,
-   "achievement": 0.125
-  },
-  {
-   "area": "BMA V - Central",
-   "branch": "True Shop Station Lotus's Rama 4",
-   "target": 10.0,
-   "daily": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "actual": 0.0,
-   "rrEndMonth": 0.0,
-   "noSaleCount": 2,
-   "indyCount": 2,
-   "achievement": 0.0
-  },
-  {
-   "area": "BMA V - Central",
    "branch": "True Shop Terminal 21",
    "target": 56.0,
    "daily": [
@@ -577,8 +577,8 @@
     2.0,
     3.0,
     6.0,
-    null,
-    null,
+    7.0,
+    3.0,
     null,
     null,
     null,
@@ -603,11 +603,11 @@
     null,
     null
    ],
-   "actual": 19.0,
-   "rrEndMonth": 98.16666666666666,
+   "actual": 29.0,
+   "rrEndMonth": 112.375,
    "noSaleCount": 2,
    "indyCount": 7,
-   "achievement": 0.3392857142857143
+   "achievement": 0.5178571428571429
   },
   {
    "area": "BMA V - Central",
@@ -620,8 +620,8 @@
     0.0,
     0.0,
     0.0,
-    null,
-    null,
+    0.0,
+    0.0,
     null,
     null,
     null,
@@ -663,8 +663,8 @@
     1.0,
     0.0,
     0.0,
-    null,
-    null,
+    0.0,
+    1.0,
     null,
     null,
     null,
@@ -689,30 +689,32 @@
     null,
     null
    ],
-   "actual": 2.0,
-   "rrEndMonth": 10.333333333333332,
+   "actual": 3.0,
+   "rrEndMonth": 11.625,
    "noSaleCount": 3,
    "indyCount": 5,
-   "achievement": 0.08
+   "achievement": 0.12
   }
  ],
  "indySummary": {
-  "count": 131,
-  "noSale": 63,
-  "atRisk": 21,
-  "watch": 0,
-  "onTrack": 47
+  "count": 130,
+  "noSale": 53,
+  "atRisk": 35,
+  "watch": 12,
+  "onTrack": 30
  },
  "indies": [
   {
-   "firstName": "กนกอร",
-   "lastName": "นรนิ่ม",
+   "firstName": "วาสินี",
+   "lastName": "อุดรทักษ์",
    "employeeType": "RR_Multi",
-   "shopCode": "80101667",
-   "shopName": "True Shop (dtac) Supreme Complex Samsen",
-   "shopType": "COCO",
+   "shopCode": "80101630",
+   "shopName": "Kiosk Lotus's Ramindra",
+   "shopType": "Non_Matching",
    "target": 5.0,
    "daily": [
+    1.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -720,16 +722,16 @@
     0.0,
     0.0
    ],
-   "actual": 0.0,
-   "achievement": 0.0
+   "actual": 1.0,
+   "achievement": 0.2
   },
   {
-   "firstName": "วรัญญา",
-   "lastName": "แคหอม",
+   "firstName": "ศิริวรรณ",
+   "lastName": "เอี่ยมสะอาด",
    "employeeType": "RR_Multi",
-   "shopCode": "80101667",
-   "shopName": "True Shop (dtac) Supreme Complex Samsen",
-   "shopType": "COCO",
+   "shopCode": "80101630",
+   "shopName": "Kiosk Lotus's Ramindra",
+   "shopType": "Non_Matching",
    "target": 5.0,
    "daily": [
     0.0,
@@ -737,29 +739,12 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    0.0,
+    0.0,
+    1.0
    ],
-   "actual": 0.0,
-   "achievement": 0.0
-  },
-  {
-   "firstName": "เปศล",
-   "lastName": "คงเจริญวงศ์",
-   "employeeType": "RR_Multi",
-   "shopCode": "80101667",
-   "shopName": "True Shop (dtac) Supreme Complex Samsen",
-   "shopType": "COCO",
-   "target": 5.0,
-   "daily": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ],
-   "actual": 0.0,
-   "achievement": 0.0
+   "actual": 1.0,
+   "achievement": 0.2
   },
   {
    "firstName": "กฤษตฤณ",
@@ -773,6 +758,8 @@
     0.0,
     0.0,
     1.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0
@@ -789,6 +776,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -813,6 +802,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -832,29 +823,12 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
    "achievement": 0.125
-  },
-  {
-   "firstName": "ณัฐกานต์",
-   "lastName": "สิงห์คำ",
-   "employeeType": "RR_Multi",
-   "shopCode": "80101186",
-   "shopName": "True Shop Central Festival East Ville",
-   "shopType": "Matching",
-   "target": 8.0,
-   "daily": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ],
-   "actual": 0.0,
-   "achievement": 0.0
   },
   {
    "firstName": "ณัฐกานต์",
@@ -865,6 +839,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -889,6 +865,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -905,6 +883,8 @@
    "daily": [
     1.0,
     1.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -927,6 +907,8 @@
     1.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -946,10 +928,12 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    0.0,
+    0.0,
+    1.0
    ],
-   "actual": 0.0,
-   "achievement": 0.0
+   "actual": 1.0,
+   "achievement": 0.125
   },
   {
    "firstName": "มัลลิกา",
@@ -965,10 +949,12 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    0.0,
+    0.0,
+    1.0
    ],
-   "actual": 0.0,
-   "achievement": 0.0
+   "actual": 1.0,
+   "achievement": 0.125
   },
   {
    "firstName": "วิริทธิ",
@@ -984,6 +970,8 @@
     0.0,
     0.0,
     1.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 2.0,
@@ -998,6 +986,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1022,6 +1012,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -1036,6 +1028,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1060,7 +1054,9 @@
     0.0,
     0.0,
     0.0,
-    1.0
+    1.0,
+    0.0,
+    0.0
    ],
    "actual": 1.0,
    "achievement": 0.125
@@ -1074,6 +1070,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1098,10 +1096,12 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    1.0,
     0.0
    ],
-   "actual": 3.0,
-   "achievement": 0.375
+   "actual": 4.0,
+   "achievement": 0.5
   },
   {
    "firstName": "กิตติภณ",
@@ -1117,7 +1117,9 @@
     0.0,
     0.0,
     0.0,
-    1.0
+    1.0,
+    0.0,
+    0.0
    ],
    "actual": 1.0,
    "achievement": 0.125
@@ -1131,6 +1133,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1155,6 +1159,8 @@
     0.0,
     1.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -1174,10 +1180,12 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    2.0,
     0.0
    ],
-   "actual": 0.0,
-   "achievement": 0.0
+   "actual": 2.0,
+   "achievement": 0.25
   },
   {
    "firstName": "พิเชษฐ์",
@@ -1193,10 +1201,12 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    1.0,
     0.0
    ],
-   "actual": 0.0,
-   "achievement": 0.0
+   "actual": 1.0,
+   "achievement": 0.125
   },
   {
    "firstName": "ภาสวิชญ์",
@@ -1212,10 +1222,12 @@
     0.0,
     0.0,
     0.0,
-    1.0
+    1.0,
+    1.0,
+    0.0
    ],
-   "actual": 2.0,
-   "achievement": 0.25
+   "actual": 3.0,
+   "achievement": 0.375
   },
   {
    "firstName": "วิทวัส",
@@ -1229,6 +1241,8 @@
     0.0,
     2.0,
     1.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0
@@ -1250,7 +1264,9 @@
     0.0,
     0.0,
     0.0,
-    1.0
+    1.0,
+    0.0,
+    0.0
    ],
    "actual": 1.0,
    "achievement": 0.125
@@ -1264,6 +1280,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1288,10 +1306,12 @@
     0.0,
     0.0,
     1.0,
-    0.0
+    0.0,
+    0.0,
+    2.0
    ],
-   "actual": 2.0,
-   "achievement": 0.25
+   "actual": 4.0,
+   "achievement": 0.5
   },
   {
    "firstName": "อรุณี",
@@ -1307,7 +1327,9 @@
     0.0,
     0.0,
     1.0,
-    1.0
+    1.0,
+    0.0,
+    0.0
    ],
    "actual": 2.0,
    "achievement": 0.25
@@ -1326,29 +1348,12 @@
     0.0,
     0.0,
     0.0,
-    1.0
-   ],
-   "actual": 1.0,
-   "achievement": 0.125
-  },
-  {
-   "firstName": "อาทิตย์",
-   "lastName": "อุยเอก",
-   "employeeType": "RR_Multi",
-   "shopCode": "80101068",
-   "shopName": "True Shop Central Rama 3",
-   "shopType": "Matching",
-   "target": 8.0,
-   "daily": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
+    1.0,
     0.0,
     0.0
    ],
-   "actual": 0.0,
-   "achievement": 0.0
+   "actual": 1.0,
+   "achievement": 0.125
   },
   {
    "firstName": "เกริกเกียรติ",
@@ -1360,6 +1365,8 @@
    "target": 8.0,
    "daily": [
     1.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1383,6 +1390,8 @@
     0.0,
     1.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -1397,6 +1406,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1421,6 +1432,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -1435,6 +1448,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1459,6 +1474,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -1478,6 +1495,8 @@
     1.0,
     1.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 2.0,
@@ -1492,6 +1511,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1516,6 +1537,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -1530,6 +1553,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1554,6 +1579,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 3.0,
@@ -1573,6 +1600,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -1587,6 +1616,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1611,10 +1642,12 @@
     1.0,
     1.0,
     0.0,
+    0.0,
+    1.0,
     0.0
    ],
-   "actual": 2.0,
-   "achievement": 0.25
+   "actual": 3.0,
+   "achievement": 0.375
   },
   {
    "firstName": "ปรมะ",
@@ -1630,10 +1663,54 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    3.0,
+    1.0
+   ],
+   "actual": 4.0,
+   "achievement": 0.5
+  },
+  {
+   "firstName": "ปารณีย์",
+   "lastName": "ทาสีภู",
+   "employeeType": "RR_Multi",
+   "shopCode": "80100622",
+   "shopName": "True Shop Central Rama 9 4Fl.",
+   "shopType": "Matching",
+   "target": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
-   "achievement": 0.0
+   "achievement": 0
+  },
+  {
+   "firstName": "พัชราภา",
+   "lastName": "รักรอด",
+   "employeeType": "RR_Multi",
+   "shopCode": "80100622",
+   "shopName": "True Shop Central Rama 9 4Fl.",
+   "shopType": "Matching",
+   "target": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actual": 0.0,
+   "achievement": 0
   },
   {
    "firstName": "พิชญาภัค",
@@ -1644,6 +1721,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1668,6 +1747,8 @@
     1.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 3.0,
@@ -1686,6 +1767,8 @@
     3.0,
     0.0,
     1.0,
+    0.0,
+    0.0,
     0.0,
     0.0
    ],
@@ -1706,10 +1789,12 @@
     0.0,
     0.0,
     1.0,
-    0.0
+    0.0,
+    2.0,
+    2.0
    ],
-   "actual": 6.0,
-   "achievement": 0.75
+   "actual": 10.0,
+   "achievement": 1.25
   },
   {
    "firstName": "วรเมธ",
@@ -1725,10 +1810,12 @@
     0.0,
     0.0,
     0.0,
-    1.0
+    1.0,
+    1.0,
+    0.0
    ],
-   "actual": 2.0,
-   "achievement": 0.25
+   "actual": 3.0,
+   "achievement": 0.375
   },
   {
    "firstName": "ศุภกฤต",
@@ -1739,6 +1826,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1763,6 +1852,8 @@
     1.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -1780,6 +1871,8 @@
     0.0,
     0.0,
     2.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0
@@ -1801,6 +1894,8 @@
     0.0,
     0.0,
     1.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -1815,6 +1910,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1839,6 +1936,8 @@
     1.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 3.0,
@@ -1858,7 +1957,9 @@
     0.0,
     0.0,
     0.0,
-    3.0
+    3.0,
+    0.0,
+    0.0
    ],
    "actual": 3.0,
    "achievement": 0.375
@@ -1872,6 +1973,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1896,6 +1999,8 @@
     0.0,
     1.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -1911,6 +2016,8 @@
    "target": 8.0,
    "daily": [
     1.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1934,7 +2041,9 @@
     0.0,
     0.0,
     1.0,
-    1.0
+    1.0,
+    0.0,
+    0.0
    ],
    "actual": 2.0,
    "achievement": 0.25
@@ -1953,7 +2062,9 @@
     1.0,
     0.0,
     0.0,
-    1.0
+    1.0,
+    0.0,
+    0.0
    ],
    "actual": 3.0,
    "achievement": 0.375
@@ -1972,10 +2083,12 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    0.0,
+    0.0,
+    1.0
    ],
-   "actual": 0.0,
-   "achievement": 0.0
+   "actual": 1.0,
+   "achievement": 0.125
   },
   {
    "firstName": "ภานุวัฒน์",
@@ -1991,7 +2104,9 @@
     0.0,
     0.0,
     0.0,
-    4.0
+    4.0,
+    0.0,
+    0.0
    ],
    "actual": 5.0,
    "achievement": 0.625
@@ -2010,10 +2125,33 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
    "achievement": 0.0
+  },
+  {
+   "firstName": "ภูริณัฐ",
+   "lastName": "อรุณโชติ",
+   "employeeType": "RR_Multi",
+   "shopCode": "80100836",
+   "shopName": "True Shop Central World Fl.4",
+   "shopType": "Matching",
+   "target": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actual": 0.0,
+   "achievement": 0
   },
   {
    "firstName": "มงคลชัย",
@@ -2026,23 +2164,6 @@
    "daily": [
     0.0,
     0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ],
-   "actual": 0.0,
-   "achievement": 0.0
-  },
-  {
-   "firstName": "มนทนา",
-   "lastName": "เกษสุวรรณ์",
-   "employeeType": "RR_Multi",
-   "shopCode": "80100836",
-   "shopName": "True Shop Central World Fl.4",
-   "shopType": "Matching",
-   "target": 8.0,
-   "daily": [
     0.0,
     0.0,
     0.0,
@@ -2067,10 +2188,12 @@
     0.0,
     0.0,
     0.0,
+    1.0,
+    0.0,
     1.0
    ],
-   "actual": 2.0,
-   "achievement": 0.25
+   "actual": 3.0,
+   "achievement": 0.375
   },
   {
    "firstName": "วันเฉลิม",
@@ -2083,6 +2206,8 @@
    "daily": [
     0.0,
     2.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2105,6 +2230,8 @@
     0.0,
     0.0,
     1.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -2119,6 +2246,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2143,7 +2272,9 @@
     0.0,
     0.0,
     1.0,
-    1.0
+    1.0,
+    0.0,
+    0.0
    ],
    "actual": 3.0,
    "achievement": 0.375
@@ -2157,6 +2288,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2181,6 +2314,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -2200,10 +2335,12 @@
     0.0,
     0.0,
     0.0,
-    2.0
+    2.0,
+    0.0,
+    1.0
    ],
-   "actual": 3.0,
-   "achievement": 0.375
+   "actual": 4.0,
+   "achievement": 0.5
   },
   {
    "firstName": "กัญญาวีร์",
@@ -2219,10 +2356,12 @@
     0.0,
     2.0,
     0.0,
-    3.0
+    3.0,
+    1.0,
+    1.0
    ],
-   "actual": 7.0,
-   "achievement": 0.875
+   "actual": 9.0,
+   "achievement": 1.125
   },
   {
    "firstName": "กิตติศักดิ์",
@@ -2233,6 +2372,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2257,6 +2398,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -2276,6 +2419,8 @@
     0.0,
     0.0,
     1.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 3.0,
@@ -2294,6 +2439,8 @@
     0.0,
     0.0,
     1.0,
+    0.0,
+    0.0,
     0.0,
     0.0
    ],
@@ -2314,6 +2461,8 @@
     0.0,
     1.0,
     1.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 2.0,
@@ -2329,6 +2478,8 @@
    "target": 8.0,
    "daily": [
     1.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2352,6 +2503,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -2367,6 +2520,8 @@
    "target": 8.0,
    "daily": [
     2.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2390,7 +2545,9 @@
     0.0,
     0.0,
     0.0,
-    3.0
+    3.0,
+    0.0,
+    0.0
    ],
    "actual": 5.0,
    "achievement": 0.625
@@ -2409,7 +2566,9 @@
     4.0,
     3.0,
     3.0,
-    1.0
+    1.0,
+    0.0,
+    0.0
    ],
    "actual": 11.0,
    "achievement": 1.375
@@ -2428,7 +2587,9 @@
     0.0,
     0.0,
     2.0,
-    1.0
+    1.0,
+    0.0,
+    0.0
    ],
    "actual": 3.0,
    "achievement": 0.375
@@ -2442,6 +2603,8 @@
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2466,6 +2629,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 2.0,
@@ -2485,6 +2650,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -2499,6 +2666,8 @@
    "shopType": "Non_Matching",
    "target": 5.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2523,6 +2692,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -2542,48 +2713,12 @@
     0.0,
     0.0,
     0.0,
-    0.0
-   ],
-   "actual": 0.0,
-   "achievement": 0.0
-  },
-  {
-   "firstName": "วาสินี",
-   "lastName": "อุดรทักษ์",
-   "employeeType": "RR_Multi",
-   "shopCode": "80101630",
-   "shopName": "True Shop Lotus's Ramindra",
-   "shopType": "Non_Matching",
-   "target": 5.0,
-   "daily": [
-    1.0,
     0.0,
     0.0,
-    0.0,
-    0.0,
-    0.0
+    1.0
    ],
    "actual": 1.0,
    "achievement": 0.2
-  },
-  {
-   "firstName": "ศิริวรรณ",
-   "lastName": "เอี่ยมสะอาด",
-   "employeeType": "RR_Multi",
-   "shopCode": "80101630",
-   "shopName": "True Shop Lotus's Ramindra",
-   "shopType": "Non_Matching",
-   "target": 5.0,
-   "daily": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ],
-   "actual": 0.0,
-   "achievement": 0.0
   },
   {
    "firstName": "ดำรงค์เกียรติ",
@@ -2595,6 +2730,8 @@
    "target": 5.0,
    "daily": [
     1.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2618,6 +2755,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -2632,6 +2771,8 @@
    "shopType": "Non_Matching",
    "target": 5.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2656,6 +2797,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -2675,6 +2818,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 2.0,
@@ -2689,6 +2834,8 @@
    "shopType": "Non_Matching",
    "target": 5.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2713,10 +2860,12 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    1.0,
     0.0
    ],
-   "actual": 0.0,
-   "achievement": 0.0
+   "actual": 1.0,
+   "achievement": 0.2
   },
   {
    "firstName": "เพชรดา",
@@ -2727,6 +2876,8 @@
    "shopType": "Non_Matching",
    "target": 5.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2751,6 +2902,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -2770,6 +2923,8 @@
     1.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
@@ -2784,6 +2939,8 @@
    "shopType": "Non_Matching",
    "target": 5.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2808,6 +2965,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -2824,6 +2983,8 @@
    "daily": [
     0.0,
     1.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2846,29 +3007,12 @@
     0.0,
     0.0,
     1.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
    "achievement": 0.2
-  },
-  {
-   "firstName": "พงศ์ภัค",
-   "lastName": "เขียวโพธิ์",
-   "employeeType": "RR_Multi",
-   "shopCode": "80101349",
-   "shopName": "True Shop Silom Complex",
-   "shopType": "Non_Matching",
-   "target": 5.0,
-   "daily": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ],
-   "actual": 0.0,
-   "achievement": 0.0
   },
   {
    "firstName": "ลดาวรรณ์",
@@ -2884,7 +3028,9 @@
     1.0,
     0.0,
     0.0,
-    1.0
+    1.0,
+    0.0,
+    0.0
    ],
    "actual": 2.0,
    "achievement": 0.4
@@ -2898,6 +3044,8 @@
    "shopType": "Non_Matching",
    "target": 5.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -2922,6 +3070,71 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actual": 0.0,
+   "achievement": 0.0
+  },
+  {
+   "firstName": "กนกอร",
+   "lastName": "นรนิ่ม",
+   "employeeType": "RR_Multi",
+   "shopCode": "80101667",
+   "shopName": "True Shop Supreme Complex (D)",
+   "shopType": "COCO",
+   "target": 5.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actual": 0.0,
+   "achievement": 0.0
+  },
+  {
+   "firstName": "วรัญญา",
+   "lastName": "แคหอม",
+   "employeeType": "RR_Multi",
+   "shopCode": "80101667",
+   "shopName": "True Shop Supreme Complex (D)",
+   "shopType": "COCO",
+   "target": 5.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actual": 0.0,
+   "achievement": 0.0
+  },
+  {
+   "firstName": "เปศล",
+   "lastName": "คงเจริญวงศ์",
+   "employeeType": "RR_Multi",
+   "shopCode": "80101667",
+   "shopName": "True Shop Supreme Complex (D)",
+   "shopType": "COCO",
+   "target": 5.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -2941,7 +3154,9 @@
     0.0,
     0.0,
     1.0,
-    4.0
+    4.0,
+    0.0,
+    0.0
    ],
    "actual": 5.0,
    "achievement": 0.625
@@ -2960,10 +3175,12 @@
     1.0,
     1.0,
     0.0,
-    0.0
+    0.0,
+    0.0,
+    1.0
    ],
-   "actual": 3.0,
-   "achievement": 0.375
+   "actual": 4.0,
+   "achievement": 0.5
   },
   {
    "firstName": "ณัฐกานต์",
@@ -2979,20 +3196,24 @@
     0.0,
     1.0,
     0.0,
-    1.0
+    1.0,
+    0.0,
+    0.0
    ],
    "actual": 2.0,
    "achievement": 0.25
   },
   {
-   "firstName": "นันทพร",
-   "lastName": "วัชระมนตรีสกุล",
+   "firstName": "มนทนา",
+   "lastName": "เกษสุวรรณ์",
    "employeeType": "RR_Multi",
    "shopCode": "80100478",
    "shopName": "True Shop Terminal 21",
    "shopType": "Matching",
    "target": 8.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -3017,6 +3238,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -3036,10 +3259,12 @@
     1.0,
     0.0,
     0.0,
-    0.0
+    0.0,
+    0.0,
+    2.0
    ],
-   "actual": 1.0,
-   "achievement": 0.125
+   "actual": 3.0,
+   "achievement": 0.375
   },
   {
    "firstName": "เบญญา",
@@ -3055,10 +3280,12 @@
     1.0,
     0.0,
     2.0,
-    1.0
+    1.0,
+    7.0,
+    0.0
    ],
-   "actual": 8.0,
-   "achievement": 1.0
+   "actual": 15.0,
+   "achievement": 1.875
   },
   {
    "firstName": "กมล",
@@ -3069,6 +3296,8 @@
    "shopType": "Non_Matching",
    "target": 5.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -3093,6 +3322,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -3112,10 +3343,12 @@
     1.0,
     0.0,
     0.0,
-    0.0
+    0.0,
+    0.0,
+    1.0
    ],
-   "actual": 1.0,
-   "achievement": 0.2
+   "actual": 2.0,
+   "achievement": 0.4
   },
   {
    "firstName": "ธนพัฒน์",
@@ -3126,6 +3359,8 @@
    "shopType": "Non_Matching",
    "target": 5.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -3150,6 +3385,8 @@
     0.0,
     0.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 0.0,
@@ -3169,20 +3406,24 @@
     0.0,
     1.0,
     0.0,
+    0.0,
+    0.0,
     0.0
    ],
    "actual": 1.0,
    "achievement": 0.2
   },
   {
-   "firstName": "ศราวุฒิ",
-   "lastName": "มุสิถาวร",
+   "firstName": "พงศ์ภัค",
+   "lastName": "เขียวโพธิ์",
    "employeeType": "RR_Multi",
    "shopCode": "80101363",
    "shopName": "True Shop at Chamchuri Square 1",
    "shopType": "Non_Matching",
    "target": 5.0,
    "daily": [
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
