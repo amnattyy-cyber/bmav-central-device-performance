@@ -77,6 +77,18 @@ def main(files):
             out[b] = sorted(rows, key=lambda r: (-r["qty"], r["name"]))
         data["days"][day] = {"brands": out, "lastBill": f"{day} {g.time.max()}", "updated": stamp}
         print(day, {b: (sum(r["qty"] for r in v), sum(1 for r in v if r["qty"] >= META["min"])) for b, v in out.items()})
+    # ใช้ชื่อภาษาไทยของคนเดียวกันจากวันอื่น ถ้าวันนี้ระบบให้มาเป็นภาษาอังกฤษ
+    th = {}
+    for dd in data["days"].values():
+        for rows in dd["brands"].values():
+            for r in rows:
+                if is_thai(r["name"]):
+                    th[r["key"]] = r["name"]
+    for dd in data["days"].values():
+        for rows in dd["brands"].values():
+            for r in rows:
+                if not is_thai(r["name"]) and r["key"] in th:
+                    r["name"] = th[r["key"]]
     data["meta"] = {**META, "updated": stamp}
     data["shops"] = SHOPS
     data["brands"] = {k: v["label"] for k, v in BRANDS.items()}
