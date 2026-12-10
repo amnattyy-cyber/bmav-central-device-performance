@@ -39,7 +39,8 @@ export default function Gameplan() {
   const loaded = Object.keys(days).sort();
   // ยังไม่มีข้อมูลในช่วง gameplan: แสดงวันล่าสุดเป็นตัวอย่าง (ไม่นับ voucher)
   const preview = !hasPlanData && loaded.length ? loaded[loaded.length - 1] : null;
-  const cols = preview ? [preview] : planDays;
+  // แสดงเฉพาะวันที่มีข้อมูลแล้ว (ซ่อนวันที่ยังไม่ถึง)
+  const cols = preview ? [preview] : planDays.filter((d) => days[d]);
 
   const people = useMemo(() => {
     const map = new Map<string, { key: string; name: string; shop: string; byDay: Record<string, number> }>();
