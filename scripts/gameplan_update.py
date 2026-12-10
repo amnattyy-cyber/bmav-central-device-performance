@@ -39,7 +39,9 @@ def main(files):
             d = pd.read_excel(f, sheet_name="dev data", dtype=str)
             # BILL_DATE ใน template สลับวัน/เดือน: ใช้ DTAE เป็นวันที่ และเอาเฉพาะเวลา
             d["date"] = pd.to_datetime(d.DTAE).dt.strftime("%Y-%m-%d")
-            d["time"] = pd.to_datetime(d.BILL_DATE).dt.strftime("%H:%M")
+            bt, dt = pd.to_datetime(d.BILL_DATE), pd.to_datetime(d.DTAE)
+            # เวลาล่าสุด: นับเฉพาะบิลของวันนั้นจริง (บางแถวเป็นบิลค้างจากวันก่อน)
+            d["time"] = bt.dt.strftime("%H:%M").where(bt.dt.month.eq(dt.dt.day) | bt.dt.day.eq(dt.dt.day), "")
         else:
             d = pd.read_csv(f, encoding="cp874", dtype=str)
             bt = pd.to_datetime(d.BILL_DATE, format="%m/%d/%Y %I:%M:%S %p")
