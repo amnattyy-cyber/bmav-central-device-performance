@@ -1,7 +1,7 @@
 {
   "meta": {
     "product": "Device",
-    "asOf": "2026-12-08",
+    "asOf": "2026-12-09",
     "area": "Regional Management BMA V - Central",
     "source": "PDT By Indy • sum.csv • 12_Retail_WW_Individual_Target_of_Dec_26_20261204_V.2.xlsx"
   },
@@ -13,10 +13,10 @@
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
       "target": 4200000.0,
-      "actual": 1970253.0,
-      "actualRunrate": 7546066.04,
-      "runrateAchievement": 1.796682389340269,
-      "tenure": "11ปี 5เดือน  7วัน"
+      "actual": 1991741.0,
+      "actualRunrate": 6951748.33,
+      "runrateAchievement": 1.6551781747231025,
+      "tenure": "11ปี 5เดือน  8วัน"
     },
     {
       "id": "01062511",
@@ -25,10 +25,10 @@
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
-      "actual": 906410.0,
-      "actualRunrate": 3471548.94,
-      "runrateAchievement": 1.285758866912963,
-      "tenure": "12ปี 8เดือน  28วัน"
+      "actual": 915610.0,
+      "actualRunrate": 3195741.96,
+      "runrateAchievement": 1.183608134224452,
+      "tenure": "12ปี 8เดือน  29วัน"
     },
     {
       "id": "010H2981",
@@ -38,9 +38,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 4200000.0,
       "actual": 1387728.0,
-      "actualRunrate": 5314996.16,
-      "runrateAchievement": 1.2654752759134975,
-      "tenure": "6ปี 3เดือน  23วัน"
+      "actualRunrate": 4843569.43,
+      "runrateAchievement": 1.153230815679419,
+      "tenure": "6ปี 3เดือน  24วัน"
     },
     {
       "id": "01057385",
@@ -50,9 +50,21 @@
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
       "actual": 882385.0,
-      "actualRunrate": 3379533.23,
-      "runrateAchievement": 1.2516789728500295,
-      "tenure": "13ปี 3เดือน  6วัน"
+      "actualRunrate": 3079777.17,
+      "runrateAchievement": 1.1406582098465963,
+      "tenure": "13ปี 3เดือน  7วัน"
+    },
+    {
+      "id": "010E4956",
+      "name": "ปรมะ แก้ววิเชียร",
+      "position": "RR_ITF",
+      "shopName": "True Shop Central Rama 9 4Fl.",
+      "area": "Regional Management BMA V - Central",
+      "target": 2700000.0,
+      "actual": 870303.0,
+      "actualRunrate": 3037607.52,
+      "runrateAchievement": 1.1250398204911962,
+      "tenure": "7ปี 8เดือน  23วัน"
     },
     {
       "id": "01029433",
@@ -61,10 +73,10 @@
       "shopName": "True Shop Mahboon Krong 4Fl.",
       "area": "Regional Management BMA V - Central",
       "target": 2450000.0,
-      "actual": 760217.0,
-      "actualRunrate": 2920775.76,
-      "runrateAchievement": 1.1921533715761716,
-      "tenure": "12ปี 2เดือน  7วัน"
+      "actual": 762497.0,
+      "actualRunrate": 2652898.45,
+      "runrateAchievement": 1.0828156956279917,
+      "tenure": "12ปี 2เดือน  8วัน"
     },
     {
       "id": "01072940",
@@ -74,9 +86,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 245000.0,
       "actual": 74608.0,
-      "actualRunrate": 286646.1,
-      "runrateAchievement": 1.169984080158102,
-      "tenure": "11ปี 8เดือน  2วัน"
+      "actualRunrate": 259578.0,
+      "runrateAchievement": 1.0595020494429837,
+      "tenure": "11ปี 8เดือน  3วัน"
     },
     {
       "id": "12809911",
@@ -86,9 +98,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 320320.0,
-      "actualRunrate": 1226825.12,
-      "runrateAchievement": 1.1152955632899546,
-      "tenure": "0ปี 5เดือน  25วัน"
+      "actualRunrate": 1118008.83,
+      "runrateAchievement": 1.0163716641939637,
+      "tenure": "0ปี 5เดือน  26วัน"
     },
     {
       "id": "010L6090",
@@ -97,10 +109,10 @@
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
-      "actual": 738796.0,
-      "actualRunrate": 2829587.57,
-      "runrateAchievement": 1.0479953970497111,
-      "tenure": "5ปี 0เดือน  7วัน"
+      "actual": 747795.0,
+      "actualRunrate": 2610019.4,
+      "runrateAchievement": 0.9666738510199481,
+      "tenure": "5ปี 0เดือน  8วัน"
     },
     {
       "id": "010E4585",
@@ -110,21 +122,33 @@
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
       "actual": 735341.0,
-      "actualRunrate": 2816354.93,
-      "runrateAchievement": 1.0430944174872814,
-      "tenure": "5ปี 0เดือน  7วัน"
+      "actualRunrate": 2566551.36,
+      "runrateAchievement": 0.9505745776353927,
+      "tenure": "5ปี 0เดือน  8วัน"
     },
     {
-      "id": "010E4956",
-      "name": "ปรมะ แก้ววิเชียร",
+      "id": "01081353",
+      "name": "ฤทธิชัย จันต๊ะนาเขต",
       "position": "RR_ITF",
       "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
-      "actual": 681303.0,
-      "actualRunrate": 2609389.47,
-      "runrateAchievement": 0.9664405437985036,
-      "tenure": "7ปี 8เดือน  22วัน"
+      "actual": 671954.0,
+      "actualRunrate": 2345312.52,
+      "runrateAchievement": 0.8686342659261668,
+      "tenure": "10ปี 11เดือน  8วัน"
+    },
+    {
+      "id": "010H3563",
+      "name": "อลงกรต สุขศรี",
+      "position": "RR_ITF",
+      "shopName": "True Shop Mahboon Krong 4Fl.",
+      "area": "Regional Management BMA V - Central",
+      "target": 2450000.0,
+      "actual": 577133.0,
+      "actualRunrate": 2007975.43,
+      "runrateAchievement": 0.8195818093249796,
+      "tenure": "6ปี 3เดือน  3วัน"
     },
     {
       "id": "12810574",
@@ -134,33 +158,45 @@
       "area": "Regional Management BMA V - Central",
       "target": 730000.0,
       "actual": 168399.0,
-      "actualRunrate": 646993.84,
-      "runrateAchievement": 0.8862929336797261,
-      "tenure": "0ปี 2เดือน  7วัน"
+      "actualRunrate": 585897.97,
+      "runrateAchievement": 0.8025999631666945,
+      "tenure": "0ปี 2เดือน  8วัน"
     },
     {
-      "id": "01081353",
-      "name": "ฤทธิชัย จันต๊ะนาเขต",
+      "id": "01054484",
+      "name": "ธรรมธร ภราดร",
       "position": "RR_ITF",
-      "shopName": "True Shop Central Rama 9 4Fl.",
+      "shopName": "True Shop Central Rama 9",
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
-      "actual": 594054.0,
-      "actualRunrate": 2275225.93,
-      "runrateAchievement": 0.8426762700379667,
-      "tenure": "10ปี 11เดือน  7วัน"
+      "actual": 605036.0,
+      "actualRunrate": 2111749.47,
+      "runrateAchievement": 0.7821294340370074,
+      "tenure": "13ปี 5เดือน  29วัน"
     },
     {
-      "id": "010H3563",
-      "name": "อลงกรต สุขศรี",
+      "id": "01084584",
+      "name": "วิทวัส พฤกษ์มหาชัยกุล",
       "position": "RR_ITF",
-      "shopName": "True Shop Mahboon Krong 4Fl.",
+      "shopName": "True Shop Central Rama 3",
       "area": "Regional Management BMA V - Central",
-      "target": 2450000.0,
-      "actual": 531814.0,
-      "actualRunrate": 2043244.81,
-      "runrateAchievement": 0.8339774737363265,
-      "tenure": "6ปี 3เดือน  2วัน"
+      "target": 2700000.0,
+      "actual": 584953.0,
+      "actualRunrate": 2041654.03,
+      "runrateAchievement": 0.756168159957837,
+      "tenure": "10ปี 6เดือน  28วัน"
+    },
+    {
+      "id": "01070664",
+      "name": "วรัญญู โกสินชูกิจ",
+      "position": "RR_ITF",
+      "shopName": "True Shop Emquartier",
+      "area": "Regional Management BMA V - Central",
+      "target": 2700000.0,
+      "actual": 575800.0,
+      "actualRunrate": 2009707.43,
+      "runrateAchievement": 0.7443360859825037,
+      "tenure": "11ปี 6เดือน  8วัน"
     },
     {
       "id": "01073230",
@@ -170,9 +206,21 @@
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
       "actual": 574335.0,
-      "actualRunrate": 2199702.19,
-      "runrateAchievement": 0.8147045143240443,
-      "tenure": "11ปี 7เดือน  13วัน"
+      "actualRunrate": 2004594.16,
+      "runrateAchievement": 0.7424422819429667,
+      "tenure": "11ปี 7เดือน  14วัน"
+    },
+    {
+      "id": "01081966",
+      "name": "เกศษ์เกล้า ตันติวัฒนพงศ์",
+      "position": "RR_ITF",
+      "shopName": "True Shop Central Rama 9",
+      "area": "Regional Management BMA V - Central",
+      "target": 2700000.0,
+      "actual": 572796.0,
+      "actualRunrate": 1999222.61,
+      "runrateAchievement": 0.7404528181772037,
+      "tenure": "10ปี 10เดือน  4วัน"
     },
     {
       "id": "01071240",
@@ -182,9 +230,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
       "actual": 569797.0,
-      "actualRunrate": 2182321.66,
-      "runrateAchievement": 0.8082672798075999,
-      "tenure": "11ปี 6เดือน  7วัน"
+      "actualRunrate": 1988755.24,
+      "runrateAchievement": 0.7365760138669185,
+      "tenure": "11ปี 6เดือน  8วัน"
     },
     {
       "id": "12809863",
@@ -194,9 +242,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 730000.0,
       "actual": 153199.0,
-      "actualRunrate": 588595.0,
-      "runrateAchievement": 0.8062945216230535,
-      "tenure": "0ปี 6เดือน  7วัน"
+      "actualRunrate": 533013.76,
+      "runrateAchievement": 0.7301558308373233,
+      "tenure": "0ปี 6เดือน  8วัน"
     },
     {
       "id": "12808999",
@@ -205,10 +253,10 @@
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
-      "actual": 225498.0,
-      "actualRunrate": 863657.0,
-      "runrateAchievement": 0.7851427289296901,
-      "tenure": "0ปี 5เดือน  27วัน"
+      "actual": 229128.0,
+      "actualRunrate": 799722.55,
+      "runrateAchievement": 0.7270205003541274,
+      "tenure": "0ปี 5เดือน  28วัน"
     },
     {
       "id": "010E5550",
@@ -217,10 +265,10 @@
       "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
-      "actual": 552512.0,
-      "actualRunrate": 2116120.13,
-      "runrateAchievement": 0.7837481968158074,
-      "tenure": "4ปี 11เดือน  7วัน"
+      "actual": 559862.0,
+      "actualRunrate": 1954079.23,
+      "runrateAchievement": 0.723733049271163,
+      "tenure": "4ปี 11เดือน  8วัน"
     },
     {
       "id": "01048712",
@@ -230,9 +278,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
       "actual": 544286.0,
-      "actualRunrate": 2084614.56,
-      "runrateAchievement": 0.7720794680515334,
-      "tenure": "15ปี 0เดือน  7วัน"
+      "actualRunrate": 1899714.52,
+      "runrateAchievement": 0.7035979695989444,
+      "tenure": "15ปี 0เดือน  8วัน"
     },
     {
       "id": "01055221",
@@ -242,45 +290,21 @@
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
       "actual": 541800.0,
-      "actualRunrate": 2075093.19,
-      "runrateAchievement": 0.7685530323953222,
-      "tenure": "10ปี 8เดือน  7วัน"
+      "actualRunrate": 1891037.66,
+      "runrateAchievement": 0.7003843198772481,
+      "tenure": "10ปี 8เดือน  8วัน"
     },
     {
-      "id": "01070664",
-      "name": "วรัญญู โกสินชูกิจ",
-      "position": "RR_ITF",
-      "shopName": "True Shop Emquartier",
+      "id": "01047016",
+      "name": "กิจจา วีรพลังชัย",
+      "position": "RR_ITF_Apple",
+      "shopName": "True Shop Central Rama 3",
       "area": "Regional Management BMA V - Central",
-      "target": 2700000.0,
-      "actual": 529600.0,
-      "actualRunrate": 2028367.21,
-      "runrateAchievement": 0.7512471132457778,
-      "tenure": "11ปี 6เดือน  7วัน"
-    },
-    {
-      "id": "12809940",
-      "name": "กนกอร นรนิ่ม",
-      "position": "RR_Multi",
-      "shopName": "True Shop Supreme Complex (D)",
-      "area": "Regional Management BMA V - Central",
-      "target": 190000.0,
-      "actual": 35512.0,
-      "actualRunrate": 136936.65,
-      "runrateAchievement": 0.720719212570021,
-      "tenure": "0ปี 5เดือน  7วัน"
-    },
-    {
-      "id": "010L6099",
-      "name": "เปศล คงเจริญวงศ์",
-      "position": "RR_Multi",
-      "shopName": "True Shop Supreme Complex (D)",
-      "area": "Regional Management BMA V - Central",
-      "target": 190000.0,
-      "actual": 35349.0,
-      "actualRunrate": 136308.11,
-      "runrateAchievement": 0.7174111130079316,
-      "tenure": "5ปี 0เดือน  7วัน"
+      "target": 4200000.0,
+      "actual": 800853.0,
+      "actualRunrate": 2795207.06,
+      "runrateAchievement": 0.6655254908954142,
+      "tenure": "14ปี 7เดือน  7วัน"
     },
     {
       "id": "01085282",
@@ -290,9 +314,33 @@
       "area": "Regional Management BMA V - Central",
       "target": 4200000.0,
       "actual": 785104.0,
-      "actualRunrate": 3006947.14,
-      "runrateAchievement": 0.7159397958539357,
-      "tenure": "10ปี 5เดือน  21วัน"
+      "actualRunrate": 2740238.53,
+      "runrateAchievement": 0.6524377445098571,
+      "tenure": "10ปี 5เดือน  22วัน"
+    },
+    {
+      "id": "12809940",
+      "name": "กนกอร นรนิ่ม",
+      "position": "RR_Multi",
+      "shopName": "True Shop Supreme Complex (D)",
+      "area": "Regional Management BMA V - Central",
+      "target": 190000.0,
+      "actual": 35512.0,
+      "actualRunrate": 123118.2,
+      "runrateAchievement": 0.6479905189924684,
+      "tenure": "0ปี 5เดือน  8วัน"
+    },
+    {
+      "id": "010L6099",
+      "name": "เปศล คงเจริญวงศ์",
+      "position": "RR_Multi",
+      "shopName": "True Shop Supreme Complex (D)",
+      "area": "Regional Management BMA V - Central",
+      "target": 190000.0,
+      "actual": 35349.0,
+      "actualRunrate": 122553.09,
+      "runrateAchievement": 0.6450162439700579,
+      "tenure": "5ปี 0เดือน  8วัน"
     },
     {
       "id": "12810221",
@@ -302,45 +350,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 730000.0,
       "actual": 134609.0,
-      "actualRunrate": 517171.68,
-      "runrateAchievement": 0.7084543584563712,
-      "tenure": "0ปี 5เดือน  2วัน"
-    },
-    {
-      "id": "01047016",
-      "name": "กิจจา วีรพลังชัย",
-      "position": "RR_ITF_Apple",
-      "shopName": "True Shop Central Rama 3",
-      "area": "Regional Management BMA V - Central",
-      "target": 4200000.0,
-      "actual": 773754.0,
-      "actualRunrate": 2963476.66,
-      "runrateAchievement": 0.7055896808590524,
-      "tenure": "14ปี 7เดือน  6วัน"
-    },
-    {
-      "id": "01054484",
-      "name": "ธรรมธร ภราดร",
-      "position": "RR_ITF",
-      "shopName": "True Shop Central Rama 9",
-      "area": "Regional Management BMA V - Central",
-      "target": 2700000.0,
-      "actual": 492816.0,
-      "actualRunrate": 1887484.54,
-      "runrateAchievement": 0.6990683484919407,
-      "tenure": "13ปี 5เดือน  28วัน"
-    },
-    {
-      "id": "01081966",
-      "name": "เกศษ์เกล้า ตันติวัฒนพงศ์",
-      "position": "RR_ITF",
-      "shopName": "True Shop Central Rama 9",
-      "area": "Regional Management BMA V - Central",
-      "target": 2700000.0,
-      "actual": 483696.0,
-      "actualRunrate": 1852554.95,
-      "runrateAchievement": 0.686131464668674,
-      "tenure": "10ปี 10เดือน  3วัน"
+      "actualRunrate": 468334.97,
+      "runrateAchievement": 0.6415547505739672,
+      "tenure": "0ปี 5เดือน  3วัน"
     },
     {
       "id": "01028453",
@@ -349,10 +361,22 @@
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
-      "actual": 466297.0,
-      "actualRunrate": 1785916.81,
-      "runrateAchievement": 0.6614506706290889,
-      "tenure": "17ปี 9เดือน  26วัน"
+      "actual": 469696.0,
+      "actualRunrate": 1639373.99,
+      "runrateAchievement": 0.607175550958037,
+      "tenure": "17ปี 9เดือน  27วัน"
+    },
+    {
+      "id": "01062623",
+      "name": "วรรณิดา อยู่คง",
+      "position": "RR_ITF_Apple",
+      "shopName": "True Shop Central Rama 9 4Fl.",
+      "area": "Regional Management BMA V - Central",
+      "target": 4200000.0,
+      "actual": 713835.0,
+      "actualRunrate": 2491489.24,
+      "runrateAchievement": 0.5932117239909548,
+      "tenure": "4ปี 11เดือน  8วัน"
     },
     {
       "id": "01055559",
@@ -362,33 +386,21 @@
       "area": "Regional Management BMA V - Central",
       "target": 2700000.0,
       "actual": 435828.0,
-      "actualRunrate": 1669220.59,
-      "runrateAchievement": 0.6182298468120851,
-      "tenure": "12ปี 6เดือน  7วัน"
+      "actualRunrate": 1521164.94,
+      "runrateAchievement": 0.5633944211211925,
+      "tenure": "12ปี 6เดือน  8วัน"
     },
     {
-      "id": "01062623",
-      "name": "วรรณิดา อยู่คง",
-      "position": "RR_ITF_Apple",
-      "shopName": "True Shop Central Rama 9 4Fl.",
-      "area": "Regional Management BMA V - Central",
-      "target": 4200000.0,
-      "actual": 641107.0,
-      "actualRunrate": 2455438.85,
-      "runrateAchievement": 0.5846282972708429,
-      "tenure": "4ปี 11เดือน  7วัน"
-    },
-    {
-      "id": "12809625",
-      "name": "วรเมธ สุภัทร์วัน",
+      "id": "010J4867",
+      "name": "อรดา นาคหล่อ",
       "position": "RR_Multi",
-      "shopName": "True Shop Central Rama 9 4Fl.",
+      "shopName": "True Shop Terminal 21",
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
-      "actual": 163159.0,
-      "actualRunrate": 624898.73,
-      "runrateAchievement": 0.5680897502835472,
-      "tenure": "0ปี 9เดือน  7วัน"
+      "actual": 176219.0,
+      "actualRunrate": 615054.94,
+      "runrateAchievement": 0.5591408538105518,
+      "tenure": "5ปี 5เดือน  10วัน"
     },
     {
       "id": "01069200",
@@ -397,10 +409,22 @@
       "shopName": "True Shop Central World 4Fl.",
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
-      "actual": 163009.0,
-      "actualRunrate": 624324.23,
-      "runrateAchievement": 0.5675674777607773,
-      "tenure": "11ปี 11เดือน  9วัน"
+      "actual": 165209.0,
+      "actualRunrate": 576626.88,
+      "runrateAchievement": 0.5242062508423464,
+      "tenure": "11ปี 11เดือน  10วัน"
+    },
+    {
+      "id": "12809625",
+      "name": "วรเมธ สุภัทร์วัน",
+      "position": "RR_Multi",
+      "shopName": "True Shop Central Rama 9 4Fl.",
+      "area": "Regional Management BMA V - Central",
+      "target": 1100000.0,
+      "actual": 164359.0,
+      "actualRunrate": 573660.13,
+      "runrateAchievement": 0.5215092106495227,
+      "tenure": "0ปี 9เดือน  8วัน"
     },
     {
       "id": "01057875",
@@ -409,10 +433,10 @@
       "shopName": "True Shop Fortune Town 1Fl.",
       "area": "Regional Management BMA V - Central",
       "target": 730000.0,
-      "actual": 104498.0,
-      "actualRunrate": 401484.35,
-      "runrateAchievement": 0.549978556782785,
-      "tenure": "11ปี 10เดือน  13วัน"
+      "actual": 107497.0,
+      "actualRunrate": 374006.23,
+      "runrateAchievement": 0.5123372955927904,
+      "tenure": "11ปี 10เดือน  14วัน"
     },
     {
       "id": "12809779",
@@ -422,33 +446,45 @@
       "area": "Regional Management BMA V - Central",
       "target": 730000.0,
       "actual": 103497.0,
-      "actualRunrate": 397638.48,
-      "runrateAchievement": 0.5447102403045782,
-      "tenure": "0ปี 7เดือน  7วัน"
+      "actualRunrate": 360089.33,
+      "runrateAchievement": 0.4932730502429548,
+      "tenure": "0ปี 7เดือน  8วัน"
     },
     {
-      "id": "01084584",
-      "name": "วิทวัส พฤกษ์มหาชัยกุล",
+      "id": "010H2216",
+      "name": "จักรพันธ์ เจียรชัย",
       "position": "RR_ITF",
+      "shopName": "True Shop Silom Complex",
+      "area": "Regional Management BMA V - Central",
+      "target": 2450000.0,
+      "actual": 345998.0,
+      "actualRunrate": 1203804.81,
+      "runrateAchievement": 0.49134890374112244,
+      "tenure": "6ปี 4เดือน  8วัน"
+    },
+    {
+      "id": "01049983",
+      "name": "อภัสนันท์ เจียรประภัทธ์",
+      "position": "RR_ITF_Apple",
       "shopName": "True Shop Central Rama 3",
       "area": "Regional Management BMA V - Central",
-      "target": 2700000.0,
-      "actual": 379653.0,
-      "actualRunrate": 1454070.42,
-      "runrateAchievement": 0.5385446002362149,
-      "tenure": "10ปี 6เดือน  27วัน"
+      "target": 4200000.0,
+      "actual": 586708.0,
+      "actualRunrate": 2047779.49,
+      "runrateAchievement": 0.48756654431245955,
+      "tenure": "14ปี 1เดือน  13วัน"
     },
     {
-      "id": "010J4867",
-      "name": "อรดา นาคหล่อ",
+      "id": "12809424",
+      "name": "ภาสวิชญ์ หาญศิริพงษ์สกุล",
       "position": "RR_Multi",
-      "shopName": "True Shop Terminal 21",
+      "shopName": "True Shop Central Rama 3",
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
-      "actual": 149820.0,
-      "actualRunrate": 573810.38,
-      "runrateAchievement": 0.5216457957420736,
-      "tenure": "5ปี 5เดือน  9วัน"
+      "actual": 150008.0,
+      "actualRunrate": 523571.02,
+      "runrateAchievement": 0.4759736532292945,
+      "tenure": "0ปี 11เดือน  29วัน"
     },
     {
       "id": "12809654",
@@ -458,9 +494,33 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 149450.0,
-      "actualRunrate": 572393.28,
-      "runrateAchievement": 0.5203575235192418,
-      "tenure": "0ปี 8เดือน  7วัน"
+      "actualRunrate": 521623.44,
+      "runrateAchievement": 0.47420312566741907,
+      "tenure": "0ปี 8เดือน  8วัน"
+    },
+    {
+      "id": "01085276",
+      "name": "เอกพล จงฟุ้งเฟื่อง",
+      "position": "RR_ITF_Apple",
+      "shopName": "True Shop Central Festival East Ville",
+      "area": "Regional Management BMA V - Central",
+      "target": 4200000.0,
+      "actual": 566571.0,
+      "actualRunrate": 1977495.57,
+      "runrateAchievement": 0.47083227871045713,
+      "tenure": "10ปี 5เดือน  22วัน"
+    },
+    {
+      "id": "01074241",
+      "name": "จันทิมา บุญโสม",
+      "position": "RR_ITF_Apple",
+      "shopName": "True Shop Central Festival East Ville",
+      "area": "Regional Management BMA V - Central",
+      "target": 4200000.0,
+      "actual": 566131.0,
+      "actualRunrate": 1975959.84,
+      "runrateAchievement": 0.47046662956386665,
+      "tenure": "11ปี 6เดือน  27วัน"
     },
     {
       "id": "01032838",
@@ -469,34 +529,10 @@
       "shopName": "True Shop Silom Complex",
       "area": "Regional Management BMA V - Central",
       "target": 2450000.0,
-      "actual": 327952.0,
-      "actualRunrate": 1260001.09,
-      "runrateAchievement": 0.5142861610765714,
-      "tenure": "13ปี 6เดือน  7วัน"
-    },
-    {
-      "id": "12809424",
-      "name": "ภาสวิชญ์ หาญศิริพงษ์สกุล",
-      "position": "RR_Multi",
-      "shopName": "True Shop Central Rama 3",
-      "area": "Regional Management BMA V - Central",
-      "target": 1100000.0,
-      "actual": 146079.0,
-      "actualRunrate": 559482.35,
-      "runrateAchievement": 0.5086203190242045,
-      "tenure": "0ปี 11เดือน  28วัน"
-    },
-    {
-      "id": "010H2216",
-      "name": "จักรพันธ์ เจียรชัย",
-      "position": "RR_ITF",
-      "shopName": "True Shop Silom Complex",
-      "area": "Regional Management BMA V - Central",
-      "target": 2450000.0,
-      "actual": 318074.0,
-      "actualRunrate": 1222049.53,
-      "runrateAchievement": 0.49879572741824896,
-      "tenure": "6ปี 4เดือน  7วัน"
+      "actual": 328501.0,
+      "actualRunrate": 1142928.82,
+      "runrateAchievement": 0.46650155847103675,
+      "tenure": "13ปี 6เดือน  8วัน"
     },
     {
       "id": "01035335",
@@ -506,45 +542,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 730000.0,
       "actual": 91317.0,
-      "actualRunrate": 350842.56,
-      "runrateAchievement": 0.48060624959074383,
-      "tenure": "17ปี 0เดือน  7วัน"
-    },
-    {
-      "id": "01049983",
-      "name": "อภัสนันท์ เจียรประภัทธ์",
-      "position": "RR_ITF_Apple",
-      "shopName": "True Shop Central Rama 3",
-      "area": "Regional Management BMA V - Central",
-      "target": 4200000.0,
-      "actual": 520679.0,
-      "actualRunrate": 1994199.79,
-      "runrateAchievement": 0.47480947360531905,
-      "tenure": "14ปี 1เดือน  12วัน"
-    },
-    {
-      "id": "01085276",
-      "name": "เอกพล จงฟุ้งเฟื่อง",
-      "position": "RR_ITF_Apple",
-      "shopName": "True Shop Central Festival East Ville",
-      "area": "Regional Management BMA V - Central",
-      "target": 4200000.0,
-      "actual": 503974.0,
-      "actualRunrate": 1930219.66,
-      "runrateAchievement": 0.4595761105225429,
-      "tenure": "10ปี 5เดือน  21วัน"
-    },
-    {
-      "id": "01074241",
-      "name": "จันทิมา บุญโสม",
-      "position": "RR_ITF_Apple",
-      "shopName": "True Shop Central Festival East Ville",
-      "area": "Regional Management BMA V - Central",
-      "target": 4200000.0,
-      "actual": 497944.0,
-      "actualRunrate": 1907124.77,
-      "runrateAchievement": 0.4540773269613857,
-      "tenure": "11ปี 6เดือน  26วัน"
+      "actualRunrate": 317712.37,
+      "runrateAchievement": 0.43522242315270826,
+      "tenure": "17ปี 0เดือน  8วัน"
     },
     {
       "id": "01027620",
@@ -553,10 +553,34 @@
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
-      "actual": 128607.0,
-      "actualRunrate": 492564.62,
-      "runrateAchievement": 0.44778601557202635,
-      "tenure": "18ปี 2เดือน  22วัน"
+      "actual": 132205.0,
+      "actualRunrate": 461433.43,
+      "runrateAchievement": 0.4194849396377445,
+      "tenure": "18ปี 2เดือน  23วัน"
+    },
+    {
+      "id": "12809571",
+      "name": "วัชระ รอดอ่อน",
+      "position": "RR_Multi",
+      "shopName": "True Shop Central World 4Fl.",
+      "area": "Regional Management BMA V - Central",
+      "target": 1100000.0,
+      "actual": 124798.0,
+      "actualRunrate": 435580.88,
+      "runrateAchievement": 0.39598261409864544,
+      "tenure": "0ปี 9เดือน  25วัน"
+    },
+    {
+      "id": "01030759",
+      "name": "อธิกัญญ์ ศึกหาญ",
+      "position": "RR_Multi",
+      "shopName": "True Shop Central Rama 3",
+      "area": "Regional Management BMA V - Central",
+      "target": 1100000.0,
+      "actual": 123698.0,
+      "actualRunrate": 431741.56,
+      "runrateAchievement": 0.3924923267902872,
+      "tenure": "4ปี 1เดือน  8วัน"
     },
     {
       "id": "12808736",
@@ -566,9 +590,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 120658.0,
-      "actualRunrate": 462119.96,
-      "runrateAchievement": 0.42010905368206636,
-      "tenure": "1ปี 7เดือน  22วัน"
+      "actualRunrate": 421131.09,
+      "runrateAchievement": 0.3828464418653691,
+      "tenure": "1ปี 7เดือน  23วัน"
     },
     {
       "id": "12810518",
@@ -578,9 +602,21 @@
       "area": "Regional Management BMA V - Central",
       "target": 730000.0,
       "actual": 75400.0,
-      "actualRunrate": 289688.99,
-      "runrateAchievement": 0.39683422822850134,
-      "tenure": "0ปี 2เดือน  26วัน"
+      "actualRunrate": 262333.55,
+      "runrateAchievement": 0.35936102484437943,
+      "tenure": "0ปี 2เดือน  27วัน"
+    },
+    {
+      "id": "010E5010",
+      "name": "รัชนา บุดดีเหลือ",
+      "position": "RR_ITF_Apple",
+      "shopName": "True Shop Emquartier",
+      "area": "Regional Management BMA V - Central",
+      "target": 4200000.0,
+      "actual": 411386.0,
+      "actualRunrate": 1435855.33,
+      "runrateAchievement": 0.3418703177705524,
+      "tenure": "7ปี 8เดือน  23วัน"
     },
     {
       "id": "010G6284",
@@ -590,45 +626,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 105009.0,
-      "actualRunrate": 402184.31,
-      "runrateAchievement": 0.36562210228994363,
-      "tenure": "6ปี 9เดือน  23วัน"
-    },
-    {
-      "id": "010E5010",
-      "name": "รัชนา บุดดีเหลือ",
-      "position": "RR_ITF_Apple",
-      "shopName": "True Shop Emquartier",
-      "area": "Regional Management BMA V - Central",
-      "target": 4200000.0,
-      "actual": 400387.0,
-      "actualRunrate": 1533481.61,
-      "runrateAchievement": 0.3651146689388524,
-      "tenure": "7ปี 8เดือน  22วัน"
-    },
-    {
-      "id": "12809571",
-      "name": "วัชระ รอดอ่อน",
-      "position": "RR_Multi",
-      "shopName": "True Shop Central World 4Fl.",
-      "area": "Regional Management BMA V - Central",
-      "target": 1100000.0,
-      "actual": 104799.0,
-      "actualRunrate": 401380.01,
-      "runrateAchievement": 0.3648909207580672,
-      "tenure": "0ปี 9เดือน  24วัน"
-    },
-    {
-      "id": "01030759",
-      "name": "อธิกัญญ์ ศึกหาญ",
-      "position": "RR_Multi",
-      "shopName": "True Shop Central Rama 3",
-      "area": "Regional Management BMA V - Central",
-      "target": 1100000.0,
-      "actual": 93398.0,
-      "actualRunrate": 357714.2,
-      "runrateAchievement": 0.32519472721077364,
-      "tenure": "4ปี 1เดือน  7วัน"
+      "actualRunrate": 366511.58,
+      "runrateAchievement": 0.3331923454212782,
+      "tenure": "6ปี 9เดือน  24วัน"
     },
     {
       "id": "010O4460",
@@ -638,9 +638,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 245000.0,
       "actual": 19398.0,
-      "actualRunrate": 74527.68,
-      "runrateAchievement": 0.30419460630102446,
-      "tenure": "4ปี 2เดือน  25วัน"
+      "actualRunrate": 67490.0,
+      "runrateAchievement": 0.27546939678178123,
+      "tenure": "4ปี 2เดือน  26วัน"
     },
     {
       "id": "01075860",
@@ -649,10 +649,34 @@
       "shopName": "True Shop Emquartier",
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
-      "actual": 82459.0,
-      "actualRunrate": 315817.85,
-      "runrateAchievement": 0.28710713303361185,
-      "tenure": "11ปี 5เดือน  0วัน"
+      "actual": 83659.0,
+      "actualRunrate": 291993.95,
+      "runrateAchievement": 0.2654490417545036,
+      "tenure": "11ปี 5เดือน  1วัน"
+    },
+    {
+      "id": "01090513",
+      "name": "กานต์ กลางเคื่อม",
+      "position": "RR_Multi",
+      "shopName": "True Shop Silom Complex",
+      "area": "Regional Management BMA V - Central",
+      "target": 1100000.0,
+      "actual": 81697.0,
+      "actualRunrate": 284242.23,
+      "runrateAchievement": 0.2584020241391282,
+      "tenure": "10ปี 0เดือน  22วัน"
+    },
+    {
+      "id": "12809105",
+      "name": "เพชรดา ปู่สุข",
+      "position": "RR_Multi",
+      "shopName": "True Shop Makro Sri Ayutthaya",
+      "area": "Regional Management BMA V - Central",
+      "target": 245000.0,
+      "actual": 17999.0,
+      "actualRunrate": 62622.57,
+      "runrateAchievement": 0.25560231326297916,
+      "tenure": "1ปี 3เดือน  26วัน"
     },
     {
       "id": "12810470",
@@ -662,9 +686,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 190000.0,
       "actual": 13998.0,
-      "actualRunrate": 53977.23,
-      "runrateAchievement": 0.28409066055291576,
-      "tenure": "0ปี 3เดือน  7วัน"
+      "actualRunrate": 48530.31,
+      "runrateAchievement": 0.25542271020659424,
+      "tenure": "0ปี 3เดือน  8วัน"
     },
     {
       "id": "010O0085",
@@ -674,9 +698,21 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 72478.0,
-      "actualRunrate": 278462.58,
-      "runrateAchievement": 0.2531477980623109,
-      "tenure": "4ปี 3เดือน  21วัน"
+      "actualRunrate": 252167.25,
+      "runrateAchievement": 0.22924295758174365,
+      "tenure": "4ปี 3เดือน  22วัน"
+    },
+    {
+      "id": "12809534",
+      "name": "มงคลชัย โปสะวุฑฒะ",
+      "position": "RR_Multi",
+      "shopName": "True Shop Central World 4Fl.",
+      "area": "Regional Management BMA V - Central",
+      "target": 1100000.0,
+      "actual": 72200.0,
+      "actualRunrate": 251998.74,
+      "runrateAchievement": 0.22908976696679545,
+      "tenure": "0ปี 10เดือน  8วัน"
     },
     {
       "id": "12808846",
@@ -686,9 +722,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 68599.0,
-      "actualRunrate": 262734.07,
-      "runrateAchievement": 0.23884915192971912,
-      "tenure": "1ปี 6เดือน  22วัน"
+      "actualRunrate": 239430.22,
+      "runrateAchievement": 0.21766383551461455,
+      "tenure": "1ปี 6เดือน  23วัน"
     },
     {
       "id": "12809011",
@@ -698,21 +734,21 @@
       "area": "Regional Management BMA V - Central",
       "target": 730000.0,
       "actual": 45210.0,
-      "actualRunrate": 173698.13,
-      "runrateAchievement": 0.23794264533435755,
-      "tenure": "1ปี 5เดือน  3วัน"
+      "actualRunrate": 157295.75,
+      "runrateAchievement": 0.2154736330665041,
+      "tenure": "1ปี 5เดือน  4วัน"
     },
     {
-      "id": "01090513",
-      "name": "กานต์ กลางเคื่อม",
+      "id": "12810710",
+      "name": "ปารณีย์ ทาสีภู",
       "position": "RR_Multi",
-      "shopName": "True Shop Silom Complex",
+      "shopName": "True Shop Central Rama 9 4Fl.",
       "area": "Regional Management BMA V - Central",
-      "target": 1100000.0,
-      "actual": 65399.0,
-      "actualRunrate": 251264.85,
-      "runrateAchievement": 0.2284225950699118,
-      "tenure": "10ปี 0เดือน  21วัน"
+      "target": 825000.0,
+      "actual": 44409.0,
+      "actualRunrate": 155000.17,
+      "runrateAchievement": 0.18787899282046908,
+      "tenure": "0ปี 0เดือน  29วัน"
     },
     {
       "id": "12808121",
@@ -722,9 +758,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 57797.0,
-      "actualRunrate": 221362.42,
-      "runrateAchievement": 0.20123856665668546,
-      "tenure": "2ปี 3เดือน  4วัน"
+      "actualRunrate": 201728.14,
+      "runrateAchievement": 0.18338921414653545,
+      "tenure": "2ปี 3เดือน  5วัน"
     },
     {
       "id": "12808302",
@@ -734,21 +770,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 57199.0,
-      "actualRunrate": 219072.08,
-      "runrateAchievement": 0.19915644019924453,
-      "tenure": "2ปี 1เดือน  28วัน"
-    },
-    {
-      "id": "12810710",
-      "name": "ปารณีย์ ทาสีภู",
-      "position": "RR_Multi",
-      "shopName": "True Shop Central Rama 9 4Fl.",
-      "area": "Regional Management BMA V - Central",
-      "target": 825000.0,
-      "actual": 41079.0,
-      "actualRunrate": 157332.51,
-      "runrateAchievement": 0.19070607078083635,
-      "tenure": "0ปี 0เดือน  28วัน"
+      "actualRunrate": 199640.94,
+      "runrateAchievement": 0.18149176704617456,
+      "tenure": "2ปี 1เดือน  29วัน"
     },
     {
       "id": "12808689",
@@ -758,9 +782,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 52998.0,
-      "actualRunrate": 202982.26,
-      "runrateAchievement": 0.1845293277448827,
-      "tenure": "1ปี 8เดือน  7วัน"
+      "actualRunrate": 184978.25,
+      "runrateAchievement": 0.16816204251670727,
+      "tenure": "1ปี 8เดือน  8วัน"
     },
     {
       "id": "12809844",
@@ -770,9 +794,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 52700.0,
-      "actualRunrate": 201840.92,
-      "runrateAchievement": 0.18349174633298182,
-      "tenure": "0ปี 6เดือน  23วัน"
+      "actualRunrate": 183938.14,
+      "runrateAchievement": 0.1672164919549882,
+      "tenure": "0ปี 6เดือน  24วัน"
     },
     {
       "id": "12808087",
@@ -782,9 +806,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 245000.0,
       "actual": 10899.0,
-      "actualRunrate": 41874.27,
-      "runrateAchievement": 0.17091540437544406,
-      "tenure": "2ปี 3เดือน  7วัน"
+      "actualRunrate": 37920.07,
+      "runrateAchievement": 0.15477579933625307,
+      "tenure": "2ปี 3เดือน  8วัน"
     },
     {
       "id": "12809262",
@@ -794,9 +818,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 45700.0,
-      "actualRunrate": 175030.93,
-      "runrateAchievement": 0.15911902860374272,
-      "tenure": "1ปี 2เดือน  6วัน"
+      "actualRunrate": 159506.13,
+      "runrateAchievement": 0.14500557271998,
+      "tenure": "1ปี 2เดือน  7วัน"
     },
     {
       "id": "12810544",
@@ -806,9 +830,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 45200.0,
-      "actualRunrate": 173115.93,
-      "runrateAchievement": 0.15737812019451183,
-      "tenure": "0ปี 2เดือน  16วัน"
+      "actualRunrate": 157760.99,
+      "runrateAchievement": 0.14341907848890817,
+      "tenure": "0ปี 2เดือน  17วัน"
     },
     {
       "id": "12808680",
@@ -818,9 +842,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 245000.0,
       "actual": 9499.0,
-      "actualRunrate": 36495.43,
-      "runrateAchievement": 0.14896095294635714,
-      "tenure": "1ปี 8เดือน  7วัน"
+      "actualRunrate": 33049.16,
+      "runrateAchievement": 0.13489451489999674,
+      "tenure": "1ปี 8เดือน  8วัน"
     },
     {
       "id": "12810554",
@@ -830,9 +854,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 245000.0,
       "actual": 9298.0,
-      "actualRunrate": 35723.19,
-      "runrateAchievement": 0.1458089209911808,
-      "tenure": "0ปี 2เดือน  7วัน"
+      "actualRunrate": 32349.83,
+      "runrateAchievement": 0.13204013049164856,
+      "tenure": "0ปี 2เดือน  8วัน"
     },
     {
       "id": "12808229",
@@ -842,9 +866,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 39798.0,
-      "actualRunrate": 152426.28,
-      "runrateAchievement": 0.13856934574117635,
-      "tenure": "2ปี 1เดือน  26วัน"
+      "actualRunrate": 138906.45,
+      "runrateAchievement": 0.12627859481640635,
+      "tenure": "2ปี 1เดือน  27วัน"
     },
     {
       "id": "01048235",
@@ -853,10 +877,10 @@
       "shopName": "True Shop Station Lotus's Rama 4",
       "area": "Regional Management BMA V - Central",
       "target": 245000.0,
-      "actual": 4599.0,
-      "actualRunrate": 17669.49,
-      "runrateAchievement": 0.07212037294455143,
-      "tenure": "14ปี 5เดือน  5วัน"
+      "actual": 5201.0,
+      "actualRunrate": 18095.45,
+      "runrateAchievement": 0.07385897168069103,
+      "tenure": "14ปี 5เดือน  6วัน"
     },
     {
       "id": "01073085",
@@ -865,10 +889,10 @@
       "shopName": "True Shop Central Festival East Ville",
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
-      "actual": 10999.0,
-      "actualRunrate": 42126.15,
-      "runrateAchievement": 0.03829650318627064,
-      "tenure": "11ปี 4เดือน  7วัน"
+      "actual": 11799.0,
+      "actualRunrate": 41181.9,
+      "runrateAchievement": 0.03743809086483691,
+      "tenure": "11ปี 4เดือน  8วัน"
     },
     {
       "id": "12809909",
@@ -878,9 +902,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 1499.0,
-      "actualRunrate": 5741.17,
-      "runrateAchievement": 0.005219243410875509,
-      "tenure": "0ปี 5เดือน  28วัน"
+      "actualRunrate": 5231.94,
+      "runrateAchievement": 0.004756309704753836,
+      "tenure": "0ปี 5เดือน  29วัน"
     },
     {
       "id": "12810217",
@@ -890,21 +914,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 1499.0,
-      "actualRunrate": 5741.17,
-      "runrateAchievement": 0.005219243410875509,
-      "tenure": "0ปี 5เดือน  7วัน"
-    },
-    {
-      "id": "12807803",
-      "name": "ลดาวรรณ์ เผ็ดกระโทก",
-      "position": "RR_Multi",
-      "shopName": "True Shop Silom Complex",
-      "area": "Regional Management BMA V - Central",
-      "target": 1100000.0,
-      "actual": 1199.0,
-      "actualRunrate": 4606.59,
-      "runrateAchievement": 0.0041878116100983916,
-      "tenure": "2ปี 9เดือน  7วัน"
+      "actualRunrate": 5231.94,
+      "runrateAchievement": 0.004756309704753836,
+      "tenure": "0ปี 5เดือน  8วัน"
     },
     {
       "id": "12808055",
@@ -914,9 +926,9 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 1199.0,
-      "actualRunrate": 4592.17,
-      "runrateAchievement": 0.004174698365336718,
-      "tenure": "2ปี 5เดือน  3วัน"
+      "actualRunrate": 4184.85,
+      "runrateAchievement": 0.0038044131661106365,
+      "tenure": "2ปี 5เดือน  4วัน"
     },
     {
       "id": "12808583",
@@ -926,9 +938,21 @@
       "area": "Regional Management BMA V - Central",
       "target": 1100000.0,
       "actual": 1199.0,
-      "actualRunrate": 4592.17,
-      "runrateAchievement": 0.004174698365336718,
-      "tenure": "1ปี 10เดือน  4วัน"
+      "actualRunrate": 4184.85,
+      "runrateAchievement": 0.0038044131661106365,
+      "tenure": "1ปี 10เดือน  5วัน"
+    },
+    {
+      "id": "12807803",
+      "name": "ลดาวรรณ์ เผ็ดกระโทก",
+      "position": "RR_Multi",
+      "shopName": "True Shop Silom Complex",
+      "area": "Regional Management BMA V - Central",
+      "target": 1100000.0,
+      "actual": 1199.0,
+      "actualRunrate": 4171.59,
+      "runrateAchievement": 0.0037923550062158276,
+      "tenure": "2ปี 9เดือน  8วัน"
     },
     {
       "id": "12809038",
@@ -940,7 +964,7 @@
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "1ปี 4เดือน  25วัน"
+      "tenure": "1ปี 4เดือน  26วัน"
     },
     {
       "id": "12809462",
@@ -952,7 +976,7 @@
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "0ปี 11เดือน  5วัน"
+      "tenure": "0ปี 11เดือน  6วัน"
     },
     {
       "id": "12809806",
@@ -964,7 +988,7 @@
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "0ปี 7เดือน  3วัน"
+      "tenure": "0ปี 7เดือน  4วัน"
     },
     {
       "id": "010J5206",
@@ -976,7 +1000,7 @@
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "5ปี 5เดือน  7วัน"
+      "tenure": "5ปี 5เดือน  8วัน"
     },
     {
       "id": "12809370",
@@ -988,7 +1012,7 @@
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "1ปี 0เดือน  28วัน"
+      "tenure": "1ปี 0เดือน  29วัน"
     },
     {
       "id": "12810722",
@@ -1000,7 +1024,7 @@
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "0ปี 0เดือน  22วัน"
+      "tenure": "0ปี 0เดือน  23วัน"
     },
     {
       "id": "12810663",
@@ -1012,7 +1036,7 @@
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "0ปี 1เดือน  6วัน"
+      "tenure": "0ปี 1เดือน  7วัน"
     },
     {
       "id": "12810702",
@@ -1024,19 +1048,7 @@
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "0ปี 0เดือน  25วัน"
-    },
-    {
-      "id": "12809534",
-      "name": "มงคลชัย โปสะวุฑฒะ",
-      "position": "RR_Multi",
-      "shopName": "True Shop Central World 4Fl.",
-      "area": "Regional Management BMA V - Central",
-      "target": 1100000.0,
-      "actual": 0.0,
-      "actualRunrate": 0.0,
-      "runrateAchievement": 0.0,
-      "tenure": "0ปี 10เดือน  7วัน"
+      "tenure": "0ปี 0เดือน  26วัน"
     },
     {
       "id": "01025994",
@@ -1048,7 +1060,7 @@
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "8ปี 4เดือน  7วัน"
+      "tenure": "8ปี 4เดือน  8วัน"
     },
     {
       "id": "12809713",
@@ -1060,7 +1072,7 @@
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "0ปี 8เดือน  3วัน"
+      "tenure": "0ปี 8เดือน  4วัน"
     },
     {
       "id": "12810579",
@@ -1072,7 +1084,7 @@
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "0ปี 2เดือน  5วัน"
+      "tenure": "0ปี 2เดือน  6วัน"
     },
     {
       "id": "12807805",
@@ -1084,19 +1096,7 @@
       "actual": 0.0,
       "actualRunrate": 0.0,
       "runrateAchievement": 0.0,
-      "tenure": "2ปี 9เดือน  7วัน"
-    },
-    {
-      "id": "12809105",
-      "name": "เพชรดา ปู่สุข",
-      "position": "RR_Multi",
-      "shopName": "True Shop Makro Sri Ayutthaya",
-      "area": "Regional Management BMA V - Central",
-      "target": 245000.0,
-      "actual": 0.0,
-      "actualRunrate": 0.0,
-      "runrateAchievement": 0.0,
-      "tenure": "1ปี 3เดือน  25วัน"
+      "tenure": "2ปี 9เดือน  8วัน"
     }
   ]
 }
