@@ -361,3 +361,34 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .dbl-link{display:inline-block;background:#eef1fc;color:#3d4a73;border:1px solid #cfd8f5;border-radius:10px;padding:8px 14px;font:700 14px inherit;font-family:inherit;text-decoration:none;margin-right:8px}
 .dbl-link:hover{background:#e1e7fb}
 .hero-focus .dbl-link{display:block;margin:6px 0;font-size:12px;padding:5px 10px}
+
+/* Gameplan รายพนักงาน (A08 / TECNO POP 20C) */
+.gp-page{max-width:1240px;margin:0 auto;padding:20px 16px 48px;color:#16213a}
+.gp-panel{background:#fff;border-radius:16px;padding:22px 24px;box-shadow:0 2px 10px rgba(20,30,60,.08)}
+.gp-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.gp-kicker{margin:0;font-size:13px;font-weight:700;color:#d6336c;letter-spacing:.02em}
+.gp-head h1{margin:4px 0;font-size:26px}
+.gp-sub{margin:0;color:#5a6478;font-size:14px}
+.gp-actions button,.gp-sms-head button{border:0;border-radius:10px;background:#16213a;color:#fff;font-weight:700;padding:9px 14px;cursor:pointer;font-size:14px}
+.gp-tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 12px}
+.gp-tabs button{border:1.5px solid #c9d1e3;background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px;cursor:pointer;color:#16213a}
+.gp-tabs button[aria-pressed=true]{background:#d6336c;border-color:#d6336c;color:#fff}
+.gp-tabs label{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:14px;color:#5a6478}
+.gp-tabs select{padding:7px 10px;border-radius:8px;border:1px solid #c9d1e3;font-size:14px}
+.gp-note{background:#fff6e0;border:1px solid #f3d27a;border-radius:10px;padding:9px 12px;font-size:14px;margin:0 0 12px}
+.gp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.gp-cards div{background:#f5f7fc;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column}
+.gp-cards span{font-size:13px;color:#5a6478}.gp-cards b{font-size:28px;line-height:1.2}.gp-cards small{font-size:12px;color:#5a6478}
+.gp-page .gp-table{width:100%;min-width:0;border-collapse:collapse;font-size:15px}
+.gp-table th{background:#16213a;color:#fff;padding:8px 10px;text-align:left;font-weight:700;white-space:nowrap}
+.gp-table th small{display:block;font-weight:400;font-size:11px;opacity:.75}
+.gp-table td{padding:7px 10px;border-bottom:1px solid #e8ecf4}
+.gp-table .num{text-align:center}
+.gp-table tr.gp-win td{background:#fff1f5}
+.gp-table td.gp-hit{font-weight:800;color:#c2255c}
+.gp-empty{text-align:center;color:#8a93a6;padding:18px}
+.gp-sms{margin-top:16px;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 2px 10px rgba(20,30,60,.08)}
+.gp-sms-head{display:flex;justify-content:space-between;align-items:center}
+.gp-sms h2{margin:0;font-size:18px}
+.gp-sms pre{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#f5f7fc;border-radius:10px;padding:12px;margin:10px 0 0}
+@media (max-width:760px){.gp-cards{grid-template-columns:repeat(2,1fr)}.gp-head{flex-direction:column}.gp-tabs label{margin-left:0}}

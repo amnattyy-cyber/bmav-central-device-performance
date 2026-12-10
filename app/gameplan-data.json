@@ -1,0 +1,183 @@
+{
+ "days": {
+  "2026-12-09": {
+   "brands": {
+    "A08": [
+     {
+      "key": "142fabe173",
+      "name": "ฉันชนก วงศ์เสถียร",
+      "shop": "80100836",
+      "qty": 3
+     },
+     {
+      "key": "146bf394f0",
+      "name": "ชัชวาลย์ วงศ์วิเศษ",
+      "shop": "80100836",
+      "qty": 2
+     },
+     {
+      "key": "a6dcdea8da",
+      "name": "ชัยมงคล เชตุพันธุ์",
+      "shop": "80100478",
+      "qty": 2
+     },
+     {
+      "key": "7bfe2aa856",
+      "name": "อนุสรณ์ ทองดี",
+      "shop": "80100836",
+      "qty": 2
+     },
+     {
+      "key": "bbd17d93c3",
+      "name": "เบญญา เหรียญนุกูล",
+      "shop": "80100478",
+      "qty": 2
+     },
+     {
+      "key": "bd6fec8be2",
+      "name": "Seththapat Thanompichai",
+      "shop": "80100836",
+      "qty": 1
+     },
+     {
+      "key": "3ff5258ff3",
+      "name": "กรวิภา วุฒศรี",
+      "shop": "80100715",
+      "qty": 1
+     },
+     {
+      "key": "9b51fd3d33",
+      "name": "กันต์ณพัชญ์ เชิดชู",
+      "shop": "80100836",
+      "qty": 1
+     },
+     {
+      "key": "70e075202f",
+      "name": "กานต์ กลางเคื่อม",
+      "shop": "80101349",
+      "qty": 1
+     },
+     {
+      "key": "2a7d96d269",
+      "name": "จักรพันธ์ เจียรชัย",
+      "shop": "80101349",
+      "qty": 1
+     },
+     {
+      "key": "6566f78886",
+      "name": "จุรีพร แก้วบุตรดี",
+      "shop": "80101068",
+      "qty": 1
+     },
+     {
+      "key": "dda27804b9",
+      "name": "ธนาอิชณน์ สุขไข่",
+      "shop": "80101349",
+      "qty": 1
+     },
+     {
+      "key": "0d26ecc9b0",
+      "name": "นฤมล ยี่สุ่น",
+      "shop": "80101186",
+      "qty": 1
+     },
+     {
+      "key": "a6b4e5c419",
+      "name": "พิชญาภัค แซ่ลิ้ม",
+      "shop": "80100622",
+      "qty": 1
+     },
+     {
+      "key": "1c59cb8484",
+      "name": "อรดา นาคหล่อ",
+      "shop": "80100478",
+      "qty": 1
+     }
+    ],
+    "POP20": [
+     {
+      "key": "2f6c05666d",
+      "name": "กนกพร กลางนอก",
+      "shop": "80100623",
+      "qty": 2
+     },
+     {
+      "key": "7bfe2aa856",
+      "name": "อนุสรณ์ ทองดี",
+      "shop": "80100836",
+      "qty": 2
+     },
+     {
+      "key": "ec9cb22d83",
+      "name": "เอกพล จงฟุ้งเฟื่อง",
+      "shop": "80101186",
+      "qty": 2
+     },
+     {
+      "key": "bd6fec8be2",
+      "name": "Seththapat Thanompichai",
+      "shop": "80100836",
+      "qty": 1
+     },
+     {
+      "key": "e7ea68ec88",
+      "name": "กฤษตฤณ ดิษยามงคลสกุล",
+      "shop": "80101186",
+      "qty": 1
+     },
+     {
+      "key": "607a5442b9",
+      "name": "จันทร์ฉาย อินทร์หอม",
+      "shop": "80101349",
+      "qty": 1
+     },
+     {
+      "key": "6566f78886",
+      "name": "จุรีพร แก้วบุตรดี",
+      "shop": "80101068",
+      "qty": 1
+     },
+     {
+      "key": "865dc03452",
+      "name": "ชาตรี ธีรภาพรุ่งโรจน์",
+      "shop": "80101363",
+      "qty": 1
+     }
+    ]
+   },
+   "lastBill": "2026-12-09 20:35:15",
+   "updated": "2026-12-10 14:16"
+  }
+ },
+ "meta": {
+  "area": "BMA V - Central",
+  "from": "2026-12-10",
+  "to": "2026-12-13",
+  "min": 2,
+  "amt": 100,
+  "title": "Gameplan 10–13 ธ.ค. · ขาย ≥2 เครื่อง/วัน รับ Voucher 100",
+  "updated": "2026-12-10 14:16"
+ },
+ "shops": {
+  "80101269": "Mahboon Krong 4Fl.",
+  "80100623": "Central Rama 9",
+  "80100478": "Terminal 21",
+  "80101349": "Silom Complex",
+  "80101667": "Supreme Complex (D)",
+  "80101633": "Makro Sri Ayutthaya",
+  "80100836": "Central World 4Fl.",
+  "80101363": "Chamchuri Square 1",
+  "80101186": "Central Festival East Ville",
+  "80101221": "Emquartier",
+  "80101068": "Central Rama 3",
+  "80100622": "Central Rama 9 4Fl.",
+  "80100715": "Fortune Town 1Fl.",
+  "80100729": "Station Lotus's Rama 4",
+  "80101347": "U Chu Liang Building",
+  "80101630": "Kiosk Lotus's Ramindra"
+ },
+ "brands": {
+  "A08": "Samsung Galaxy A08",
+  "POP20": "TECNO POP 20C"
+ }
+}

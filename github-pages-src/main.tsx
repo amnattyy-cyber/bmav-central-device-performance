@@ -9,6 +9,7 @@ import Feedback from "../app/feedback";
 import WeekPortion from "../app/week-portion";
 import SideNav from "../app/side-nav";
 import Phasing from "../app/phasing";
+import Gameplan from "../app/gameplan";
 import "../app/globals.css";
 
 const root = document.getElementById("root");
@@ -24,6 +25,7 @@ function Page({ route }: { route: string }) {
   if (route === "#/tol") return <TolConnect />;
   if (route === "#/week-portion") return <WeekPortion />;
   if (route === "#/phasing") return <Phasing />;
+  if (route === "#/gameplan") return <Gameplan />;
   if (route === "#/feedback-post") return <Feedback kind="POST" />;
   if (route === "#/feedback-tol") return <Feedback kind="TOL" />;
   return <Home />;
