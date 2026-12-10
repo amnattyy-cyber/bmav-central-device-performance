@@ -1,7 +1,9 @@
 """Gameplan รายพนักงาน BMA V - Central (A08 / TECNO POP 20C)
 
-ใช้: python3 scripts/gameplan_update.py "daily_sales (31).csv" [daily_sales อื่น ๆ ...]
-อ่านไฟล์ daily_sales (ราย transaction, encoding cp874) แล้วรวมยอดต่อวัน x พนักงาน x แบรนด์
+ใช้: python3 scripts/gameplan_update.py "template tsm v1.xlsx" [ไฟล์อื่น ๆ ...]
+ไฟล์หลัก: template tsm v1.xlsx (sheet "dev data", ตัด credit note แล้ว, วันที่อยู่คอลัมน์ DTAE)
+รองรับ daily_sales*.csv (encoding cp874) ด้วย: credit note จะถูกหักออก
+รวมยอดต่อวัน x พนักงาน x แบรนด์
 เฉพาะ 16 สาขา BMA V - Central เขียนลง app/gameplan-data.json (วันเดิมที่มีอยู่แล้วจะถูกแทนด้วยไฟล์ใหม่)
 ไม่เก็บรหัสพนักงาน: ใช้ key แบบ hash
 """
@@ -33,10 +35,20 @@ def main(files):
     data = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"days": {}}
     frames = []
     for f in files:
-        d = pd.read_csv(f, encoding="cp874", dtype=str)
-        frames.append(d)
+        if f.lower().endswith((".xlsx", ".xlsm")):
+            d = pd.read_excel(f, sheet_name="dev data", dtype=str)
+            # BILL_DATE ใน template สลับวัน/เดือน: ใช้ DTAE เป็นวันที่ และเอาเฉพาะเวลา
+            d["date"] = pd.to_datetime(d.DTAE).dt.strftime("%Y-%m-%d")
+            d["time"] = pd.to_datetime(d.BILL_DATE).dt.strftime("%H:%M")
+        else:
+            d = pd.read_csv(f, encoding="cp874", dtype=str)
+            bt = pd.to_datetime(d.BILL_DATE, format="%m/%d/%Y %I:%M:%S %p")
+            d["date"] = bt.dt.strftime("%Y-%m-%d")
+            d["time"] = bt.dt.strftime("%H:%M")
+        frames.append(d[["SHOP_CODE", "SALE_CODE", "SALE_NAME", "DESCRIPTION", "QTY", "ORDER_STATUS", "BILL_NO", "PRODUCT_CODE", "SERIAL", "date", "time"]].fillna("").astype(str))
     d = pd.concat(frames).drop_duplicates()
-    d["date"] = pd.to_datetime(d.BILL_DATE, format="%m/%d/%Y %I:%M:%S %p").dt.strftime("%Y-%m-%d")
+    # Excel ตัดเลข 0 หน้ารหัสพนักงาน: เติมกลับให้ครบ 8 หลัก
+    d["SALE_CODE"] = d.SALE_CODE.str.strip().map(lambda c: c.zfill(8) if c.isdigit() else c)
     d = d[d.SHOP_CODE.isin(SHOPS)]
     d["qty"] = pd.to_numeric(d.QTY, errors="coerce").fillna(0) * d.ORDER_STATUS.eq("CreditNote").map({True: -1, False: 1})
     d["SALE_NAME"] = d.SALE_NAME.fillna("").str.strip()
@@ -48,7 +60,7 @@ def main(files):
         names[code] = pd.Series(pool).mode()[0] if pool else "-"
     # วันที่ต้นทาง: วันที่มี transaction มากพอ (ไฟล์ daily_sales มักติดรายการค้างจากวันก่อนมา 1-2 แถว)
     counts = d.date.value_counts()
-    days = [x for x in counts.index if counts[x] >= 50]
+    days = [x for x in counts.index if counts[x] >= 30]
     stamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).strftime("%Y-%m-%d %H:%M")
     for day in sorted(days):
         g = d[d.date == day]
@@ -63,8 +75,7 @@ def main(files):
                 key = hashlib.sha1(f"bmav-gp:{code}".encode()).hexdigest()[:10]
                 rows.append({"key": key, "name": names.get(code, "-"), "shop": shop, "qty": int(q)})
             out[b] = sorted(rows, key=lambda r: (-r["qty"], r["name"]))
-        last = g.BILL_DATE.max()
-        data["days"][day] = {"brands": out, "lastBill": str(pd.to_datetime(g.BILL_DATE, format="%m/%d/%Y %I:%M:%S %p").max()), "updated": stamp}
+        data["days"][day] = {"brands": out, "lastBill": f"{day} {g.time.max()}", "updated": stamp}
         print(day, {b: (sum(r["qty"] for r in v), sum(1 for r in v if r["qty"] >= META["min"])) for b, v in out.items()})
     data["meta"] = {**META, "updated": stamp}
     data["shops"] = SHOPS
