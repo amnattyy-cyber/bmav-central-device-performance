@@ -38,7 +38,8 @@ function buildPeople(brand: string, cols: string[], preview: boolean, shop: stri
   }
   return [...map.values()].map((p) => {
     const total = Object.values(p.byDay).reduce((a, b) => a + b, 0);
-    const hits = cols.filter((d) => (p.byDay[d] ?? 0) >= meta.min).length;
+    // ทุก ๆ 2 เครื่องในวันเดียว = 1 ใบ (เช่น 4 เครื่อง = 2 ใบ = 200 บาท)
+    const hits = cols.reduce((a, d) => a + Math.floor((p.byDay[d] ?? 0) / meta.min), 0);
     return { ...p, total, hits, voucher: preview ? 0 : hits * meta.amt };
   }).filter((p) => shop === "all" || p.shop === shop)
     .sort((a, b) => b.hits - a.hits || b.total - a.total || a.name.localeCompare(b.name, "th"));
@@ -61,12 +62,12 @@ function BrandBlock({ brand, cols, preview, people }: { brand: string; cols: str
       <thead><tr>
         <th>#</th><th>พนักงาน</th><th>สาขา</th>
         {cols.map((d) => <th key={d} className="num">{dLabel(d)}</th>)}
-        <th className="num">รวม</th><th className="num">🎟 วัน</th><th className="num">Voucher (บาท)</th>
+        <th className="num">รวม</th><th className="num">🎟 ใบ</th><th className="num">Voucher (บาท)</th>
       </tr></thead>
       <tbody>
         {people.map((p, i) => <tr key={p.key} className={p.hits ? "gp-win" : ""}>
           <td>{i + 1}</td><td>{p.name}</td><td>{shops[p.shop] ?? p.shop}</td>
-          {cols.map((d) => { const q = p.byDay[d] ?? 0; return <td key={d} className={`num${q >= meta.min ? " gp-hit" : ""}`}>{days[d] ? (q ? <>{q}{q >= meta.min && " 🎟"}</> : "·") : ""}</td>; })}
+          {cols.map((d) => { const q = p.byDay[d] ?? 0; return <td key={d} className={`num${q >= meta.min ? " gp-hit" : ""}`}>{days[d] ? (q ? <>{q}{q >= meta.min && ` 🎟${Math.floor(q / meta.min) > 1 ? `×${Math.floor(q / meta.min)}` : ""}`}</> : "·") : ""}</td>; })}
           <td className="num"><b>{p.total}</b></td><td className="num">{p.hits || "·"}</td><td className="num"><b>{preview ? "–" : p.voucher ? num(p.voucher) : "·"}</b></td>
         </tr>)}
         {!people.length && <tr><td colSpan={cols.length + 6} className="gp-empty">ยังไม่มียอดขาย {brands[brand]}</td></tr>}
@@ -96,14 +97,14 @@ export default function Gameplan() {
   const shopList = Object.entries(shops).filter(([code]) => allPeople.some((p) => p.shop === code));
 
   const sms = useMemo(() => {
-    const lines = [`🎟 ${meta.area} · Device Gameplan`, `ขาย ≥${meta.min} เครื่อง/วัน รับ Voucher ${meta.amt} บาท (แยกแต่ละรุ่น)`];
+    const lines = [`🎟 ${meta.area} · Device Gameplan`, `ขายทุก ${meta.min} เครื่อง/วัน รับ Voucher ${meta.amt} บาท (แยกแต่ละรุ่น)`];
     let grand = 0;
     for (const b of brandKeys) {
       lines.push("", `📱 ${brands[b]}`);
       for (const d of cols) {
         const list = (days[d]?.brands[b] ?? []).filter((r) => r.qty >= meta.min && (shop === "all" || r.shop === shop));
         lines.push(`📅 ${dLabel(d)}${preview ? " (ตัวอย่าง ก่อนเริ่ม)" : ""} · ${list.length} คน`);
-        list.forEach((r, i) => lines.push(`${i + 1}. ${r.name} (${shops[r.shop] ?? r.shop}) ${r.qty} เครื่อง`));
+        list.forEach((r, i) => lines.push(`${i + 1}. ${r.name} (${shops[r.shop] ?? r.shop}) ${r.qty} เครื่อง = ${Math.floor(r.qty / meta.min)} ใบ`));
         if (!list.length) lines.push("- ยังไม่มีผู้ได้รับ voucher");
       }
       const v = byBrand[b].reduce((a, p) => a + p.hits, 0);
@@ -145,7 +146,7 @@ export default function Gameplan() {
         <div>
           <p className="gp-kicker">{meta.area} · Gameplan รายพนักงาน</p>
           <h1>{brandKeys.map((b) => brands[b]).join(" · ")}</h1>
-          <p className="gp-sub">{dLabel(meta.from)}–{dLabel(meta.to)} · ขายได้ ≥{meta.min} เครื่องในวันเดียว รับ Voucher {meta.amt} บาท (นับแยกแต่ละรุ่น แต่ละวัน) · ข้อมูลถึง {last ? `${dLabel(last)} ${days[last].lastBill.slice(11, 16)} น.` : "-"}</p>
+          <p className="gp-sub">{dLabel(meta.from)}–{dLabel(meta.to)} · ขายทุก {meta.min} เครื่องในวันเดียว รับ Voucher {meta.amt} บาท (เช่น 4 เครื่อง = 200 บาท · นับแยกแต่ละรุ่น แต่ละวัน) · ข้อมูลถึง {last ? `${dLabel(last)} ${days[last].lastBill.slice(11, 16)} น.` : "-"}</p>
         </div>
         <div className="gp-actions" data-no-capture>
           <label><span>สาขา</span><select value={shop} onChange={(e) => setShop(e.target.value)}>
