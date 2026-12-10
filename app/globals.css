@@ -392,3 +392,11 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .gp-sms h2{margin:0;font-size:18px}
 .gp-sms pre{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#f5f7fc;border-radius:10px;padding:12px;margin:10px 0 0}
 @media (max-width:760px){.gp-cards{grid-template-columns:repeat(2,1fr)}.gp-head{flex-direction:column}.gp-tabs label{margin-left:0}}
+.gp-actions{display:flex;gap:10px;align-items:center}
+.gp-actions label{display:flex;gap:6px;align-items:center;font-size:14px;color:#5a6478}
+.gp-actions select{padding:7px 10px;border-radius:8px;border:1px solid #c9d1e3;font-size:14px}
+.gp-brand{margin-top:20px}
+.gp-brand-title{margin:0 0 10px;font-size:20px;padding:6px 14px;border-radius:10px;color:#fff;display:inline-block}
+.gp-brand-title.gp-a08{background:#1428a0}
+.gp-brand-title.gp-pop20{background:#0aa5e0}
+.gp-actions button{white-space:nowrap}
