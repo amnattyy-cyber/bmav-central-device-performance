@@ -400,3 +400,8 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .gp-brand-title.gp-a08{background:#1428a0}
 .gp-brand-title.gp-pop20{background:#0aa5e0}
 .gp-actions button{white-space:nowrap}
+.gp-brand-title.gp-today{background:#d6336c}.gp-brand-title.gp-sum{background:#16213a}
+.gp-brand-title small{font-size:13px;font-weight:400;opacity:.85;margin-left:6px}
+.gp-table tr.gp-total td{background:#eef1f8;font-weight:700;border-top:2px solid #c9d1e3}
+.gp-table tr.gp-grand td{background:#16213a;color:#fff}
+.gp-section{margin:26px 0 0;font-size:18px;color:#16213a;border-top:1px dashed #c9d1e3;padding-top:14px}

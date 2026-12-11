@@ -76,6 +76,72 @@ function BrandBlock({ brand, cols, preview, people }: { brand: string; cols: str
   </section>;
 }
 
+function TodayBlock({ day, shop, preview }: { day: string; shop: string; preview: boolean }) {
+  const { meta, shops, brands, days } = data;
+  const brandKeys = Object.keys(brands);
+  const map = new Map<string, { key: string; name: string; shop: string; q: Record<string, number> }>();
+  for (const b of brandKeys) {
+    for (const r of days[day]?.brands[b] ?? []) {
+      if (shop !== "all" && r.shop !== shop) continue;
+      const p = map.get(r.key) ?? { key: r.key, name: r.name, shop: r.shop, q: {} };
+      p.q[b] = (p.q[b] ?? 0) + r.qty;
+      map.set(r.key, p);
+    }
+  }
+  const rows = [...map.values()].map((p) => {
+    const v = brandKeys.reduce((a, b) => a + Math.floor((p.q[b] ?? 0) / meta.min), 0);
+    const t = brandKeys.reduce((a, b) => a + (p.q[b] ?? 0), 0);
+    return { ...p, v, t };
+  }).sort((a, b) => b.v - a.v || b.t - a.t || a.name.localeCompare(b.name, "th"));
+  const sum = (b: string) => rows.reduce((a, r) => a + (r.q[b] ?? 0), 0);
+  const vt = rows.reduce((a, r) => a + r.v, 0);
+  return <section className="gp-brand">
+    <h2 className="gp-brand-title gp-today">วันนี้ · {dLabel(day)} <small>ข้อมูลถึง {days[day].lastBill.slice(11, 16)} น.</small></h2>
+    <table className="gp-table">
+      <thead><tr><th>#</th><th>พนักงาน</th><th>สาขา</th>
+        {brandKeys.map((b) => <th key={b} className="num">{brands[b]}</th>)}
+        <th className="num">รวม</th><th className="num">🎟 ใบ</th><th className="num">Voucher (บาท)</th></tr></thead>
+      <tbody>
+        {rows.map((r, i) => <tr key={r.key} className={r.v ? "gp-win" : ""}>
+          <td>{i + 1}</td><td>{r.name}</td><td>{shops[r.shop] ?? r.shop}</td>
+          {brandKeys.map((b) => { const q = r.q[b] ?? 0; return <td key={b} className={`num${q >= meta.min ? " gp-hit" : ""}`}>{q || "·"}</td>; })}
+          <td className="num"><b>{r.t}</b></td><td className="num">{r.v || "·"}</td><td className="num"><b>{preview ? "–" : r.v ? num(r.v * meta.amt) : "·"}</b></td>
+        </tr>)}
+        {!rows.length && <tr><td colSpan={brandKeys.length + 6} className="gp-empty">วันนี้ยังไม่มียอดขาย</td></tr>}
+        {rows.length > 0 && <tr className="gp-total"><td colSpan={3}>รวมวันนี้ · {rows.length} คน</td>
+          {brandKeys.map((b) => <td key={b} className="num">{sum(b)}</td>)}
+          <td className="num">{rows.reduce((a, r) => a + r.t, 0)}</td><td className="num">{vt}</td><td className="num">{preview ? "–" : num(vt * meta.amt)}</td></tr>}
+      </tbody>
+    </table>
+  </section>;
+}
+
+function SummaryBlock({ cols, shop, preview }: { cols: string[]; shop: string; preview: boolean }) {
+  const { meta, brands, days } = data;
+  const brandKeys = Object.keys(brands);
+  const lines: { d: string; b: string; units: number; sold: number; win: number; v: number }[] = [];
+  for (const d of cols) for (const b of brandKeys) {
+    const rows = (days[d]?.brands[b] ?? []).filter((r) => shop === "all" || r.shop === shop);
+    lines.push({ d, b, units: rows.reduce((a, r) => a + r.qty, 0), sold: rows.length,
+      win: rows.filter((r) => r.qty >= meta.min).length, v: rows.reduce((a, r) => a + Math.floor(r.qty / meta.min), 0) });
+  }
+  const tot = (b?: string) => lines.filter((l) => !b || l.b === b).reduce((a, l) => ({ units: a.units + l.units, v: a.v + l.v }), { units: 0, v: 0 });
+  return <section className="gp-brand">
+    <h2 className="gp-brand-title gp-sum">สรุป Gameplan {dLabel(meta.from)}–{dLabel(meta.to)}</h2>
+    <table className="gp-table">
+      <thead><tr><th>วันที่</th><th>รุ่น</th><th className="num">ยอดขาย (เครื่อง)</th><th className="num">พนักงานที่ขายได้</th><th className="num">ถึงเกณฑ์ (คน)</th><th className="num">🎟 ใบ</th><th className="num">Voucher (บาท)</th></tr></thead>
+      <tbody>
+        {lines.map((l, i) => <tr key={`${l.d}${l.b}`} className={l.v ? "gp-win" : ""}>
+          <td>{i % brandKeys.length === 0 ? dLabel(l.d) : ""}</td><td>{brands[l.b]}</td>
+          <td className="num">{l.units}</td><td className="num">{l.sold}</td><td className="num">{l.win || "·"}</td><td className="num">{l.v || "·"}</td><td className="num"><b>{preview ? "–" : l.v ? num(l.v * meta.amt) : "·"}</b></td>
+        </tr>)}
+        {brandKeys.map((b) => { const t = tot(b); return <tr key={b} className="gp-total"><td>รวม</td><td>{brands[b]}</td><td className="num">{t.units}</td><td></td><td></td><td className="num">{t.v}</td><td className="num">{preview ? "–" : num(t.v * meta.amt)}</td></tr>; })}
+        <tr className="gp-total gp-grand"><td colSpan={2}>รวมทั้งหมด</td><td className="num">{tot().units}</td><td></td><td></td><td className="num">{tot().v}</td><td className="num">{preview ? "–" : num(tot().v * meta.amt)}</td></tr>
+      </tbody>
+    </table>
+  </section>;
+}
+
 export default function Gameplan() {
   const { meta, shops, brands, days } = data;
   const brandKeys = Object.keys(brands);
@@ -159,6 +225,9 @@ export default function Gameplan() {
 
       {preview && <p className="gp-note">ยังไม่มีข้อมูลวันที่ {dLabel(meta.from)}–{dLabel(meta.to)} · แสดงข้อมูล {dLabel(preview)} เป็นตัวอย่าง (ก่อนเริ่ม gameplan ไม่นับ voucher)</p>}
 
+      {cols.length > 0 && <TodayBlock day={cols[cols.length - 1]} shop={shop} preview={!!preview} />}
+      {cols.length > 0 && <SummaryBlock cols={cols} shop={shop} preview={!!preview} />}
+      <h2 className="gp-section">รายละเอียดสะสมรายพนักงาน แยกรุ่น</h2>
       {brandKeys.map((b) => <BrandBlock key={b} brand={b} cols={cols} preview={!!preview} people={byBrand[b]} />)}
     </section>
 
