@@ -19,7 +19,7 @@ const shortShop = (name: string) => name
 export default function MongkolDashboard() {
   const [data, setData] = useState<MongkolData>(fallbackData);
   const [syncSource, setSyncSource] = useState<"sheet" | "fallback">("fallback");
-  const [mode, setMode] = useState<"area" | "indy">("area");
+  const [mode, setMode] = useState<"area" | "indy" | "nosale">("area");
   const [captureMode, setCaptureMode] = useState(false);
   const [nameQuery, setNameQuery] = useState("");
   const [shopFilter, setShopFilter] = useState("all");
@@ -92,6 +92,13 @@ export default function MongkolDashboard() {
       && [indy.firstName, indy.lastName, indy.employeeType, indy.shopCode, indy.shopName, indy.shopType]
         .some((value) => value.toLocaleLowerCase().includes(query)));
   }, [data.indies, nameQuery, shopFilter]);
+  const noSaleList = useMemo(() => filteredIndies.filter((indy) => !indy.actual)
+    .sort((x, y) => x.shopName.localeCompare(y.shopName, "th") || y.target - x.target || x.firstName.localeCompare(y.firstName, "th")), [filteredIndies]);
+  const noSaleByShop = useMemo(() => {
+    const m = new Map<string, number>();
+    noSaleList.forEach((indy) => m.set(indy.shopName, (m.get(indy.shopName) ?? 0) + 1));
+    return [...m.entries()].sort((x, y) => y[1] - x[1]);
+  }, [noSaleList]);
   const totals = data.areas.reduce((total, area) => ({
     target: total.target + area.target,
     actual: total.actual + area.actual,
@@ -127,11 +134,24 @@ export default function MongkolDashboard() {
         <div className="mongkol-tabs" role="group" aria-label="เลือกมุมมองเบอร์มงคล">
           <button type="button" className={mode === "area" ? "active" : ""} onClick={() => setMode("area")}>มุม AREA</button>
           <button type="button" className={mode === "indy" ? "active" : ""} onClick={() => setMode("indy")}>ราย Indy</button>
+          <button type="button" className={mode === "nosale" ? "active" : ""} onClick={() => setMode("nosale")}>No Sale ({data.indySummary.noSale})</button>
         </div>
-        <small>{mode === "area" ? `${data.areas.length} สาขา • สรุปยอดรายสาขา` : `${filteredIndies.length} รายชื่อ`}</small>
+        <small>{mode === "area" ? `${data.areas.length} สาขา • สรุปยอดรายสาขา` : mode === "nosale" ? `${noSaleList.length} คนที่ยังไม่มียอด` : `${filteredIndies.length} รายชื่อ`}</small>
         {mode === "area" && <button type="button" data-no-capture className="capture-toggle mongkol-capture-toggle" aria-pressed={captureMode} onClick={() => setCaptureMode((value) => !value)}>{captureMode ? "กลับหน้าปกติ" : "Capture ครบทุกสาขา"}</button>}
       </div>
-      {mode === "area" ? <div className="table-wrap mongkol-table-wrap"><table className="mongkol-table"><thead><tr><th>Rank</th><th>สาขา</th><th>Target</th><th>Actual MTD</th><th>%ACH</th><th>RR สิ้นเดือน</th><th>Indy</th><th>No Sale</th></tr></thead><tbody>
+      {mode === "nosale" && <div className="mongkol-indy-directory">
+        <div className="mongkol-indy-directory-head"><h2>รายชื่อ No Sale เบอร์มงคล • ยังไม่มียอด {data.meta.actualLabel || `1–${dayCount}`}</h2><div className="mongkol-indy-directory-controls" data-no-capture><label><span>เลือกสาขา</span><select aria-label="เลือกสาขา" value={shopFilter} onChange={(event) => setShopFilter(event.target.value)}><option value="all">ทุกสาขา</option>{indyShops.map((shop) => <option key={shop.shopCode} value={shop.shopCode}>{shop.shopName}</option>)}</select></label><label><span className="sr-only">ค้นหา</span><input aria-label="ค้นหา" placeholder="ค้นหาชื่อหรือสาขา" value={nameQuery} onChange={(event) => setNameQuery(event.target.value)} /></label></div></div>
+        <div className="mongkol-nosale-chips">{noSaleByShop.map(([shop, n]) => <span key={shop}>{shortShop(shop)} <b>{n}</b></span>)}</div>
+        <div className="table-wrap mongkol-indy-name-wrap"><table className="mongkol-indy-name-table"><thead><tr>
+          <th>#</th><th>ชื่อ</th><th>นามสกุล</th><th>ตำแหน่ง</th><th>สาขา</th><th>Shop Type</th><th>Target</th><th>Actual<br />{data.meta.actualLabel}</th>
+        </tr></thead><tbody>
+          {noSaleList.map((indy, index) => <tr key={`ns-${indy.firstName}-${indy.lastName}-${indy.shopCode}-${index}`}>
+            <td>{index + 1}</td><td>{indy.firstName}</td><td>{indy.lastName}</td><td>{indy.employeeType}</td><td>{shortShop(indy.shopName)}</td><td>{indy.shopType}</td><td>{money(indy.target)}</td><td><strong>0</strong></td>
+          </tr>)}
+          {!noSaleList.length && <tr><td colSpan={8}>ไม่มีรายชื่อ No Sale</td></tr>}
+        </tbody></table></div>
+      </div>}
+      {mode === "nosale" ? null : mode === "area" ? <div className="table-wrap mongkol-table-wrap"><table className="mongkol-table"><thead><tr><th>Rank</th><th>สาขา</th><th>Target</th><th>Actual MTD</th><th>%ACH</th><th>RR สิ้นเดือน</th><th>Indy</th><th>No Sale</th></tr></thead><tbody>
         {[...data.areas].sort((a, b) => b.achievement - a.achievement || b.actual - a.actual || a.branch.localeCompare(b.branch, "th")).map((area, index) => <tr key={area.branch}><td>{String(index + 1).padStart(2, "0")}</td><td><strong>{shortShop(area.branch)}</strong></td><td>{money(area.target)} QTY</td><td><b>{money(area.actual)} QTY</b></td><td><strong>{percent(area.achievement)}</strong></td><td>{money(area.rrEndMonth)} QTY</td><td>{area.indyCount}</td><td>{area.noSaleCount}</td></tr>)}
       </tbody><tfoot><tr><th colSpan={2}>รวม {data.meta.area}</th><td>{money(totals.target)} QTY</td><td>{money(totals.actual)} QTY</td><td>{percent(totals.target ? totals.actual / totals.target : 0)}</td><td>{money(totals.forecast)} QTY</td><td>{totals.indyCount}</td><td>{totals.noSale}</td></tr></tfoot></table><p className="mongkol-privacy-note">ตาราง AREA สรุปยอดรายสาขา รวม Target {money(totals.target)} QTY จากข้อมูลราย Indy ครบ {data.areas.length} สาขา</p></div> : <>
       <div className="mongkol-indy-summary">

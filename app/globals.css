@@ -405,3 +405,6 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .gp-table tr.gp-total td{background:#eef1f8;font-weight:700;border-top:2px solid #c9d1e3}
 .gp-table tr.gp-grand td{background:#16213a;color:#fff}
 .gp-section{margin:26px 0 0;font-size:18px;color:#16213a;border-top:1px dashed #c9d1e3;padding-top:14px}
+.mongkol-nosale-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.mongkol-nosale-chips span{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:999px;padding:4px 10px;font-size:14px}
+.mongkol-nosale-chips b{margin-left:4px}
