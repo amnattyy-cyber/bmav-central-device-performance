@@ -4,7 +4,9 @@ import argparse, json, re, datetime, pandas as pd
 ap = argparse.ArgumentParser(); ap.add_argument('xlsx'); ap.add_argument('--area', default='BMA V - Central'); a = ap.parse_args()
 x = pd.ExcelFile(a.xlsx)
 sheet = next(s for s in x.sheet_names if s.lower().startswith('lucky') and 'transaction' not in s.lower())
-d = pd.read_excel(x, sheet, dtype={'emp_id8': str, 'shop_code': str})
+raw = pd.read_excel(x, sheet, header=None, nrows=10)
+hdr = next(i for i in range(len(raw)) if 'emp_id8' in [str(v).strip() for v in raw.iloc[i]])  # บางไฟล์มีแถว subtotal อยู่บนหัวตาราง
+d = pd.read_excel(x, sheet, header=hdr, dtype={'emp_id8': str, 'shop_code': str})
 d.columns = [str(c).replace('\n', ' ').strip() for c in d.columns]
 days = [c for c in d.columns if re.fullmatch(r'D\d{1,2}', c)]
 filled = [c for c in days if d[c].notna().any()]
