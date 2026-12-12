@@ -221,12 +221,13 @@
         <div class="pi-field"><span>Shop</span><details class="pi-ms" id="en-ms-shop"><summary data-draw="en-msl" data-name="eShops" data-source="entry_people">—</summary><div class="pi-ms-panel" data-draw="en-ms" data-name="eShops" data-source="entry_people"></div></details></div>
         <div class="pi-field"><span>Function (Type Indy)</span><details class="pi-ms" id="en-ms-pos"><summary data-draw="en-msl" data-name="ePos" data-source="entry_people">—</summary><div class="pi-ms-panel" data-draw="en-ms" data-name="ePos" data-source="entry_people"></div></details></div>
       </div>
-      <p class="pi-note">Function กรองทุกส่วนที่นับรายคน · Shop กรองส่วนเจาะลึกและชี้เป้าของ Area ที่เลือก · ตารางรายรุ่น/แบรนด์และการ์ดยอดรวมด้านบนนับทุกร้านเสมอ</p>
+      <p class="pi-note">ข้อมูล Area, Shop และรายคนตัดยอด 9 ธ.ค. 2026 · Function กรองส่วนที่นับรายคน · Shop กรองเฉพาะ Area ที่เลือก</p>
     </div>
 
     <section class="pi-sec" id="en-overview">
       <div class="pi-sh"><span class="pi-num">1</span><div><h2>ภาพรวม 15 Area</h2><p class="pi-note">ยอดขายทุกร้านเทียบเป้ารวมของแคมเปญ · %ACH = ACTUAL-RR ÷ เป้า · RR = คาดการณ์สิ้นเดือนจากยอด MTD</p></div></div>
       <div class="pi-cards" data-draw="en-cards" data-source="en_total"></div>
+      <p class="pi-note">KPI ต่อคนจากข้อมูลตัดยอด 9 ธ.ค. 2026</p>
       <div class="en-people" data-draw="en-people-cards" data-source="en_area"></div>
     </section>
 
@@ -239,7 +240,7 @@
     </section>
 
     <section class="pi-sec" id="en-areas">
-      <div class="pi-sh"><span class="pi-num">3</span><div><h2>By Area · KPI ต่อคน</h2><p class="pi-note">KPI ของ Area = จำนวนคน × KPI ต่อคน · % คนตาม pace = คนที่ RR ถึง KPI · คลิกชื่อ Area เพื่อเจาะลึกด้านล่าง</p></div></div>
+      <div class="pi-sh"><span class="pi-num">3</span><div><h2>By Area · KPI ต่อคน</h2><p class="pi-note">ตัดยอด 9 ธ.ค. 2026 · KPI ของ Area = จำนวนคน × KPI ต่อคน · % คนตาม pace = คนที่ RR ถึง KPI · คลิกชื่อ Area เพื่อเจาะลึก</p></div></div>
       <div class="pi-panel"><div class="pi-tbox"><table class="pi-tbl en-tbl" data-draw="en-area-tbl" data-source="en_area" data-row-key="key"></table></div></div>
       <div class="pi-panel">
         <h3>Area × รุ่น · ยอดขาย MTD (เครื่อง)</h3>
@@ -249,7 +250,7 @@
     </section>
 
     <section class="pi-sec" id="en-drill">
-      <div class="pi-sh"><span class="pi-num">4</span><div><h2 data-draw="en-drill-title" data-source="entry_people">—</h2><p class="pi-note">รายร้านและรายคนของ Area ที่เลือก · คลิกหัวคอลัมน์เพื่อเรียง</p></div></div>
+      <div class="pi-sh"><span class="pi-num">4</span><div><h2 data-draw="en-drill-title" data-source="entry_people">—</h2><p class="pi-note">รายร้านและรายคนของ Area ที่เลือก ตัดยอด 9 ธ.ค. 2026 · คลิกหัวคอลัมน์เพื่อเรียง</p></div></div>
       <div class="pi-panel"><h3>รายร้าน</h3><div class="pi-tbox"><table class="pi-tbl en-tbl" data-draw="en-shop-tbl" data-source="en_shop" data-row-key="key"></table></div></div>
       <div class="pi-panel">
         <div class="pi-row"><h3>รายคน</h3><input id="en-q" class="pi-search en-search" type="search" placeholder="ค้นหาชื่อ / ร้าน" aria-label="ค้นหาชื่อหรือร้าน"></div>
@@ -259,7 +260,7 @@
     </section>
 
     <section class="pi-sec" id="en-insights">
-      <div class="pi-sh"><span class="pi-num">5</span><div><h2>ประเด็นที่น่าสนใจ · บทวิเคราะห์ · ชี้เป้า</h2><p class="pi-note">สร้างอัตโนมัติจากข้อมูลล่าสุด · เน้น Area ที่เลือกเจาะลึก</p></div></div>
+      <div class="pi-sh"><span class="pi-num">5</span><div><h2>ประเด็นที่น่าสนใจ · บทวิเคราะห์ · ชี้เป้า</h2><p class="pi-note">บทวิเคราะห์ยอดรวมแคมเปญตัดยอด 11 ธ.ค. 2026 · บทวิเคราะห์ Area ร้าน และรายคนตัดยอด 9 ธ.ค. 2026</p></div></div>
       <div class="pi-panel pi-ins">
         <div class="pi-ins-col">
           <h3>ภาพรวม 15 Area</h3>
@@ -274,7 +275,7 @@
       </div>
     </section>
 
-    <p class="pi-foot">Source: ยอดขาย Device รายรุ่นจาก Self_Refresh_All_Product_Rawdata (SUB_MODEL) จับคู่รหัสพนักงานกับ 12_Retail_WW_Individual_Target_of_Dec_26 (เฉพาะคนที่มีเป้า Device) · เป้ารายรุ่นและ KPI ต่อคนจากโปสเตอร์ Sales Mission ธ.ค. 2569 · HONOR PLAY 20A จับคู่จากชื่อรุ่นที่ขึ้นต้นด้วย HONOR PLAY 20A</p>
+    <p class="pi-foot">ยอดรวมรายรุ่นจาก PDT_Device_Model วันที่ 11 ธ.ค. 2026 ตามรุ่นและความจุใน Sales Mission ธ.ค. 2569 · เป้ารายรุ่นและ KPI ต่อคนจาก Sales Mission</p>
   </div>
 </div>
 </div>
