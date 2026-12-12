@@ -11,7 +11,7 @@ import { loadShopData, OVERVIEW_PRODUCTS as PRODUCTS, type OverviewProduct, type
 
 type Person = { name: string; shop: string; position: string; v: Record<OverviewProduct, number[]> };
 const fallback = shopJson as unknown as ShopData;
-const indy = indyJson as unknown as Record<string, { asOf: string; people: Person[] }>;
+const indy = indyJson as unknown as Record<string, { asOf: string; asOfByProduct?: Partial<Record<OverviewProduct, string>>; people: Person[] }>;
 
 const LABEL: Record<OverviewProduct, string> = { POST: "Postpay", TOL: "TOL", DEVICE: "Device", GIA: "GIA", PRE: "Prepay", TVS: "TVS" };
 const COLOR: Record<OverviewProduct, string> = { POST: "#f59e0b", TOL: "#00a8e8", DEVICE: "#2563eb", GIA: "#8e44ad", PRE: "#e11d48", TVS: "#0f9d7a" };
@@ -182,6 +182,15 @@ export default function OverviewAll() {
   const asOfDay = Number(month.asOf.slice(-2));
   const daysLeft = Math.max(0, month.days - asOfDay);
   const people = indy[monthKey];
+  const indyDates = Object.entries(people?.asOfByProduct ?? {});
+  const indyDatesByDay = new Map<string, string[]>();
+  for (const [product, asOf] of indyDates) {
+    if (asOf) indyDatesByDay.set(asOf, [...(indyDatesByDay.get(asOf) ?? []), LABEL[product as OverviewProduct]]);
+  }
+  const indyCutoff = indyDatesByDay.size > 1
+    ? [...indyDatesByDay].sort(([left], [right]) => left.localeCompare(right))
+      .map(([asOf, labels]) => `${labels.join(", ")} ถึง ${dateText(asOf)}`).join(" · ")
+    : people ? `ข้อมูลรายคนถึง ${dateText(people.asOf)}` : "";
   const weeks = WOW_WEEKS.filter((w) => w.end >= `${monthKey}-01` && w.start <= month.asOf);
   // ค่าเริ่มต้น = สัปดาห์ล่าสุดที่ข้อมูลครบ 7 วัน
   const week = weeks.find((w) => w.id === weekId) ?? [...weeks].reverse().find((w) => w.end <= month.asOf) ?? weeks[weeks.length - 1];
@@ -266,7 +275,7 @@ export default function OverviewAll() {
       {view !== "indy" && week && <label>Week<select value={week.id} onChange={(e) => setWeekId(e.target.value)}>
         {weeks.map((w) => <option key={w.id} value={w.id}>{w.label} • {formatWowRange(w.start, w.end)}{w.end > month.asOf ? " (ยังไม่ครบ)" : ""}</option>)}</select></label>}
       <small className="ov-asof">{view === "indy"
-        ? (people ? `ข้อมูลรายคนถึง ${dateText(people.asOf)} • PDT By Indy` : "")
+        ? (people ? `${indyCutoff} • PDT By Indy` : "")
         : `ข้อมูลถึง ${dateText(month.asOf)} • ${live ? "Google Sheet Live" : "ข้อมูลสำรอง"}`}</small>
     </section>
 
