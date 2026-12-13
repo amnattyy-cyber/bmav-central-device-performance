@@ -566,9 +566,21 @@
             "qty": 1
           },
           {
+            "key": "91532aba2d",
+            "name": "วิริทธิ คงเดชศักดา",
+            "shop": "80101186",
+            "qty": 1
+          },
+          {
             "key": "dedcd50d85",
             "name": "สรยุทธ อิทธิรัตนโชติ",
             "shop": "80101068",
+            "qty": 1
+          },
+          {
+            "key": "34ef2ffe19",
+            "name": "Anusorn Thongdee",
+            "shop": "80100836",
             "qty": 1
           },
           {
@@ -584,6 +596,24 @@
             "qty": 1
           },
           {
+            "key": "5e0d087cb9",
+            "name": "Nutchapol Chareonwiwatsakul",
+            "shop": "80100622",
+            "qty": 1
+          },
+          {
+            "key": "9df398d863",
+            "name": "Peereewich Lateh",
+            "shop": "80101269",
+            "qty": 1
+          },
+          {
+            "key": "a84430a4b0",
+            "name": "Tanachod Panjapornroongrod",
+            "shop": "80100836",
+            "qty": 1
+          },
+          {
             "key": "a70fee6208",
             "name": "Thanyaratn Nilpachr",
             "shop": "80101349",
@@ -596,6 +626,18 @@
             "name": "สุพัตรา วงศ์สุวรรณ",
             "shop": "80100623",
             "qty": 2
+          },
+          {
+            "key": "53c4f1e479",
+            "name": "ธรรมธร ภราดร",
+            "shop": "80100623",
+            "qty": 1
+          },
+          {
+            "key": "e2e4da7e7e",
+            "name": "พีรวิชญ์ ลาแตะ",
+            "shop": "80101269",
+            "qty": 1
           },
           {
             "key": "1b1c8cb99b",
@@ -617,8 +659,8 @@
           }
         ]
       },
-      "lastBill": "2026-12-13 16:53:45",
-      "updated": "2026-12-13 17:06"
+      "lastBill": "2026-12-13 19:12:16",
+      "updated": "2026-12-13 19:50"
     }
   },
   "meta": {
@@ -628,7 +670,7 @@
     "min": 2,
     "amt": 100,
     "title": "Gameplan 10–13 ธ.ค. · ขาย ≥2 เครื่อง/วัน รับ Voucher 100",
-    "updated": "2026-12-13 17:06"
+    "updated": "2026-12-13 19:50"
   },
   "shops": {
     "80100478": "Terminal 21",
