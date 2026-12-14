@@ -3,7 +3,7 @@
     "product": "GIA",
     "asOf": "2026-12-11",
     "area": "Regional Management BMA V - Central",
-    "source": "PDT By Indy • sum.csv • 12_Retail_WW_Individual_Target_of_Dec_26_20261204_V.2.xlsx"
+    "source": "PDT By Indy • PDT_Sales_Summary_20261214_0026.csv • 12 Retail WW Individual Target of Dec 26_20261210 V.3.xlsx"
   },
   "people": [
     {
@@ -15,7 +15,7 @@
       "target": 10000.0,
       "actual": 31970.0,
       "actualRunrate": 89597.33,
-      "runrateAchievement": 8.95973326694035,
+      "runrateAchievement": 8.959733267,
       "tenure": "6ปี 10เดือน  10วัน"
     },
     {
@@ -27,7 +27,7 @@
       "target": 10000.0,
       "actual": 18910.0,
       "actualRunrate": 52996.11,
-      "runrateAchievement": 5.29961076252243,
+      "runrateAchievement": 5.299610763,
       "tenure": "11ปี 4เดือน  10วัน"
     },
     {
@@ -39,7 +39,7 @@
       "target": 10000.0,
       "actual": 15559.0,
       "actualRunrate": 43604.78,
-      "runrateAchievement": 4.3604782577518,
+      "runrateAchievement": 4.360478258,
       "tenure": "10ปี 9เดือน  10วัน"
     },
     {
@@ -51,7 +51,7 @@
       "target": 8000.0,
       "actual": 11979.0,
       "actualRunrate": 33637.93,
-      "runrateAchievement": 4.2047410300854,
+      "runrateAchievement": 4.20474103,
       "tenure": "6ปี 3เดือน  10วัน"
     },
     {
@@ -63,7 +63,7 @@
       "target": 10000.0,
       "actual": 12340.0,
       "actualRunrate": 34583.39,
-      "runrateAchievement": 3.45833933418968,
+      "runrateAchievement": 3.458339334,
       "tenure": "4ปี 7เดือน  10วัน"
     },
     {
@@ -75,7 +75,7 @@
       "target": 10000.0,
       "actual": 12180.0,
       "actualRunrate": 34134.99,
-      "runrateAchievement": 3.41349862969451,
+      "runrateAchievement": 3.41349863,
       "tenure": "5ปี 11เดือน  10วัน"
     },
     {
@@ -87,7 +87,7 @@
       "target": 8000.0,
       "actual": 7426.0,
       "actualRunrate": 20852.76,
-      "runrateAchievement": 2.606595449487775,
+      "runrateAchievement": 2.60659545,
       "tenure": "4ปี 4เดือน  3วัน"
     },
     {
@@ -99,7 +99,7 @@
       "target": 10000.0,
       "actual": 7990.0,
       "actualRunrate": 22392.33,
-      "runrateAchievement": 2.2392326807273597,
+      "runrateAchievement": 2.239232681,
       "tenure": "9ปี 5เดือน  2วัน"
     },
     {
@@ -111,7 +111,7 @@
       "target": 200000.0,
       "actual": 120874.0,
       "actualRunrate": 338754.71,
-      "runrateAchievement": 1.693773535983965,
+      "runrateAchievement": 1.693773536,
       "tenure": "15ปี 0เดือน  10วัน"
     },
     {
@@ -123,7 +123,7 @@
       "target": 10000.0,
       "actual": 4999.0,
       "actualRunrate": 14009.92,
-      "runrateAchievement": 1.40099176107084,
+      "runrateAchievement": 1.400991761,
       "tenure": "5ปี 1เดือน  10วัน"
     },
     {
@@ -135,7 +135,7 @@
       "target": 55000.0,
       "actual": 25606.0,
       "actualRunrate": 71903.56,
-      "runrateAchievement": 1.3073375232883782,
+      "runrateAchievement": 1.3073375232727271,
       "tenure": "17ปี 0เดือน  10วัน"
     },
     {
@@ -147,7 +147,7 @@
       "target": 200000.0,
       "actual": 91397.0,
       "actualRunrate": 256144.12,
-      "runrateAchievement": 1.280720583982715,
+      "runrateAchievement": 1.280720584,
       "tenure": "7ปี 8เดือน  25วัน"
     },
     {
@@ -159,7 +159,7 @@
       "target": 150000.0,
       "actual": 65642.0,
       "actualRunrate": 184327.65,
-      "runrateAchievement": 1.2288509812031734,
+      "runrateAchievement": 1.2288509813333335,
       "tenure": "6ปี 3เดือน  5วัน"
     },
     {
@@ -171,7 +171,7 @@
       "target": 200000.0,
       "actual": 84893.0,
       "actualRunrate": 237916.37,
-      "runrateAchievement": 1.18958185209629,
+      "runrateAchievement": 1.189581852,
       "tenure": "10ปี 8เดือน  10วัน"
     },
     {
@@ -183,7 +183,7 @@
       "target": 300000.0,
       "actual": 120640.0,
       "actualRunrate": 338098.91,
-      "runrateAchievement": 1.1269963729785066,
+      "runrateAchievement": 1.126996373,
       "tenure": "4ปี 11เดือน  10วัน"
     },
     {
@@ -195,7 +195,7 @@
       "target": 200000.0,
       "actual": 76492.0,
       "actualRunrate": 214372.2,
-      "runrateAchievement": 1.071860990076325,
+      "runrateAchievement": 1.07186099,
       "tenure": "4ปี 11เดือน  10วัน"
     },
     {
@@ -207,7 +207,7 @@
       "target": 10000.0,
       "actual": 3790.0,
       "actualRunrate": 10621.64,
-      "runrateAchievement": 1.06216418772924,
+      "runrateAchievement": 1.062164188,
       "tenure": "11ปี 8เดือน  28วัน"
     },
     {
@@ -219,7 +219,7 @@
       "target": 10000.0,
       "actual": 3720.0,
       "actualRunrate": 10425.46,
-      "runrateAchievement": 1.04254637951261,
+      "runrateAchievement": 1.0425463799999999,
       "tenure": "5ปี 0เดือน  10วัน"
     },
     {
@@ -231,7 +231,7 @@
       "target": 200000.0,
       "actual": 71733.0,
       "actualRunrate": 201034.89,
-      "runrateAchievement": 1.00517445485992,
+      "runrateAchievement": 1.005174455,
       "tenure": "10ปี 11เดือน  10วัน"
     },
     {
@@ -243,7 +243,7 @@
       "target": 300000.0,
       "actual": 106700.0,
       "actualRunrate": 299031.45,
-      "runrateAchievement": 0.9967714936737934,
+      "runrateAchievement": 0.9967714936666666,
       "tenure": "11ปี 6เดือน  29วัน"
     },
     {
@@ -255,7 +255,7 @@
       "target": 10000.0,
       "actual": 3500.0,
       "actualRunrate": 9808.9,
-      "runrateAchievement": 0.980890410831756,
+      "runrateAchievement": 0.9808904108000001,
       "tenure": "6ปี 1เดือน  10วัน"
     },
     {
@@ -267,7 +267,7 @@
       "target": 200000.0,
       "actual": 68129.0,
       "actualRunrate": 190934.52,
-      "runrateAchievement": 0.95467261142224,
+      "runrateAchievement": 0.9546726115,
       "tenure": "5ปี 0เดือน  10วัน"
     },
     {
@@ -279,7 +279,7 @@
       "target": 10000.0,
       "actual": 3330.0,
       "actualRunrate": 9332.47,
-      "runrateAchievement": 0.9332471623056421,
+      "runrateAchievement": 0.9332471622999999,
       "tenure": "3ปี 5เดือน  10วัน"
     },
     {
@@ -291,7 +291,7 @@
       "target": 10000.0,
       "actual": 3270.0,
       "actualRunrate": 9164.32,
-      "runrateAchievement": 0.9164318981199551,
+      "runrateAchievement": 0.9164318981,
       "tenure": "5ปี 6เดือน  11วัน"
     },
     {
@@ -303,7 +303,7 @@
       "target": 10000.0,
       "actual": 3160.0,
       "actualRunrate": 8856.04,
-      "runrateAchievement": 0.885603913779528,
+      "runrateAchievement": 0.8856039138,
       "tenure": "11ปี 4เดือน  10วัน"
     },
     {
@@ -315,7 +315,7 @@
       "target": 15000.0,
       "actual": 4524.0,
       "actualRunrate": 12703.73,
-      "runrateAchievement": 0.8469153650045933,
+      "runrateAchievement": 0.8469153653333333,
       "tenure": "2ปี 3เดือน  10วัน"
     },
     {
@@ -327,7 +327,7 @@
       "target": 200000.0,
       "actual": 59034.0,
       "actualRunrate": 165445.38,
-      "runrateAchievement": 0.8272269216148851,
+      "runrateAchievement": 0.8272269215,
       "tenure": "11ปี 7เดือน  16วัน"
     },
     {
@@ -339,7 +339,7 @@
       "target": 10000.0,
       "actual": 2935.0,
       "actualRunrate": 8225.47,
-      "runrateAchievement": 0.822546673083201,
+      "runrateAchievement": 0.8225466731000001,
       "tenure": "7ปี 4เดือน  8วัน"
     },
     {
@@ -351,7 +351,7 @@
       "target": 75000.0,
       "actual": 21381.0,
       "actualRunrate": 59921.19,
-      "runrateAchievement": 0.7989492523426199,
+      "runrateAchievement": 0.7989492524,
       "tenure": "18ปี 2เดือน  25วัน"
     },
     {
@@ -363,7 +363,7 @@
       "target": 10000.0,
       "actual": 2850.0,
       "actualRunrate": 7987.25,
-      "runrateAchievement": 0.798725048820143,
+      "runrateAchievement": 0.7987250488,
       "tenure": "5ปี 7เดือน  10วัน"
     },
     {
@@ -375,7 +375,7 @@
       "target": 300000.0,
       "actual": 80419.0,
       "actualRunrate": 225377.79,
-      "runrateAchievement": 0.7512592947493234,
+      "runrateAchievement": 0.7512592946666666,
       "tenure": "14ปี 7เดือน  9วัน"
     },
     {
@@ -387,7 +387,7 @@
       "target": 200000.0,
       "actual": 50810.0,
       "actualRunrate": 142397.26,
-      "runrateAchievement": 0.71198631106231,
+      "runrateAchievement": 0.711986311,
       "tenure": "5ปี 0เดือน  10วัน"
     },
     {
@@ -399,7 +399,7 @@
       "target": 10000.0,
       "actual": 2380.0,
       "actualRunrate": 6670.05,
-      "runrateAchievement": 0.667005479365594,
+      "runrateAchievement": 0.6670054794,
       "tenure": "10ปี 5เดือน  21วัน"
     },
     {
@@ -411,7 +411,7 @@
       "target": 200000.0,
       "actual": 47474.0,
       "actualRunrate": 133047.98,
-      "runrateAchievement": 0.6652398766260951,
+      "runrateAchievement": 0.6652398764999999,
       "tenure": "11ปี 6เดือน  10วัน"
     },
     {
@@ -423,7 +423,7 @@
       "target": 10000.0,
       "actual": 2357.0,
       "actualRunrate": 6605.6,
-      "runrateAchievement": 0.6605596280944149,
+      "runrateAchievement": 0.6605596281,
       "tenure": "4ปี 10เดือน  22วัน"
     },
     {
@@ -435,7 +435,7 @@
       "target": 150000.0,
       "actual": 34259.0,
       "actualRunrate": 96201.84,
-      "runrateAchievement": 0.6413455678535006,
+      "runrateAchievement": 0.6413455678666666,
       "tenure": "13ปี 6เดือน  10วัน"
     },
     {
@@ -447,7 +447,7 @@
       "target": 300000.0,
       "actual": 67364.0,
       "actualRunrate": 188790.58,
-      "runrateAchievement": 0.62930192033591,
+      "runrateAchievement": 0.6293019203333333,
       "tenure": "11ปี 5เดือน  10วัน"
     },
     {
@@ -459,7 +459,7 @@
       "target": 200000.0,
       "actual": 44609.0,
       "actualRunrate": 125018.69,
-      "runrateAchievement": 0.62509343338277,
+      "runrateAchievement": 0.6250934335,
       "tenure": "10ปี 10เดือน  6วัน"
     },
     {
@@ -471,7 +471,7 @@
       "target": 10000.0,
       "actual": 2230.0,
       "actualRunrate": 6249.67,
-      "runrateAchievement": 0.624967318901376,
+      "runrateAchievement": 0.6249673189,
       "tenure": "8ปี 8เดือน  25วัน"
     },
     {
@@ -483,7 +483,7 @@
       "target": 200000.0,
       "actual": 42836.0,
       "actualRunrate": 120049.78,
-      "runrateAchievement": 0.6002488805484151,
+      "runrateAchievement": 0.6002488805,
       "tenure": "17ปี 9เดือน  29วัน"
     },
     {
@@ -495,7 +495,7 @@
       "target": 8000.0,
       "actual": 1710.0,
       "actualRunrate": 4801.81,
-      "runrateAchievement": 0.6002259922736463,
+      "runrateAchievement": 0.60022599225,
       "tenure": "13ปี 1เดือน  4วัน"
     },
     {
@@ -507,7 +507,7 @@
       "target": 300000.0,
       "actual": 62377.0,
       "actualRunrate": 174814.29,
-      "runrateAchievement": 0.5827142967281199,
+      "runrateAchievement": 0.5827142966666666,
       "tenure": "10ปี 5เดือน  24วัน"
     },
     {
@@ -519,7 +519,7 @@
       "target": 75000.0,
       "actual": 14846.0,
       "actualRunrate": 41606.57,
-      "runrateAchievement": 0.5547542491126947,
+      "runrateAchievement": 0.5547542490666666,
       "tenure": "0ปี 8เดือน  10วัน"
     },
     {
@@ -531,7 +531,7 @@
       "target": 75000.0,
       "actual": 14630.0,
       "actualRunrate": 41082.13,
-      "runrateAchievement": 0.5477617944304694,
+      "runrateAchievement": 0.5477617944,
       "tenure": "2ปี 9เดือน  10วัน"
     },
     {
@@ -543,7 +543,7 @@
       "target": 200000.0,
       "actual": 37009.0,
       "actualRunrate": 103719.35,
-      "runrateAchievement": 0.5185967602067499,
+      "runrateAchievement": 0.51859676,
       "tenure": "13ปี 3เดือน  9วัน"
     },
     {
@@ -555,7 +555,7 @@
       "target": 200000.0,
       "actual": 36283.0,
       "actualRunrate": 101684.71,
-      "runrateAchievement": 0.50842352537441,
+      "runrateAchievement": 0.5084235255,
       "tenure": "12ปี 9เดือน  1วัน"
     },
     {
@@ -567,7 +567,7 @@
       "target": 10000.0,
       "actual": 1785.0,
       "actualRunrate": 5002.54,
-      "runrateAchievement": 0.500254109524196,
+      "runrateAchievement": 0.5002541094999999,
       "tenure": "11ปี 10เดือน  16วัน"
     },
     {
@@ -579,7 +579,7 @@
       "target": 15000.0,
       "actual": 2655.0,
       "actualRunrate": 7455.44,
-      "runrateAchievement": 0.4970292427248446,
+      "runrateAchievement": 0.4970292427333333,
       "tenure": "1ปี 3เดือน  28วัน"
     },
     {
@@ -591,7 +591,7 @@
       "target": 56250.0,
       "actual": 9500.0,
       "actualRunrate": 26624.17,
-      "runrateAchievement": 0.4733185474489742,
+      "runrateAchievement": 0.4733185473777778,
       "tenure": "0ปี 0เดือน  28วัน"
     },
     {
@@ -603,7 +603,7 @@
       "target": 75000.0,
       "actual": 12614.0,
       "actualRunrate": 35351.29,
-      "runrateAchievement": 0.4713505387516853,
+      "runrateAchievement": 0.4713505388,
       "tenure": "11ปี 5เดือน  3วัน"
     },
     {
@@ -615,7 +615,7 @@
       "target": 8000.0,
       "actual": 1295.0,
       "actualRunrate": 3636.46,
-      "runrateAchievement": 0.45455711110782127,
+      "runrateAchievement": 0.454557111125,
       "tenure": "4ปี 0เดือน  25วัน"
     },
     {
@@ -627,7 +627,7 @@
       "target": 150000.0,
       "actual": 23767.0,
       "actualRunrate": 66739.51,
-      "runrateAchievement": 0.44493009460796135,
+      "runrateAchievement": 0.4449300946,
       "tenure": "6ปี 4เดือน  10วัน"
     },
     {
@@ -639,7 +639,7 @@
       "target": 10000.0,
       "actual": 1520.0,
       "actualRunrate": 4259.87,
-      "runrateAchievement": 0.425986692704077,
+      "runrateAchievement": 0.4259866927,
       "tenure": "10ปี 5เดือน  13วัน"
     },
     {
@@ -651,7 +651,7 @@
       "target": 75000.0,
       "actual": 11289.0,
       "actualRunrate": 31637.92,
-      "runrateAchievement": 0.42183892753827334,
+      "runrateAchievement": 0.42183892759999997,
       "tenure": "4ปี 1เดือน  10วัน"
     },
     {
@@ -663,7 +663,7 @@
       "target": 8000.0,
       "actual": 1200.0,
       "actualRunrate": 3369.69,
-      "runrateAchievement": 0.42121122264817373,
+      "runrateAchievement": 0.421211222625,
       "tenure": "11ปี 11เดือน  12วัน"
     },
     {
@@ -675,7 +675,7 @@
       "target": 10000.0,
       "actual": 1480.0,
       "actualRunrate": 4147.77,
-      "runrateAchievement": 0.41477651658028497,
+      "runrateAchievement": 0.41477651660000003,
       "tenure": "10ปี 8เดือน  5วัน"
     },
     {
@@ -687,7 +687,7 @@
       "target": 150000.0,
       "actual": 21835.0,
       "actualRunrate": 61314.31,
-      "runrateAchievement": 0.408762090956572,
+      "runrateAchievement": 0.4087620909333333,
       "tenure": "12ปี 2เดือน  10วัน"
     },
     {
@@ -699,7 +699,7 @@
       "target": 10000.0,
       "actual": 1440.0,
       "actualRunrate": 4035.66,
-      "runrateAchievement": 0.403566340456494,
+      "runrateAchievement": 0.40356634049999995,
       "tenure": "10ปี 8เดือน  0วัน"
     },
     {
@@ -711,7 +711,7 @@
       "target": 300000.0,
       "actual": 41829.0,
       "actualRunrate": 117227.61,
-      "runrateAchievement": 0.3907587142350633,
+      "runrateAchievement": 0.3907587143333333,
       "tenure": "6ปี 3เดือน  26วัน"
     },
     {
@@ -723,7 +723,7 @@
       "target": 10000.0,
       "actual": 1390.0,
       "actualRunrate": 3895.54,
-      "runrateAchievement": 0.389553620301755,
+      "runrateAchievement": 0.3895536203,
       "tenure": "2ปี 10เดือน  10วัน"
     },
     {
@@ -735,7 +735,7 @@
       "target": 10000.0,
       "actual": 1380.0,
       "actualRunrate": 3867.51,
-      "runrateAchievement": 0.386751076270806,
+      "runrateAchievement": 0.3867510763,
       "tenure": "9ปี 10เดือน  27วัน"
     },
     {
@@ -747,7 +747,7 @@
       "target": 10000.0,
       "actual": 1340.0,
       "actualRunrate": 3755.41,
-      "runrateAchievement": 0.375540900147015,
+      "runrateAchievement": 0.3755409001,
       "tenure": "14ปี 4เดือน  18วัน"
     },
     {
@@ -759,7 +759,7 @@
       "target": 200000.0,
       "actual": 26681.0,
       "actualRunrate": 74774.68,
-      "runrateAchievement": 0.373873386448601,
+      "runrateAchievement": 0.37387338645,
       "tenure": "12ปี 6เดือน  10วัน"
     },
     {
@@ -771,7 +771,7 @@
       "target": 200000.0,
       "actual": 25493.0,
       "actualRunrate": 71445.25,
-      "runrateAchievement": 0.3572262749047705,
+      "runrateAchievement": 0.3572262749,
       "tenure": "10ปี 7เดือน  0วัน"
     },
     {
@@ -783,7 +783,7 @@
       "target": 10000.0,
       "actual": 1260.0,
       "actualRunrate": 3531.21,
-      "runrateAchievement": 0.353120547899432,
+      "runrateAchievement": 0.3531205479,
       "tenure": "5ปี 11เดือน  10วัน"
     },
     {
@@ -795,7 +795,7 @@
       "target": 75000.0,
       "actual": 9309.0,
       "actualRunrate": 26088.88,
-      "runrateAchievement": 0.34785176512125066,
+      "runrateAchievement": 0.34785176506666665,
       "tenure": "11ปี 11เดือน  12วัน"
     },
     {
@@ -807,7 +807,7 @@
       "target": 75000.0,
       "actual": 8931.0,
       "actualRunrate": 25029.52,
-      "runrateAchievement": 0.3337269432052733,
+      "runrateAchievement": 0.3337269432,
       "tenure": "5ปี 5เดือน  12วัน"
     },
     {
@@ -819,7 +819,7 @@
       "target": 300000.0,
       "actual": 33822.0,
       "actualRunrate": 94787.64,
-      "runrateAchievement": 0.3159588140490637,
+      "runrateAchievement": 0.3159588140333333,
       "tenure": "14ปี 1เดือน  15วัน"
     },
     {
@@ -831,7 +831,7 @@
       "target": 10000.0,
       "actual": 1123.0,
       "actualRunrate": 3147.26,
-      "runrateAchievement": 0.314725694675446,
+      "runrateAchievement": 0.3147256947,
       "tenure": "2ปี 9เดือน  10วัน"
     },
     {
@@ -843,7 +843,7 @@
       "target": 75000.0,
       "actual": 8284.0,
       "actualRunrate": 23216.27,
-      "runrateAchievement": 0.3095503300316293,
+      "runrateAchievement": 0.30955033,
       "tenure": "0ปี 9เดือน  27วัน"
     },
     {
@@ -855,7 +855,7 @@
       "target": 75000.0,
       "actual": 8239.0,
       "actualRunrate": 23135.73,
-      "runrateAchievement": 0.3084763789687387,
+      "runrateAchievement": 0.30847637893333335,
       "tenure": "4ปี 3เดือน  24วัน"
     },
     {
@@ -867,7 +867,7 @@
       "target": 55000.0,
       "actual": 5683.0,
       "actualRunrate": 15958.29,
-      "runrateAchievement": 0.29015071252237273,
+      "runrateAchievement": 0.29015071254545455,
       "tenure": "0ปี 5เดือน  5วัน"
     },
     {
@@ -879,7 +879,7 @@
       "target": 55000.0,
       "actual": 5545.0,
       "actualRunrate": 15570.77,
-      "runrateAchievement": 0.28310499752534724,
+      "runrateAchievement": 0.2831049974545454,
       "tenure": "0ปี 6เดือน  10วัน"
     },
     {
@@ -891,7 +891,7 @@
       "target": 15000.0,
       "actual": 1480.0,
       "actualRunrate": 4155.95,
-      "runrateAchievement": 0.27706338200857666,
+      "runrateAchievement": 0.27706338199999997,
       "tenure": "4ปี 2เดือน  28วัน"
     },
     {
@@ -903,7 +903,7 @@
       "target": 15000.0,
       "actual": 1445.0,
       "actualRunrate": 4060.67,
-      "runrateAchievement": 0.270711183900862,
+      "runrateAchievement": 0.2707111839333333,
       "tenure": "0ปี 5เดือน  10วัน"
     },
     {
@@ -915,7 +915,7 @@
       "target": 10000.0,
       "actual": 930.0,
       "actualRunrate": 2606.37,
-      "runrateAchievement": 0.260636594878152,
+      "runrateAchievement": 0.2606365949,
       "tenure": "9ปี 8เดือน  25วัน"
     },
     {
@@ -927,7 +927,7 @@
       "target": 10000.0,
       "actual": 920.0,
       "actualRunrate": 2578.34,
-      "runrateAchievement": 0.25783405084720395,
+      "runrateAchievement": 0.25783405080000005,
       "tenure": "11ปี 10เดือน  16วัน"
     },
     {
@@ -939,7 +939,7 @@
       "target": 75000.0,
       "actual": 6245.0,
       "actualRunrate": 17501.89,
-      "runrateAchievement": 0.23335849964359334,
+      "runrateAchievement": 0.23335849960000002,
       "tenure": "0ปี 5เดือน  28วัน"
     },
     {
@@ -951,7 +951,7 @@
       "target": 75000.0,
       "actual": 5965.0,
       "actualRunrate": 16717.18,
-      "runrateAchievement": 0.22289566859472135,
+      "runrateAchievement": 0.2228956685333333,
       "tenure": "0ปี 9เดือน  10วัน"
     },
     {
@@ -963,7 +963,7 @@
       "target": 200000.0,
       "actual": 15452.0,
       "actualRunrate": 43304.91,
-      "runrateAchievement": 0.2165245518310325,
+      "runrateAchievement": 0.21652455185,
       "tenure": "11ปี 6เดือน  10วัน"
     },
     {
@@ -975,7 +975,7 @@
       "target": 200000.0,
       "actual": 14527.0,
       "actualRunrate": 40712.56,
-      "runrateAchievement": 0.2035627856878985,
+      "runrateAchievement": 0.2035627857,
       "tenure": "13ปี 6เดือน  1วัน"
     },
     {
@@ -987,7 +987,7 @@
       "target": 300000.0,
       "actual": 19845.0,
       "actualRunrate": 55616.49,
-      "runrateAchievement": 0.185388287647202,
+      "runrateAchievement": 0.18538828763333334,
       "tenure": "7ปี 8เดือน  25วัน"
     },
     {
@@ -999,7 +999,7 @@
       "target": 75000.0,
       "actual": 4859.0,
       "actualRunrate": 13617.56,
-      "runrateAchievement": 0.181567485951676,
+      "runrateAchievement": 0.181567486,
       "tenure": "6ปี 9เดือน  26วัน"
     },
     {
@@ -1011,7 +1011,7 @@
       "target": 75000.0,
       "actual": 4790.0,
       "actualRunrate": 13424.19,
-      "runrateAchievement": 0.17898914544320402,
+      "runrateAchievement": 0.17898914546666667,
       "tenure": "1ปี 10เดือน  7วัน"
     },
     {
@@ -1023,7 +1023,7 @@
       "target": 75000.0,
       "actual": 4045.0,
       "actualRunrate": 11336.29,
-      "runrateAchievement": 0.151150541402456,
+      "runrateAchievement": 0.15115054146666668,
       "tenure": "0ปี 6เดือน  0วัน"
     },
     {
@@ -1035,7 +1035,7 @@
       "target": 75000.0,
       "actual": 3912.0,
       "actualRunrate": 10963.55,
-      "runrateAchievement": 0.14618069665424133,
+      "runrateAchievement": 0.14618069666666667,
       "tenure": "0ปี 5เดือน  10วัน"
     },
     {
@@ -1047,7 +1047,7 @@
       "target": 15000.0,
       "actual": 724.0,
       "actualRunrate": 2034.55,
-      "runrateAchievement": 0.13563660702022468,
+      "runrateAchievement": 0.135636607,
       "tenure": "5ปี 0เดือน  10วัน"
     },
     {
@@ -1059,7 +1059,7 @@
       "target": 15000.0,
       "actual": 680.0,
       "actualRunrate": 1909.49,
-      "runrateAchievement": 0.12729939173367,
+      "runrateAchievement": 0.12729939173333335,
       "tenure": "0ปี 2เดือน  10วัน"
     },
     {
@@ -1071,7 +1071,7 @@
       "target": 55000.0,
       "actual": 2329.0,
       "actualRunrate": 6540.01,
-      "runrateAchievement": 0.11890920455122382,
+      "runrateAchievement": 0.11890920454545455,
       "tenure": "0ปี 7เดือน  10วัน"
     },
     {
@@ -1083,7 +1083,7 @@
       "target": 55000.0,
       "actual": 2150.0,
       "actualRunrate": 6037.36,
-      "runrateAchievement": 0.1097701974174029,
+      "runrateAchievement": 0.10977019741818182,
       "tenure": "0ปี 2เดือน  10วัน"
     },
     {
@@ -1095,7 +1095,7 @@
       "target": 75000.0,
       "actual": 2788.0,
       "actualRunrate": 7813.49,
-      "runrateAchievement": 0.10417990344376907,
+      "runrateAchievement": 0.10417990344,
       "tenure": "1ปี 7เดือน  25วัน"
     },
     {
@@ -1107,7 +1107,7 @@
       "target": 55000.0,
       "actual": 1770.0,
       "actualRunrate": 4970.29,
-      "runrateAchievement": 0.09036895322269908,
+      "runrateAchievement": 0.09036895321818182,
       "tenure": "1ปี 5เดือน  6วัน"
     },
     {
@@ -1119,7 +1119,7 @@
       "target": 15000.0,
       "actual": 470.0,
       "actualRunrate": 1319.8,
-      "runrateAchievement": 0.08798634428650733,
+      "runrateAchievement": 0.08798634426666667,
       "tenure": "11ปี 8เดือน  5วัน"
     },
     {
@@ -1131,7 +1131,7 @@
       "target": 300000.0,
       "actual": 9383.0,
       "actualRunrate": 26296.27,
-      "runrateAchievement": 0.087654235474613,
+      "runrateAchievement": 0.08765423546666666,
       "tenure": "10ปี 5เดือน  24วัน"
     },
     {
@@ -1143,7 +1143,7 @@
       "target": 55000.0,
       "actual": 1472.0,
       "actualRunrate": 4133.49,
-      "runrateAchievement": 0.07515429330158926,
+      "runrateAchievement": 0.0751542933090909,
       "tenure": "0ปี 2เดือน  29วัน"
     },
     {
@@ -1155,7 +1155,7 @@
       "target": 75000.0,
       "actual": 1985.0,
       "actualRunrate": 5563.05,
-      "runrateAchievement": 0.07417399868575374,
+      "runrateAchievement": 0.07417399868,
       "tenure": "2ปี 5เดือน  6วัน"
     },
     {
@@ -1167,7 +1167,7 @@
       "target": 75000.0,
       "actual": 1925.0,
       "actualRunrate": 5394.9,
-      "runrateAchievement": 0.07193196346099547,
+      "runrateAchievement": 0.07193196346666667,
       "tenure": "0ปี 6เดือน  26วัน"
     },
     {
@@ -1179,7 +1179,7 @@
       "target": 75000.0,
       "actual": 1755.0,
       "actualRunrate": 4918.46,
-      "runrateAchievement": 0.06557953032418026,
+      "runrateAchievement": 0.06557953032,
       "tenure": "1ปี 0เดือน  1วัน"
     },
     {
@@ -1191,7 +1191,7 @@
       "target": 15000.0,
       "actual": 295.0,
       "actualRunrate": 828.38,
-      "runrateAchievement": 0.055225471413871664,
+      "runrateAchievement": 0.05522547141333334,
       "tenure": "1ปี 8เดือน  10วัน"
     },
     {
@@ -1203,7 +1203,7 @@
       "target": 15000.0,
       "actual": 290.0,
       "actualRunrate": 814.94,
-      "runrateAchievement": 0.0543295801600346,
+      "runrateAchievement": 0.05432958016,
       "tenure": "0ปี 3เดือน  10วัน"
     },
     {
@@ -1215,7 +1215,7 @@
       "target": 75000.0,
       "actual": 1370.0,
       "actualRunrate": 3839.49,
-      "runrateAchievement": 0.0511931376319812,
+      "runrateAchievement": 0.05119313762666667,
       "tenure": "0ปี 11เดือน  8วัน"
     },
     {
@@ -1227,7 +1227,7 @@
       "target": 56250.0,
       "actual": 990.0,
       "actualRunrate": 2774.52,
-      "runrateAchievement": 0.04932477494468267,
+      "runrateAchievement": 0.04932477495111111,
       "tenure": "0ปี 1เดือน  9วัน"
     },
     {
@@ -1239,7 +1239,7 @@
       "target": 75000.0,
       "actual": 1280.0,
       "actualRunrate": 3594.34,
-      "runrateAchievement": 0.047924476887970004,
+      "runrateAchievement": 0.04792447689333333,
       "tenure": "10ปี 0เดือน  24วัน"
     },
     {
@@ -1251,7 +1251,7 @@
       "target": 75000.0,
       "actual": 1280.0,
       "actualRunrate": 3587.26,
-      "runrateAchievement": 0.047830084794843734,
+      "runrateAchievement": 0.0478300848,
       "tenure": "1ปี 2เดือน  9วัน"
     },
     {
@@ -1263,7 +1263,7 @@
       "target": 75000.0,
       "actual": 1190.0,
       "actualRunrate": 3335.03,
-      "runrateAchievement": 0.044467031957706266,
+      "runrateAchievement": 0.04446703196,
       "tenure": "2ปี 1เดือน  29วัน"
     },
     {
@@ -1275,7 +1275,7 @@
       "target": 75000.0,
       "actual": 1030.0,
       "actualRunrate": 2886.62,
-      "runrateAchievement": 0.0384882713583508,
+      "runrateAchievement": 0.03848827136,
       "tenure": "5ปี 5เดือน  10วัน"
     },
     {
@@ -1287,7 +1287,7 @@
       "target": 75000.0,
       "actual": 809.0,
       "actualRunrate": 2267.26,
-      "runrateAchievement": 0.030230108280491063,
+      "runrateAchievement": 0.030230108279999997,
       "tenure": "2ปี 3เดือน  7วัน"
     },
     {
@@ -1299,7 +1299,7 @@
       "target": 75000.0,
       "actual": 690.0,
       "actualRunrate": 1933.76,
-      "runrateAchievement": 0.0257834050847204,
+      "runrateAchievement": 0.02578340508,
       "tenure": "1ปี 8เดือน  10วัน"
     },
     {
@@ -1311,7 +1311,7 @@
       "target": 55000.0,
       "actual": 485.0,
       "actualRunrate": 1361.92,
-      "runrateAchievement": 0.02476211430113509,
+      "runrateAchievement": 0.02476211430909091,
       "tenure": "11ปี 10เดือน  16วัน"
     },
     {
@@ -1323,7 +1323,7 @@
       "target": 75000.0,
       "actual": 490.0,
       "actualRunrate": 1373.25,
-      "runrateAchievement": 0.018309954335526134,
+      "runrateAchievement": 0.018309954333333333,
       "tenure": "0ปี 10เดือน  10วัน"
     },
     {
@@ -1335,7 +1335,7 @@
       "target": 75000.0,
       "actual": 470.0,
       "actualRunrate": 1317.2,
-      "runrateAchievement": 0.017562609260606665,
+      "runrateAchievement": 0.017562609266666664,
       "tenure": "0ปี 2เดือน  19วัน"
     },
     {
@@ -1347,7 +1347,7 @@
       "target": 75000.0,
       "actual": 340.0,
       "actualRunrate": 952.86,
-      "runrateAchievement": 0.01270486627363036,
+      "runrateAchievement": 0.012704866273333334,
       "tenure": "1ปี 6เดือน  25วัน"
     },
     {
@@ -1359,7 +1359,7 @@
       "target": 75000.0,
       "actual": 290.0,
       "actualRunrate": 812.74,
-      "runrateAchievement": 0.010836503586331774,
+      "runrateAchievement": 0.010836503586666666,
       "tenure": "0ปี 6เดือน  1วัน"
     },
     {
