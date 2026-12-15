@@ -1,6 +1,6 @@
 "use client";
 
-// หน้า Feedback Postpaid / Feedback TOL สำหรับนำเสนอผู้บริหาร: ยอด 1–7 ธ.ค. 2026 (ภาพนิ่ง ไม่เปลี่ยนตามข้อมูลรายวัน)
+// หน้า Feedback Postpaid / Feedback TOL สำหรับนำเสนอผู้บริหาร: ยอดร้าน 1–13 ธ.ค. 2026 (ภาพนิ่ง ไม่เปลี่ยนตามข้อมูลรายวัน)
 import shopJson from "./overview-shop.json";
 import type { ShopData } from "./overview-data";
 import tolJson from "./tol-data.json";
@@ -10,7 +10,7 @@ const tolData = tolJson as unknown as Record<string, { asOf: string; days: numbe
 
 type Kind = "POST" | "TOL";
 const shopData = shopJson as unknown as ShopData;
-const DAYS = 7; // ยอดวันที่ 1–7 ธ.ค.
+const DAYS = 13; // ยอดวันที่ 1–13 ธ.ค.
 const fmt = (n: number) => new Intl.NumberFormat("th-TH", { maximumFractionDigits: 0 }).format(n);
 const fmt1 = (n: number) => new Intl.NumberFormat("th-TH", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
@@ -54,7 +54,7 @@ const MONGKOL = {
 
 type PdtRow = { type: string; people: number; target: number; pdt: number; ach: number; noSales: number; low: number };
 type Content = {
-  title: string; unit: string; unitLong: string; rank: { area: string; areaAvg: string; second: string; third: string; kpi: string };
+  title: string; unit: string; unitLong: string; rank: { area: string; areaAvg: string; second: string; third: string; kpi: string; overall: string };
   pdtNote: string; pdt: PdtRow[]; pdtRank: string; push: string[]; extra?: { title: string; text: string };
   causes: { title: string; points: string[] }[]; evidence: string;
   plan: [string, string, string, string][]; follow: [string, string, string, string][];
@@ -64,7 +64,7 @@ type Content = {
 const CONTENT: Record<Kind, Content> = {
   POST: {
     title: "Postpaid (เบอร์รายเดือน)", unit: "บาท", unitLong: "Revenue (Net Amount, บาท)",
-    rank: { area: "66.5%", areaAvg: "80.7%", second: "UPC – Upper North 70.3%", third: "UPC – West 72.9%", kpi: "%RR Achieve" },
+    rank: { area: "67.0%", areaAvg: "78.0%", second: "UPC – Upper North 68.1%", third: "UPC – Upper Northeast 68.6%", kpi: "%RR Achieve", overall: "อันดับรวม 14 / 15 (Postpaid · Device · GIA · TOL)" },
     pdtNote: "PDT = Revenue Run Rate ต่อคน (บาท/คน/เดือน) · %ACH = Run Rate ÷ เป้ารายคน",
     pdt: [
       { type: "RR_Multi", people: 61, target: 22377, pdt: 8836, ach: 0.395, noSales: 7, low: 36 },
@@ -93,7 +93,7 @@ const CONTENT: Record<Kind, Content> = {
   },
   TOL: {
     title: "TrueOnline (TOL)", unit: "Link", unitLong: "Qty (Link)",
-    rank: { area: "65.9%", areaAvg: "91.7%", second: "Lower South 69.1%", third: "BMA II – South West 79.7%", kpi: "%Ach QTY" },
+    rank: { area: "75.4%", areaAvg: "90.5%", second: "UPC – Upper North 78.7%", third: "BMA II – South West 81.7%", kpi: "%Ach QTY", overall: "อันดับรวม 14 / 15 (Postpaid · Device · GIA · TOL)" },
     pdtNote: "PDT = Run Rate ต่อคน (Link/คน/เดือน) · %ACH = Run Rate ÷ เป้ารายคน",
     pdt: [
       { type: "RR_Multi", people: 61, target: 6.9, pdt: 2.4, ach: 0.348, noSales: 37, low: 0 },
@@ -113,7 +113,7 @@ const CONTENT: Record<Kind, Content> = {
         "หน้าร้านไม่มี Dashboard แจ้งสถานะอาคารที่ปิดปรับปรุงล่วงหน้า รับเคสที่ติดตั้งไม่ได้แล้วต้องเสียเวลายกเลิก และข้อมูลใน Power BI ไม่อัปเดต",
         "ยังหาและตรวจสอบคู่สายหน้าร้านไม่แม่น"] },
     ],
-    evidence: "No Sales 60 จาก 119 คน · ยอดวันหยุดเหลือครึ่งเดียว (8 จาก 16 Link/วัน) · MoM −7.3%",
+    evidence: "No Sales 60 จาก 119 คน · ยอดวันหยุดเหลือครึ่งเดียว (8 จาก 16 Link/วัน)",
     plan: [
       ["9 ธ.ค. → ทุกวัน", "Telesales ฐานลูกค้าเดิม เสนอโปรใหม่ 579 (เน็ต+กล่องทีวี) และส่งลิงก์ TOL ทุกวัน", "RM / ทีมขายหน้าร้าน", "ลิงก์ TOL/คน/วัน · ยอดปิด"],
       ["9 ธ.ค. → ทุกสิ้นวัน", "ติดตาม CFR Indy รายคน เริ่มจาก RR_Multi 37 คนที่ยังไม่มียอด · ซอยเป้าเป็นรายวันและโค้ชรายคนเพื่อไม่ให้ถอดใจ", "RM", "No Sales 60 → ≤40 (15 ธ.ค.) → ≤25 (22 ธ.ค.)"],
@@ -153,7 +153,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
 
   return <main className="ov-page fb-page">
     <header className="ov-hero">
-      <div><span>BMAV-CENTRAL • FEEDBACK • ยอด 1–7 ธ.ค. 2026</span><h1>Feedback {c.title}</h1>
+      <div><span>BMAV-CENTRAL • FEEDBACK • ยอด 1–13 ธ.ค. 2026</span><h1>Feedback {c.title}</h1>
         <p>ผลงานเทียบเป้า → สาเหตุหลัก → Action พร้อมวันที่ • มุม {c.unitLong}</p></div>
       <div className="ov-actions">
         <a href={other === "POST" ? "#/feedback-post" : "#/feedback-tol"}>Feedback {other === "POST" ? "Postpaid" : "TOL"} →</a>
@@ -164,15 +164,15 @@ export default function Feedback({ kind }: { kind: Kind }) {
     <section className="fb-sec">
       <h2><b>1</b> ผลงานเทียบเป้า</h2>
       <div className="fb-rank">
-        <div><small>อันดับใน 15 Area ({c.rank.kpi})</small><strong>15 / 15</strong><span>BMA V {c.rank.area} · 15 Area {c.rank.areaAvg}</span></div>
+        <div><small>อันดับใน 15 Area ({c.rank.kpi})</small><strong>15 / 15</strong><span>BMA V {c.rank.area} · 15 Area {c.rank.areaAvg} · {c.rank.overall}</span></div>
         <p>Bottom 3: <b>BMA V – Central {c.rank.area}</b> › {c.rank.second} › {c.rank.third}</p>
       </div>
       <div className="fb-kpis">
         <div><small>เป้าเดือน ({c.unit})</small><strong>{fmt(tot.target)}</strong></div>
-        <div><small>ยอดจริง 1–7 ธ.ค.</small><strong>{fmt(tot.actual)}</strong><span>{pct(tot.actual / tot.target)} ของเป้า</span></div>
+        <div><small>ยอดจริง 1–13 ธ.ค.</small><strong>{fmt(tot.actual)}</strong><span>{pct(tot.actual / tot.target)} ของเป้า</span></div>
         <div className="fb-bad"><small>Run Rate สิ้นเดือน</small><strong>{pct(ach)}</strong><span>{fmt(tot.rr)} {c.unit}</span></div>
         <div className="fb-bad"><small>Gap ถึงเป้า (RR)</small><strong>{fmt(gap)}</strong><span>{c.unit}</span></div>
-        <div><small>ต้องทำต่อวัน (8–31 ธ.ค.)</small><strong>{fmt(needDay)}</strong><span>ตอนนี้ {fmt(perDay)}/วัน (+{((needDay / perDay - 1) * 100).toFixed(0)}%)</span></div>
+        <div><small>ต้องทำต่อวัน (14–31 ธ.ค.)</small><strong>{fmt(needDay)}</strong><span>ตอนนี้ {fmt(perDay)}/วัน (+{((needDay / perDay - 1) * 100).toFixed(0)}%)</span></div>
         <div className={mom !== null && mom < 0 ? "fb-bad" : ""}><small>MoM (RR เทียบยอดจริง พ.ย.)</small><strong>{mom === null ? "—" : `${mom >= 0 ? "+" : "−"}${Math.abs(mom * 100).toFixed(1)}%`}</strong><span>ยอดรายวัน: {daily.map((v) => fmt(v)).join(" · ")}</span></div>
       </div>
       {isTol && <><h3>TOL Connect · Register · Pending</h3>
@@ -183,7 +183,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
       </div></>}
       <h3>รายสาขา · {below50} สาขาต่ำกว่า 50%</h3>
       <div className="fb-tbox"><table className="fb-table">
-        <thead><tr><th className="l">สาขา</th><th>เป้า ({c.unit})</th><th>ยอด 1–7 ธ.ค.</th><th>Run Rate</th><th>%RR</th>{isTol && <><th>Register 1–{rDay}</th><th>Connect 1–{cDay}</th><th>Pending</th></>}<th>No Sales รายคน</th></tr></thead>
+        <thead><tr><th className="l">สาขา</th><th>เป้า ({c.unit})</th><th>ยอด 1–13 ธ.ค.</th><th>Run Rate</th><th>%RR</th>{isTol && <><th>Register 1–{rDay}</th><th>Connect 1–{cDay}</th><th>Pending</th></>}<th>No Sales รายคน (ณ 7 ธ.ค.)</th></tr></thead>
         <tbody>{shops.map((s) => {
           const ns = NO_SALES[kind][s.name];
           return <tr key={s.name}><td className="l">{short(s.name)}</td><td>{fmt(s.target)}</td><td>{fmt(s.actual)}</td><td>{fmt(s.rr)}</td>
@@ -193,11 +193,11 @@ export default function Feedback({ kind }: { kind: Kind }) {
         })}</tbody>
         <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(tot.target)}</td><td>{fmt(tot.actual)}</td><td>{fmt(tot.rr)}</td><td>{pct(ach)}</td>{isTol && <><td>{fmt(tolTot.r)}</td><td>{fmt(tolTot.c)}</td><td>{fmt(tolTot.pend)}</td></>}<td>{CONTENT[kind].pdt.find((p) => p.type === "BMA V รวม")?.noSales} คน</td></tr></tfoot>
       </table></div>
-      <p className="fb-src">ที่มา: Google Sheet Dashboard_Data (เป้าร้าน) ยอดวันที่ 1–7 ธ.ค. 2026 · Run Rate = ยอด 7 วัน ÷ 7 × 31 · อันดับ 15 Area จากตาราง Bottom 3 · No Sales จาก PDT By Indy ณ 7 ธ.ค.{isTol ? ` · Register / Connect / Pending จากหน้า TOL Connect ข้อมูลถึง ${pendDate} (คนละช่วงกับยอดร้าน 1–7)` : ""} · สีแดง = ต่ำกว่า 50%</p>
+      <p className="fb-src">ที่มา: Google Sheet Dashboard_Data (เป้าร้าน) ยอดวันที่ 1–13 ธ.ค. 2026 · Run Rate = ยอด 13 วัน ÷ 13 × 31 · อันดับ 15 Area จากไฟล์ data-2026-12-14 (Sale Performance ธ.ค. 2026 ข้อมูลถึง 13 ธ.ค., ตัวเลขอาจต่างจากยอดร้านเล็กน้อยจากการอัปเดตย้อนหลัง) · No Sales จาก PDT By Indy ณ 7 ธ.ค. (ยังไม่อัปเดต){isTol ? ` · Register / Connect / Pending จากหน้า TOL Connect ข้อมูลถึง ${pendDate} (อาจคนละช่วงกับยอดร้าน 1–13)` : ""} · สีแดง = ต่ำกว่า 50%</p>
     </section>
 
     <section className="fb-sec">
-      <h2><b>2</b> PDT และ No Sales รายคน</h2>
+      <h2><b>2</b> PDT และ No Sales รายคน <small>(ข้อมูล ณ 7 ธ.ค. — รอข้อมูลล่าสุด)</small></h2>
       <p className="fb-lead">{c.pdtRank}</p>
       <div className="fb-split">
         <div className="fb-tbox"><table className="fb-table">
@@ -239,7 +239,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
     <section className="fb-sec">
       <h2><b>3</b> สาเหตุหลัก</h2>
       <div className="fb-causes">{c.causes.map((x) => <div key={x.title} className="fb-card"><b>{x.title}</b><ul>{x.points.map((p) => <li key={p}>{p}</li>)}</ul></div>)}</div>
-      <p className="fb-evidence">ผลที่เห็นในตัวเลข: <b>{c.evidence}</b></p>
+      <p className="fb-evidence">ผลที่เห็นในตัวเลข (PDT ณ 7 ธ.ค.): <b>{c.evidence}</b></p>
     </section>
 
     <section className="fb-sec">
@@ -250,10 +250,10 @@ export default function Feedback({ kind }: { kind: Kind }) {
       </table></div>
       <h3>จุดตรวจผล</h3>
       <div className="fb-tbox"><table className="fb-table">
-        <thead><tr><th className="l">ตัวชี้วัด</th><th>1–7 ธ.ค.</th><th>15 ธ.ค.</th><th>22 ธ.ค.</th></tr></thead>
-        <tbody>{c.follow.map(([k, a, b, d]) => <tr key={k}><td className="l">{k}</td><td className="fb-r">{a}</td><td>{b}</td><td>{d}</td></tr>)}</tbody>
+        <thead><tr><th className="l">ตัวชี้วัด</th><th>1–7 ธ.ค.</th><th>1–13 ธ.ค.</th><th>15 ธ.ค.</th><th>22 ธ.ค.</th></tr></thead>
+        <tbody>{c.follow.map(([k, a, b, d], i) => <tr key={k}><td className="l">{k}</td><td className="fb-r">{a}</td><td className={i === 0 ? "fb-r" : ""}>{i === 0 ? pct(ach) : "รอข้อมูล"}</td><td>{b}</td><td>{d}</td></tr>)}</tbody>
       </table></div>
-      <p className="fb-src">Action จากการสรุปกับทีมพื้นที่ BMA V และสรุป Feedback &amp; Action Plan พื้นที่ BMA5 (8 ธ.ค. 2026) · วันที่และเป้าที่ 15 / 22 ธ.ค. เป็นค่าที่เสนอ</p>
+      <p className="fb-src">Action จากการสรุปกับทีมพื้นที่ BMA V และสรุป Feedback &amp; Action Plan พื้นที่ BMA5 (8 ธ.ค. 2026) · รอบ 1–13 ธ.ค. BMA V ยังเป็น Bottom จึงยังใช้แผนเดิมต่อ รอสรุปผล Action รอบ 9–13 ธ.ค. · วันที่และเป้าที่ 15 / 22 ธ.ค. เป็นค่าที่เสนอ</p>
     </section>
   </main>;
 }
