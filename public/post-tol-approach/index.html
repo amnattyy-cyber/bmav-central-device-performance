@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="สรุปการนำเสนอและผลปิดการขายรายวันของ BMAV Central จากแบบฟอร์ม POST และ TrueOnline">
+<title>BMAV Central | Daily Sales Approach</title>
+<style>
+:root{color-scheme:light;--paper:#f4f6fa;--ink:#17243a;--muted:#576780;--line:#dce3ed;--navy:#152741;--red:#b42339;--green:#08745d;--won:#2e9d85;--lost:#c3d2e4;font-family:"Leelawadee UI","Noto Sans Thai",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+.wrap{width:min(1340px,calc(100% - 56px));margin:auto}
+.hero{background:linear-gradient(102deg,#142640,#203b5e);color:white;padding:32px 0 48px;border-top:4px solid #e65363}
+.hero h1{margin:5px 0 7px;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em}
+.hero p{margin:0;color:#d4ddeb}
+.hero .eyebrow{font-size:.84rem;font-weight:750;letter-spacing:.16em;color:#f7b6c0}
+main{padding-bottom:40px}
+.controls,.panel,.card{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #1b345308}
+.controls{position:relative;margin-top:-22px;display:flex;gap:16px;align-items:end;flex-wrap:wrap;padding:14px 18px}
+.segmented{display:flex;gap:4px;padding:4px;border-radius:10px;background:#edf1f7;margin-right:auto}
+button,select,input,.button{font:inherit;color:inherit}
+button,.button,select,input{border:1px solid var(--line);border-radius:8px;background:white;padding:8px 10px}
+button,.button,select,summary{cursor:pointer}
+button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:white}
+.button{font-size:.89rem;text-decoration:none}
+label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:650;color:var(--muted)}
+select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23576780' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:30px;max-width:100%}
+select,input{font-size:.9rem;color:var(--ink)}
+.coverage{color:var(--muted);font-size:.85rem;margin:14px 2px}
+.cards,.trends{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,490px),1fr));gap:14px}
+.card{overflow:hidden}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 17px;border-bottom:1px solid var(--line);background:#f9fbfe}
+h2,h3,p{margin-top:0}
+.card h2,.panel h2{font-size:1.2rem;margin:0}
+.card header span,.muted,.section-head p{color:var(--muted);font-size:.84rem}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:15px 17px 12px}
+.metrics span{display:block;color:var(--muted);font-size:.83rem}
+.metrics strong{font-size:clamp(1.3rem,2.4vw,1.9rem);font-variant-numeric:tabular-nums}
+.perf{margin:0;padding:10px 17px 13px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+.perf strong{color:var(--ink)}
+.missing{color:var(--red)!important}.good{color:var(--green)!important}
+.panel{margin-top:16px;padding:17px 19px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.section-head p{margin:4px 0 0}
+.legend{display:flex;gap:13px;white-space:nowrap;color:var(--muted);font-size:.83rem}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;background:var(--lost)}
+.legend .won::before{background:var(--won)}
+.trend{min-width:0}.trend h3,.table-block h3{font-size:.97rem;margin:4px 0 8px}
+.plot-scroll,.table-scroll{overflow-x:auto}
+.plot{display:grid;grid-auto-columns:minmax(24px,1fr);grid-auto-flow:column;gap:3px;min-width:max(100%,calc(var(--days) * 27px));align-items:end}
+.bar{display:grid;grid-template-rows:23px 90px 25px;align-items:end;justify-items:center;padding:0 2px;width:100%;border:1px solid transparent;background:#fff;color:var(--muted);font-size:.73rem}
+.bar:hover,.bar[aria-current=date]{background:#f1f5fa;border-color:#b7c6d9;color:var(--ink)}
+.bar .value{font-size:.67rem}.bar b{align-self:center}
+.stack{width:65%;min-width:7px;max-width:25px;height:var(--bar-height);border-radius:4px 4px 2px 2px;background:var(--lost);overflow:hidden;display:flex;align-items:end}
+.stack i{width:100%;height:var(--won-ratio);background:var(--won)}
+.table-block+.table-block{margin-top:18px}
+table{width:100%;min-width:780px;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #e7edf5;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#eaf0f8;color:#273b58}
+tbody tr:nth-child(even){background:#f9fbfe}
+tbody tr:hover{background:#eef4fb}
+tbody small{font-size:.73rem;color:var(--muted);margin-left:5px}
+tfoot th,tfoot td{font-weight:750;background:#edf2f8}
+.sources p{font-size:.9rem;margin:8px 0}
+.source-links,.import-controls{display:flex;flex-wrap:wrap;gap:14px}
+.source-links a{color:#254e85;font-size:.93rem}
+details{border-top:1px solid var(--line);margin-top:15px;padding-top:10px}
+summary{font-weight:650}
+@media(max-width:680px){.wrap{width:calc(100% - 24px)}.controls,.panel{padding:12px}.segmented{width:100%;justify-content:space-between}.segmented button{flex:1}.controls label:first-of-type{flex:1}.controls label:last-of-type{width:100%;order:3}.section-head{align-items:flex-start}.section-head p{font-size:.78rem}.legend{display:grid;gap:3px}.metrics{gap:5px;padding-inline:12px}}
+@media print{body{background:white}.wrap{width:100%}.hero{padding:8px 0 15px;color:black;background:white}.hero p,.hero .eyebrow{color:black}main{padding:0}.controls,.coverage{margin-top:8px}.controls button[aria-pressed=false],.controls .button,.sort,details{display:none}.panel,.card,.controls{box-shadow:none}.table-scroll,.plot-scroll{overflow:visible}table{min-width:0;font-size:9pt}th,td{padding:4px}thead{display:table-header-group}tr{break-inside:avoid}.trend,.card{break-inside:avoid}*{print-color-adjust:exact}}
+.wrap{width:min(1220px,calc(100% - 32px))}
+.hero{padding:12px 0 14px}
+.hero h1{font-size:clamp(1.25rem,3vw,1.75rem);margin:0 0 3px}
+.hero p{font-size:.86rem}
+main{padding:0 0 20px}
+.controls{margin:8px 0 0;padding:6px 10px;gap:6px 12px;align-items:center}
+.controls label{display:flex;flex-direction:row;align-items:center;font-size:.78rem}
+.controls label:nth-child(2){margin-right:auto}
+.controls button,.controls select{font-size:.8rem;padding-top:4px;padding-bottom:4px}
+.coverage{margin:5px 1px;font-size:.74rem}
+.cards,.trends{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.metrics{gap:5px;padding:5px 10px;min-height:0}
+.metrics span,.perf{font-size:.75rem}
+.metrics strong{font-size:clamp(.93rem,2vw,1.28rem)}
+.card,.panel{border-radius:9px}
+.card header{padding:4px 10px}
+.card h2,.panel h2{font-size:.95rem}
+.card:first-child header,.post{background:#e7f0fd;color:#1d4276}
+.card:nth-child(2) header,.tol{background:#e5f4ef;color:#205d51}
+.perf{padding:3px 10px 4px}
+.panel{margin-top:7px;padding:6px 9px 8px}
+.section-head{margin-bottom:4px;gap:6px}
+.section-head>div:first-child{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.section-head p{margin:0;font-size:.74rem}
+.trend h3{margin:0;font-size:.81rem}
+.legend{font-size:.73rem}
+.plot{grid-auto-columns:minmax(16px,1fr);gap:1px;min-width:max(100%,calc(var(--days) * 17px))}
+.bar{grid-template-rows:15px 49px 16px;font-size:.67rem}
+.bar .value{font-size:.66rem}
+.empty-bar{display:flex;align-items:center;justify-content:center;min-height:80px}
+table{min-width:0;table-layout:fixed;font-size:clamp(.6rem,1.08vw,.77rem);line-height:1.12}
+th,td{padding:3px 3px;text-align:center}
+th:first-child,td:first-child{text-align:center}
+.shop-name{width:23%;text-align:left!important;white-space:normal;overflow-wrap:anywhere}
+.commit{width:6%;background-color:#eef2f7}
+.product-group{text-align:center;font-weight:800}
+thead th.post{background:#e7f0fd;color:#1d4276}
+thead th.tol{background:#e5f4ef;color:#205d51}
+.split,thead .product-group{border-left:1px solid #bdcbdc}
+.sources{margin-top:18px}
+.export-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px}
+.export-controls a{color:#254e85;font-size:.9rem}
+.capture .controls{position:absolute;right:max(18px,calc((100vw - 1220px) / 2));top:4px;padding:0;border:0;background:transparent;box-shadow:none}
+.capture .controls> :not(#capture),.capture .sources{display:none}
+.capture #capture{font-size:.72rem;background:transparent;color:#e3edf8;border-color:#8596ae}
+.capture .hero h1{padding-right:115px}
+@media(max-width:700px){
+  .wrap{width:calc(100% - 12px)}
+  .controls label:last-of-type{width:auto;order:0}
+  .legend{display:flex;gap:5px}
+  .metrics span,.perf{font-size:.63rem}
+  .metrics,.perf{padding-inline:4px}
+  th,td{padding-inline:1px}
+  thead th{white-space:normal;overflow-wrap:anywhere}
+}
+@page{size:A4 landscape;margin:7mm}
+@media print{
+  .wrap{width:100%;max-width:none}
+  .hero{padding:5px 0}
+  .hero h1{font-size:16pt}
+  .controls,.sources{display:none!important}
+  .coverage{margin:3px 0}
+  table{width:100%;font-size:8.3pt}
+  th,td{padding:2px 3px}
+  .panel,.cards{break-inside:avoid}
+}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>BMAV Central · Daily Sales Approach</h1>
+    <p id="report-date"></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="controls" aria-label="ตัวกรองแดชบอร์ด">
+    <label>วันที่รายงาน<select id="date"></select></label>
+    <label>สาขา<select id="shop"></select></label>
+    <label>เรียงตาม<select id="sort">
+      <option value="POST">POST · % Approach มากไปน้อย</option>
+      <option value="TOL">TOL · % Approach มากไปน้อย</option>
+      <option value="roster">ลำดับสาขา</option>
+    </select></label>
+    <button id="capture" type="button" aria-pressed="false">โหมดแคปหน้าจอ</button>
+    <button id="print" type="button">พิมพ์ / บันทึก PDF</button>
+  </section>
+  <p id="coverage" class="coverage" aria-live="polite"></p>
+  <section id="cards" class="cards" aria-label="ผลรายวัน"></section>
+  <section class="panel">
+    <div class="section-head">
+      <div><h2>แนวโน้มรายวัน</h2><p>ตั้งแต่ 15 ธ.ค. 2569 · กดวันที่เพื่อดูรายละเอียด</p></div>
+      <div class="legend"><span class="won">ปิดได้</span><span class="lost">ปิดไม่ได้</span></div>
+    </div>
+    <div id="trends" class="trends"></div>
+  </section>
+  <section class="panel">
+    <div class="section-head">
+      <div><h2>ผลรายสาขา</h2><p>Commit ต่อวัน · % ปิดได้ = ปิดได้ ÷ Approach</p></div>
+    </div>
+    <div id="tables"></div>
+  </section>
+  <section class="panel sources" id="sources">
+    <h2>แหล่งข้อมูลและวิธีนับ</h2>
+    <p>Approach = ปิดได้ + ปิดไม่ได้ตามแบบฟอร์ม · % ปิดได้ = ปิดได้ ÷ Approach · Diff = Approach − Commit</p>
+    <p>เป้า Commit ต่อวัน 590 รายการต่อผลิตภัณฑ์ ครอบคลุม 15 สาขาตามรายชื่อ BMAV อ้างอิงคอลัมน์ Commit จากตารางตัวอย่างวันที่ 14 พ.ย.</p>
+  </section>
+  <p id="load-error" role="alert" hidden>เปิดข้อมูลไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ</p>
+</main>
+<script type="module">
+const response = await fetch("./data.json", { cache: "no-cache" }).catch(() => null);
+if (!response?.ok) { document.querySelector("#load-error").hidden = false; throw Error("Cannot read data.json"); }
+const snapshot = await response.json();
+window.bmavData = { shops: {"80100478":{"target":70},"80100622":{"target":70},"80100623":{"target":30},"80100715":{"target":20},"80100729":{"target":20},"80100836":{"target":80},"80101068":{"target":70},"80101186":{"target":40},"80101221":{"target":50},"80101269":{"target":30},"80101349":{"target":50},"80101363":{"target":30},"80101630":{"target":10},"80101633":{"target":10},"80101667":{"target":10}}, products: snapshot.products };
+"use strict";
+
+const data = window.bmavData;
+const products = { POST: "POST", TOL: "TOL" };
+const roster = {
+  "80100478": "True Shop Terminal 21",
+  "80100622": "True Shop Central Rama 9 4Fl.",
+  "80100623": "True Shop Central Rama 9",
+  "80100715": "True Shop Fortune Town 1Fl.",
+  "80100729": "True Shop Station Lotus's Rama 4",
+  "80100836": "True Shop Central World 4Fl.",
+  "80101068": "True Shop Central Rama 3",
+  "80101186": "True Shop Central Festival East Ville",
+  "80101221": "True Shop Emquartier",
+  "80101269": "True Shop Mahboon Krong 4Fl.",
+  "80101349": "True Shop Silom Complex",
+  "80101363": "True Shop at Chamchuri Square 1",
+  "80101630": "Kiosk Lotus's Ramindra",
+  "80101633": "True Shop Makro Sri Ayutthaya",
+  "80101667": "True Shop Supreme Complex (D)",
+};
+const trendStart = "2026-12-15";
+const dateSelect = document.querySelector("#date");
+const shopSelect = document.querySelector("#shop");
+const sortSelect = document.querySelector("#sort");
+const monthInput = document.querySelector("#month");
+const statusMessage = document.querySelector("#import-status");
+const draftProducts = new Set();
+const number = new Intl.NumberFormat("th-TH");
+const dateFormat = new Intl.DateTimeFormat("th-TH", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Bangkok",
+});
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function formatDate(date) {
+  return dateFormat.format(new Date(date + "T00:00:00+07:00"));
+}
+
+function percentage(numerator, denominator) {
+  return denominator ? (100 * numerator / denominator).toFixed(2) + "%" : "—";
+}
+
+function signed(value) {
+  return (value > 0 ? "+" : "") + number.format(value);
+}
+
+function refreshOptions(preferredDate) {
+  const dates = [...new Set(Object.keys(products).flatMap(key => Object.keys(data.products[key].byDate)))];
+  dates.sort().reverse();
+  dateSelect.replaceChildren(...dates.map(date => new Option(formatDate(date), date)));
+  dateSelect.value = dates.includes(preferredDate) ? preferredDate : dates[0];
+  const shop = shopSelect.value;
+  shopSelect.replaceChildren(new Option("ทั้ง 15 สาขา", "ALL"),
+    ...Object.entries(roster).map(([code, name]) => new Option(name, code)));
+  shopSelect.value = Object.hasOwn(roster, shop) ? shop : "ALL";
+}
+
+function rowsFor(product, date) {
+  const input = data.products[product].byDate[date];
+  const codes = shopSelect.value === "ALL" ? Object.keys(roster) : [shopSelect.value];
+  return codes.map(code => {
+    const [won, lost] = input?.[code] ?? [0, 0];
+    return { code, name: roster[code], target: data.shops[code].target, won, lost, approach: won + lost };
+  });
+}
+
+function sumRows(rows) {
+  return rows.reduce((total, row) => {
+    total.won += row.won;
+    total.lost += row.lost;
+    total.approach += row.approach;
+    total.target += row.target;
+    return total;
+  }, { won: 0, lost: 0, approach: 0, target: 0 });
+}
+
+function productCard(product, totals, available) {
+  const card = element("article", null, "card");
+  const header = element("header");
+  header.append(element("h2", products[product]));
+  const metrics = element("div", null, "metrics");
+  const values = [
+    ["Approach", number.format(totals.approach)],
+    ["ปิดได้", number.format(totals.won)],
+    ["ปิดไม่ได้", number.format(totals.lost)],
+    ["% ปิดได้", percentage(totals.won, totals.approach)],
+  ];
+  for (const [label, value] of values) {
+    const tile = element("div");
+    tile.append(element("span", label), element("strong", available ? value : "—", label === "ปิดได้" ? "good" : null));
+    metrics.append(tile);
+  }
+  const perf = element("p", null, "perf");
+  const diff = totals.approach - totals.target;
+  perf.append("Commit ", element("strong", number.format(totals.target)));
+  if (totals.target && available) {
+    perf.append(" · % Approach ", element("strong", percentage(totals.approach, totals.target)),
+      " · Diff ", element("strong", signed(diff), diff < 0 ? "missing" : "good"));
+  }
+  card.append(header, metrics, perf);
+  return card;
+}
+
+function trend(product, dates, scale) {
+  const chart = element("div", null, "trend");
+  const scroll = element("div", null, "plot-scroll");
+  const plot = element("div", null, "plot");
+  plot.style.setProperty("--days", dates.length);
+  for (const [date, totals] of dates) {
+    if (!totals) {
+      const placeholder = element("span", "—", "bar empty-bar");
+      placeholder.title = formatDate(date) + " · ยังไม่มีข้อมูล";
+      plot.append(placeholder);
+      continue;
+    }
+    const bar = element("button", null, "bar");
+    bar.type = "button";
+    bar.title = formatDate(date) + " · ปิดได้ " + totals.won + " · ปิดไม่ได้ " + totals.lost;
+    bar.setAttribute("aria-label", bar.title);
+    if (date === dateSelect.value) bar.setAttribute("aria-current", "date");
+    const stack = element("span", null, "stack");
+    stack.style.setProperty("--bar-height", 49 * totals.approach / scale + "px");
+    stack.style.setProperty("--won-ratio", percentage(totals.won, totals.approach));
+    stack.append(element("i"));
+    bar.append(element("span", String(totals.approach), "value"), stack, element("b", String(Number(date.slice(-2)))));
+    bar.addEventListener("click", () => {
+      dateSelect.value = date;
+      render();
+      document.querySelector("#trends button[aria-current=date]")?.focus();
+    });
+    plot.append(bar);
+  }
+  scroll.append(plot);
+  chart.append(element("h3", products[product]), scroll);
+  return chart;
+}
+
+function shopTable(post, tol, postAvailable, tolAvailable) {
+  const scroll = element("div", null, "table-scroll");
+  const table = element("table");
+  const labels = ["Approach", "Diff", "% App.", "ปิดได้", "ปิดไม่ได้", "% ปิดได้"];
+  const head = table.createTHead();
+  const groups = head.insertRow();
+  for (const [label, className] of [["สาขา", "shop-name"], ["Commit", "commit"]]) {
+    const th = element("th", label, className);
+    th.rowSpan = 2;
+    th.scope = "col";
+    groups.append(th);
+  }
+  for (const key of Object.keys(products)) {
+    const th = element("th", products[key], "product-group " + key.toLowerCase());
+    th.colSpan = labels.length;
+    th.scope = "colgroup";
+    groups.append(th);
+  }
+  const heading = head.insertRow();
+  for (const key of Object.keys(products)) {
+    for (const [i, label] of labels.entries()) {
+      const th = element("th", label, key.toLowerCase() + (i === 0 ? " split" : ""));
+      th.scope = "col";
+      if (label === "% App.") th.title = "% Approach";
+      heading.append(th);
+    }
+  }
+  const body = table.createTBody();
+  function addRow(section, title, postValues, tolValues) {
+    const tr = section.insertRow();
+    const label = element("th", title, "shop-name");
+    label.scope = "row";
+    tr.append(label, element("td", number.format(postValues.target), "commit"));
+    for (const [values, available] of [[postValues, postAvailable], [tolValues, tolAvailable]]) {
+      const diff = values.approach - values.target;
+      const columns = [values.approach, signed(diff), percentage(values.approach, values.target),
+        values.won, values.lost, percentage(values.won, values.approach)];
+      for (const [index, value] of columns.entries()) {
+        const className = index === 0 ? "split" : available && index === 1 ? (diff < 0 ? "missing" : "good") : "";
+        tr.append(element("td", !available ? "—" : typeof value === "number" ? number.format(value) : value, className));
+      }
+    }
+  }
+  post.forEach((row, i) => addRow(body, row.name, row, tol[i]));
+  addRow(table.createTFoot(), "รวม", sumRows(post), sumRows(tol));
+  scroll.append(table);
+  return scroll;
+}
+
+function sortRows(rowsByProduct, active, availability) {
+  const productIndex = active.indexOf(sortSelect.value);
+  if (productIndex < 0 || !availability[productIndex]) return rowsByProduct;
+  const rows = rowsByProduct[productIndex];
+  const sortedIndices = rows.map((_, i) => i).sort((a, b) =>
+    rows[b].approach / rows[b].target - rows[a].approach / rows[a].target);
+  return rowsByProduct.map(series => sortedIndices.map(index => series[index]));
+}
+
+function render() {
+  const date = dateSelect.value;
+  if (!date) return;
+  const cards = document.querySelector("#cards");
+  const trends = document.querySelector("#trends");
+  const tables = document.querySelector("#tables");
+  cards.replaceChildren();
+  trends.replaceChildren();
+  tables.replaceChildren();
+  const active = Object.keys(products);
+  const trendDates = [...new Set(active.flatMap(product => Object.keys(data.products[product].byDate)))]
+    .filter(day => day >= trendStart && day.slice(0, 7) === date.slice(0, 7)).sort();
+  const series = active.map(product => trendDates.map(day =>
+    [day, Object.hasOwn(data.products[product].byDate, day) ? sumRows(rowsFor(product, day)) : null]));
+  const scale = Math.max(1, ...series.flat().map(([, total]) => total?.approach ?? 0));
+  const tablesByProduct = active.map(product => rowsFor(product, date));
+  const availability = active.map(product => Object.hasOwn(data.products[product].byDate, date));
+  active.forEach((product, index) => {
+    cards.append(productCard(product, sumRows(tablesByProduct[index]), availability[index]));
+    trends.append(trend(product, series[index], scale));
+  });
+  tables.append(shopTable(...sortRows(tablesByProduct, active, availability), ...availability));
+  document.querySelector("#report-date").textContent = formatDate(date) + " · " +
+    (shopSelect.value === "ALL" ? "15 สาขา" : roster[shopSelect.value]);
+  document.querySelector("#coverage").textContent = active
+    .map(product => products[product] + " · " + data.products[product].asOf +
+      (draftProducts.has(product) ? " (พรีวิวในเครื่อง)" : "")).join("   |   ");
+}
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (char === '"') {
+      if (quoted && text[i + 1] === '"') { field += '"'; i++; }
+      else quoted = !quoted;
+    } else if (!quoted && (char === "," || char === "\n")) {
+      row.push(field.trim());
+      field = "";
+      if (char === "\n") { rows.push(row); row = []; }
+    } else {
+      field += char;
+    }
+  }
+  if (quoted) throw Error("เครื่องหมายอัญประกาศใน CSV ไม่ครบ");
+  if (field || row.length) rows.push([...row, field.trim()]);
+  return rows;
+}
+
+function parsePivot(text, month) {
+  const rows = parseCsv(text);
+  const header = rows.findIndex(row => row.includes("ปิดการขายได้") && row.includes("ปิดการขายไม่ได้"));
+  if (header < 1) throw Error("กรุณาใช้ CSV จากแท็บ Shop Performance");
+  const maxDay = new Date(Number(month.slice(0, 4)), Number(month.slice(-2)), 0).getDate();
+  const today = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Bangkok"}).format(new Date());
+  const columns = [];
+  let day = "";
+  for (const [index, value] of rows[header - 1].entries()) {
+    if (value) day = /^\d{1,2}$/.test(value) ? value : "";
+    const metric = rows[header][index];
+    if (Number(day) > maxDay || !day || !["ปิดการขายได้", "ปิดการขายไม่ได้"].includes(metric)) continue;
+    const date = month + "-" + day.padStart(2, "0");
+    if (date > today) continue;
+    columns.push([index, date, metric === "ปิดการขายได้" ? 0 : 1]);
+  }
+  const byDate = Object.fromEntries(columns.map(([, date]) => [date, {}]));
+  const shops = {};
+  let area = "";
+  let grandTotal = null;
+  for (const row of rows.slice(header + 1)) {
+    if (row[0]) area = row[0];
+    if (area === "BMA V - Central รวม") {
+      grandTotal = row;
+      break;
+    }
+    if (area !== "BMA V - Central") continue;
+    const match = /^(\d{8})\s+(.+)$/.exec(row[1] ?? "");
+    if (!match) continue;
+    const [, code, name] = match;
+    shops[code] = { name, alias: name, target: null };
+    for (const [index, date, metric] of columns) {
+      (byDate[date][code] ??= [0, 0])[metric] = Number((row[index] || "").replaceAll(",", ""));
+    }
+  }
+  if (!columns.length || !Object.keys(shops).length || !grandTotal) throw Error("ไม่พบสรุป BMAV Central หรือคอลัมน์วันที่ในไฟล์นี้");
+  for (const [index, date, metric] of columns) {
+    const actual = Object.values(byDate[date]).reduce((total, counts) => total + counts[metric], 0);
+    const expected = Number((grandTotal[index] || "").replaceAll(",", ""));
+    if (!Number.isInteger(actual) || actual < 0 || actual !== expected) throw Error("ยอดรายสาขารวมไม่ตรงกับยอด BMAV ในไฟล์");
+  }
+  return { byDate, shops };
+}
+
+function applyImport(product, record) {
+  const target = data.products[product];
+  for (const [date, shops] of Object.entries(record.byDate)) {
+    target.byDate[date] = Object.fromEntries(Object.entries(shops).filter(([code]) => Object.hasOwn(roster, code)));
+  }
+  target.asOf = "นำเข้า CSV · " + record.uploaded;
+  draftProducts.add(product);
+}
+
+for (const product of Object.keys(products)) {
+  const source = document.querySelector("#" + product.toLowerCase() + "-source");
+  if (source && data.products[product].source) source.href = data.products[product].source;
+  if (!statusMessage) continue;
+  try {
+    const records = JSON.parse(localStorage.getItem("bmav-import-" + product) ?? "{}");
+    for (const record of Object.values(records)) applyImport(product, record);
+  } catch {
+    statusMessage.textContent = "เปิดข้อมูลเดิมของเบราว์เซอร์ไม่สำเร็จ แสดงข้อมูลที่มากับแดชบอร์ด";
+  }
+}
+
+for (const input of document.querySelectorAll("[data-import]")) {
+  input.addEventListener("change", async () => {
+    const file = input.files[0];
+    if (!file) return;
+    const product = input.dataset.import;
+    const month = monthInput.value;
+    try {
+      if (!/^\d{4}-\d{2}$/.test(month)) throw Error("กรุณาเลือกเดือนข้อมูล");
+      const text = await file.text();
+      const correctProduct = product === "POST" ? /SHOP NAME|COUNTA ของ ผลการขาย(?=,|\s*$)/m : /กรุณาระบุ Code Shop|กรุณาระบุ Area/;
+      if (!correctProduct.test(text)) throw Error("หัวตาราง CSV ไม่ตรงกับผลิตภัณฑ์ที่เลือก");
+      const record = parsePivot(text, month);
+      const currentDays = Object.keys(data.products[product].byDate).filter(date => date.startsWith(month + "-"));
+      const last = Object.keys(record.byDate).sort().at(-1);
+      if (currentDays.some(day => day > last)) throw Error("ไฟล์นี้เก่ากว่าข้อมูลของเดือนเดียวกันในแดชบอร์ด");
+      record.uploaded = new Intl.DateTimeFormat("th-TH", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Bangkok" }).format(new Date());
+      const key = "bmav-import-" + product;
+      const records = JSON.parse(localStorage.getItem(key) ?? "{}");
+      records[month] = record;
+      localStorage.setItem(key, JSON.stringify(records));
+      applyImport(product, record);
+      refreshOptions(Object.keys(record.byDate).sort().at(-1));
+      render();
+      statusMessage.textContent = "อัปเดต " + products[product] + " สำเร็จ";
+    } catch (error) {
+      statusMessage.textContent = error.message;
+    } finally {
+      input.value = "";
+    }
+  });
+}
+
+const capture = document.querySelector("#capture");
+capture.addEventListener("click", () => {
+  const enabled = document.body.classList.toggle("capture");
+  capture.setAttribute("aria-pressed", String(enabled));
+  capture.textContent = enabled ? "ออกจากโหมดแคป" : "โหมดแคปหน้าจอ";
+});
+document.querySelector("#print").addEventListener("click", () => window.print());
+document.querySelector("#export")?.addEventListener("click", () => {
+  const snapshot = { products: {} };
+  for (const product of Object.keys(products)) {
+    const { asOf, byDate } = data.products[product];
+    snapshot.products[product] = { asOf, byDate: {} };
+    for (const [date, stores] of Object.entries(byDate)) {
+      snapshot.products[product].byDate[date] = Object.fromEntries(
+        Object.keys(roster).map(code => [code, stores[code] ?? [0, 0]]));
+    }
+  }
+  const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2) + "\n"], { type: "application/json" }));
+  const link = element("a");
+  link.href = url;
+  link.download = "data.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  statusMessage.textContent = "สร้าง data.json แล้ว · อัปโหลดไฟล์นี้ที่ลิงก์ GitHub เพื่อให้ทุกคนเห็นข้อมูลใหม่";
+});
+for (const control of [dateSelect, shopSelect, sortSelect]) control.addEventListener("change", render);
+sortSelect.value = "POST";
+refreshOptions();
+render();
+
+</script>
+</body>
+</html>
