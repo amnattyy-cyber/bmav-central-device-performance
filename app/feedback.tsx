@@ -38,6 +38,12 @@ const MONGKOL = {
   types: [["RR_Multi", 63, 432, 96, 20], ["Ret_chpn_1", 37, 281, 89, 4], ["RR_ITF", 21, 156, 90, 1], ["RR_ITF_Apple", 9, 72, 46, 0]] as [string, number, number, number, number][],
 };
 
+// แผนเพิ่มยอด Postpaid ราย Plan × SKU × สาขา (ข้อมูลถึง 14 ธ.ค. · เป้า/ยอดร้านถึง 13 ธ.ค.) — ค่าที่เสนอ ปรับสัดส่วนได้
+const POST_PLAN = {
+  ticket: 595, days: 17, skus: [{"sku": "Samsung Galaxy A08 4G 4/64GB", "sold": 198, "units": 142}, {"sku": "TECNO POP 20C 4/64GB", "sold": 74, "units": 53}, {"sku": "OPPO A6C 4G 4/64GB", "sold": 21, "units": 14}, {"sku": "VIVO Y05 4G 4/64GB", "sold": 16, "units": 10}] as { sku: string; sold: number; units: number }[],
+  shops: [{"shop": "Central Rama 9", "target": 182977, "rr": 65648, "gap": 117329, "ticket": 549, "need": 214, "perDay": 12.6, "lucky": 44, "p599": 85, "p499": 51, "bundle": 34, "sku": [22, 8, 2, 2]}, {"shop": "Central Rama 3", "target": 270902, "rr": 154412, "gap": 116490, "ticket": 604, "need": 193, "perDay": 11.4, "lucky": 33, "p599": 80, "p499": 48, "bundle": 32, "sku": [20, 8, 2, 2]}, {"shop": "Central World 4Fl.", "target": 356925, "rr": 263272, "gap": 93653, "ticket": 608, "need": 155, "perDay": 9.1, "lucky": 40, "p599": 58, "p499": 34, "bundle": 23, "sku": [15, 5, 2, 1]}, {"shop": "Central Festival East Ville", "target": 271852, "rr": 179878, "gap": 91975, "ticket": 619, "need": 149, "perDay": 8.8, "lucky": 80, "p599": 34, "p499": 21, "bundle": 14, "sku": [9, 3, 1, 1]}, {"shop": "Mahboon Krong 4Fl.", "target": 160402, "rr": 77525, "gap": 82877, "ticket": 623, "need": 133, "perDay": 7.8, "lucky": 0, "p599": 66, "p499": 40, "bundle": 27, "sku": [17, 7, 2, 1]}, {"shop": "Emquartier", "target": 285873, "rr": 211887, "gap": 73986, "ticket": 668, "need": 111, "perDay": 6.5, "lucky": 0, "p599": 56, "p499": 33, "bundle": 22, "sku": [14, 5, 2, 1]}, {"shop": "Silom Complex", "target": 140441, "rr": 70101, "gap": 70341, "ticket": 528, "need": 134, "perDay": 7.9, "lucky": 11, "p599": 61, "p499": 37, "bundle": 25, "sku": [16, 6, 2, 1]}, {"shop": "Chamchuri Square 1", "target": 91013, "rr": 38497, "gap": 52516, "ticket": 514, "need": 103, "perDay": 6.1, "lucky": 0, "p599": 51, "p499": 31, "bundle": 21, "sku": [14, 5, 1, 1]}, {"shop": "Terminal 21", "target": 194859, "rr": 170130, "gap": 24729, "ticket": 688, "need": 36, "perDay": 2.1, "lucky": 0, "p599": 18, "p499": 11, "bundle": 7, "sku": [5, 2, 0, 0]}, {"shop": "Supreme Complex (D)", "target": 30892, "rr": 13130, "gap": 17763, "ticket": 595, "need": 30, "perDay": 1.8, "lucky": 12, "p599": 9, "p499": 5, "bundle": 4, "sku": [3, 1, 0, 0]}, {"shop": "Central Rama 9 4Fl.", "target": 323181, "rr": 307811, "gap": 15370, "ticket": 552, "need": 28, "perDay": 1.6, "lucky": 0, "p599": 14, "p499": 8, "bundle": 6, "sku": [4, 2, 0, 0]}, {"shop": "Lotus's Ramindra", "target": 11882, "rr": 3904, "gap": 7978, "ticket": 595, "need": 14, "perDay": 0.8, "lucky": 0, "p599": 7, "p499": 4, "bundle": 3, "sku": [2, 1, 0, 0]}, {"shop": "Fortune Town 1Fl.", "target": 33982, "rr": 26224, "gap": 7758, "ticket": 595, "need": 14, "perDay": 0.8, "lucky": 12, "p599": 1, "p499": 1, "bundle": 0, "sku": [0, 0, 0, 0]}, {"shop": "Makro Sri Ayutthaya", "target": 9268, "rr": 4474, "gap": 4794, "ticket": 595, "need": 9, "perDay": 0.5, "lucky": 9, "p599": 0, "p499": 0, "bundle": 0, "sku": [0, 0, 0, 0]}, {"shop": "Lotus's Rama 4", "target": 11882, "rr": 9646, "gap": 2236, "ticket": 595, "need": 4, "perDay": 0.2, "lucky": 0, "p599": 2, "p499": 1, "bundle": 1, "sku": [1, 0, 0, 0]}] as { shop: string; target: number; rr: number; gap: number; ticket: number; need: number; perDay: number; lucky: number; p599: number; p499: number; bundle: number; sku: number[] }[],
+};
+
 type PdtRow = { type: string; people: number; target: number; pdt: number; ach: number; noSales: number; low: number };
 type Content = {
   title: string; unit: string; unitLong: string; rank: { area: string; areaAvg: string; second: string; third: string; kpi: string; overall: string };
@@ -241,5 +247,31 @@ export default function Feedback({ kind }: { kind: Kind }) {
       </table></div>
       <p className="fb-src">Action จากการสรุปกับทีมพื้นที่ BMA V และสรุป Feedback &amp; Action Plan พื้นที่ BMA5 (8 ธ.ค. 2026) · รอบ 1–13 ธ.ค. BMA V ยังเป็น Bottom จึงยังใช้แผนเดิมต่อ ตัวเลขในแผนอัปเดตเป็นข้อมูลล่าสุด (13–14 ธ.ค.) · วันที่และเป้าที่ 15 / 22 ธ.ค. เป็นค่าที่เสนอ</p>
     </section>
+
+    {kind === "POST" && (() => {
+      const P = POST_PLAN, tt = P.shops.reduce((o, x) => ({ gap: o.gap + x.gap, need: o.need + x.need, lucky: o.lucky + x.lucky, p599: o.p599 + x.p599, p499: o.p499 + x.p499, bundle: o.bundle + x.bundle, sku: o.sku.map((v, i) => v + x.sku[i]) }), { gap: 0, need: 0, lucky: 0, p599: 0, p499: 0, bundle: 0, sku: [0, 0, 0, 0] });
+      return <section className="fb-sec">
+        <h2><b>4.1</b> แผนเพิ่มยอด Postpaid: แผนไหน · SKU ไหน · สาขาไหน <small>(14–31 ธ.ค.)</small></h2>
+        <p className="fb-lead">ต้องหาเพิ่ม {fmt(tt.gap)} บาท ≈ {fmt(tt.need)} Sub (เฉลี่ย {fmt1(tt.need / P.days)} Sub/วัน ตลอด {P.days} วัน · รายได้เฉลี่ย {fmt(P.ticket)} บาท/Sub) เพื่อให้ถึงเป้าเดือน</p>
+        <div className="fb-kpis">
+          <div><small>เบอร์มงคล (Sub)</small><strong>{fmt(tt.lucky)}</strong><span>Gap เบอร์มงคลรายสาขา เทียบเป้า 8 Sub/คน</span></div>
+          <div><small>โปร 599 (Sub)</small><strong>{fmt(tt.p599)}</strong><span>Telesales ฐานลูกค้าเดิม + หน้าร้าน · 50% ของส่วนที่เหลือ</span></div>
+          <div><small>โปร 499 (Sub)</small><strong>{fmt(tt.p499)}</strong><span>Telesales / แพ็กหนีน้ำ · 30% ของส่วนที่เหลือ</span></div>
+          <div><small>Dtac Device Bundle (Sub)</small><strong>{fmt(tt.bundle)}</strong><span>รุ่นเริ่มต้น 4 SKU · 20% ของส่วนที่เหลือ</span></div>
+        </div>
+        <h3>รายสาขา (เรียงตาม Gap มาก → น้อย)</h3>
+        <div className="fb-tbox"><table className="fb-table">
+          <thead><tr><th className="l">สาขา</th><th>Gap (บาท)</th><th>ต้องเพิ่ม (Sub)</th><th>Sub/วัน</th><th>เบอร์มงคล</th><th>โปร 599</th><th>โปร 499</th><th>Bundle รวม</th>{P.skus.map((k) => <th key={k.sku}>{k.sku.replace(/ 4G.*| 4\/64GB/, "")}</th>)}</tr></thead>
+          <tbody>{P.shops.map((x) => <tr key={x.shop}><td className="l">{x.shop}</td><td>{fmt(x.gap)}</td><td><b>{fmt(x.need)}</b></td><td>{fmt1(x.perDay)}</td><td>{x.lucky}</td><td>{x.p599}</td><td>{x.p499}</td><td>{x.bundle}</td>{x.sku.map((v, i) => <td key={i}>{v}</td>)}</tr>)}</tbody>
+          <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(tt.gap)}</td><td>{fmt(tt.need)}</td><td>{fmt1(tt.need / P.days)}</td><td>{tt.lucky}</td><td>{tt.p599}</td><td>{tt.p499}</td><td>{tt.bundle}</td>{tt.sku.map((v, i) => <td key={i}>{v}</td>)}</tr></tfoot>
+        </table></div>
+        <h3>SKU Device Bundle ที่ต้องดัน</h3>
+        <div className="fb-tbox"><table className="fb-table">
+          <thead><tr><th className="l">SKU</th><th>ขายแล้ว ธ.ค. (BMA V)</th><th>เป้าเพิ่ม (เครื่อง)</th><th>เครื่อง/วัน</th></tr></thead>
+          <tbody>{P.skus.map((k) => <tr key={k.sku}><td className="l">{k.sku}</td><td>{fmt(k.sold)}</td><td><b>{fmt(k.units)}</b></td><td>{fmt1(k.units / P.days)}</td></tr>)}</tbody>
+        </table></div>
+        <p className="fb-src">วิธีคำนวณ: Gap = เป้าร้าน − Run Rate (ยอด 1–13 ธ.ค. ÷ 13 × 31) · แปลงเป็น Sub ด้วยรายได้เฉลี่ย/Sub ของสาขา (สาขาที่มี Sub น้อยกว่า 30 ใช้ค่าเฉลี่ย BMA V) · เบอร์มงคล = เป้า 8 Sub/คน (COCO 5) − Run Rate เบอร์มงคลรายสาขา · ส่วนที่เหลือแบ่งโปร 599 : โปร 499 : Device Bundle = 50 : 30 : 20 (ค่าที่เสนอ ปรับได้) · SKU แบ่งตามสัดส่วนยอดขายจริง ธ.ค. ของ 4 รุ่นเริ่มต้น (A08, POP 20C, A6C, Y05) · ที่มา: Sales Summary / Device Model ณ 14 ธ.ค., Lucky Number 1–13 ธ.ค.</p>
+      </section>;
+    })()}
   </main>;
 }
