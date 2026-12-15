@@ -118,6 +118,8 @@ const CONTENT: Record<Kind, Content> = {
   },
 };
 
+const needDay90 = (t: { target: number; actual: number }, g: number, dl: number) => (g * t.target - t.actual) / dl;
+
 export default function Feedback({ kind }: { kind: Kind }) {
   const c = CONTENT[kind];
   const month = shopData["2026-12"];
@@ -246,7 +248,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
         <thead><tr><th className="l">ตัวชี้วัด</th><th>1–7 ธ.ค.</th><th>ล่าสุด (13–14 ธ.ค.)</th><th>17 ธ.ค.</th><th>20 ธ.ค.</th></tr></thead>
         <tbody>{c.follow.map(([k, a, now, b, d], i) => <tr key={k}><td className="l">{k}</td><td className="fb-r">{a}</td><td className={i === 0 ? "fb-r" : ""}>{i === 0 ? pct(ach) : now}</td><td>{b}</td><td>{d}</td></tr>)}</tbody>
       </table></div>
-      <p className="fb-src">Action จากการสรุปกับทีมพื้นที่ BMA V และสรุป Feedback &amp; Action Plan พื้นที่ BMA5 (8 ธ.ค. 2026) · รอบ 1–13 ธ.ค. BMA V ยังเป็น Bottom จึงยังใช้แผนเดิมต่อ ตัวเลขในแผนอัปเดตเป็นข้อมูลล่าสุด (13–14 ธ.ค.) · วันที่และเป้าที่ 15 / 22 ธ.ค. เป็นค่าที่เสนอ</p>
+      <p className="fb-src">Action จากการสรุปกับทีมพื้นที่ BMA V และสรุป Feedback &amp; Action Plan พื้นที่ BMA5 (8 ธ.ค. 2026) · รอบ 1–13 ธ.ค. BMA V ยังเป็น Bottom จึงยังใช้แผนเดิมต่อ ตัวเลขในแผนอัปเดตเป็นข้อมูลล่าสุด (13–14 ธ.ค.) · วันที่และเป้าที่ 17 / 20 ธ.ค. เป็นค่าที่เสนอ</p>
     </section>
 
     {kind === "POST" && (() => {
@@ -280,6 +282,41 @@ export default function Feedback({ kind }: { kind: Kind }) {
           <tbody>{[...entry, ...iph].map((k) => <tr key={k.sku} className={k.kind === "iPhone" ? "fb-me" : ""}><td className="l">{k.sku}{k.kind === "iPhone" ? " + Platinum 1699" : " (Bundle โปร 699)"}</td><td>{fmt(k.sold)}</td><td>{fmt(Math.ceil(k.units / P.days))}</td><td><b>{k.units}</b></td></tr>)}</tbody>
         </table></div>
         <p className="fb-src">เป้า: ปิด Run Rate ≥ 80% ต้องทำ ≈ {fmt(P.newPace)} บาท/วัน ตั้งแต่ 14 ธ.ค. (ใกล้วันที่ดีที่สุดของเดือน {fmt(P.best)}) · เพิ่มจากยอดรายวันปัจจุบัน {fmt(P.avg)} บาท/วัน กระจายให้สาขาตามสัดส่วน Gap · iPhone + Platinum 1699 = {pct(P.att)} ของยอดขาย iPhone ที่คาดไว้ (ขายอยู่ราว {fmt1(P.iphPace)} เครื่อง/วัน) · เบอร์มงคลตาม Gap จริงของสาขา · ที่เหลือเป็นโปร 699 ขึ้นไป : Bundle Entry + โปร 699 = 80 : 20 (ค่าที่เสนอ ปรับได้) · SKU แบ่งตามสัดส่วนยอดขายจริง ธ.ค. · ที่มา: Sales Summary / Device Model ณ 14 ธ.ค., Google Sheet ยอดร้าน 1–13 ธ.ค., Lucky Number 1–13 ธ.ค.</p>
+      </section>;
+    })()}
+    {kind === "TOL" && (() => {
+      const GOAL = 0.9, CONV = 100, MIN_CALLS = 5; // เป้าปิด Run Rate 90% · สมมติ 100 สายต่อ 1 Link · โทรขั้นต่ำ 5 สาย/คน/วัน
+      const dl = month.days - DAYS;
+      const rows = shops.map((x) => {
+        const [ns, np] = NO_SALES.TOL[x.name] ?? [0, 0];
+        const avg = x.actual / DAYS, need = (GOAL * x.target - x.actual) / dl;
+        const add = Math.max(0, Math.ceil((need - avg) * dl - 1e-9));
+        const first = Math.min(ns, add), tele = add - first;
+        const calls = tele > 0 ? Math.ceil(tele * CONV / dl) : 0;
+        const perP = tele > 0 && np > 0 ? Math.max(MIN_CALLS, Math.ceil(calls / np)) : 0;
+        return { ...x, ns, np, add, first, tele, calls, perP, close: x.actual + avg * dl + add };
+      }).sort((a, b) => b.add - a.add);
+      const T = rows.reduce((o, x) => ({ add: o.add + x.add, first: o.first + x.first, tele: o.tele + x.tele, calls: o.calls + x.calls, close: o.close + x.close, target: o.target + x.target, np: o.np + x.np, ns: o.ns + x.ns }), { add: 0, first: 0, tele: 0, calls: 0, close: 0, target: 0, np: 0, ns: 0 });
+      const perDay = (v: number) => fmt1(Math.ceil(v / dl * 10 - 1e-9) / 10);
+      const avgNow = tot.actual / DAYS;
+      return <section className="fb-sec">
+        <h2><b>4.1</b> Action เพิ่มยอด TOL <small>(14–31 ธ.ค. · เป้าปิด Run Rate ≥ {Math.round(GOAL * 100)}%)</small></h2>
+        <p className="fb-lead">เพิ่มวันละ <b>{perDay(T.add)} Link</b> รวม <b>{fmt(T.add)} Link</b> ใน {dl} วัน → ยอดรายวันจาก {fmt1(avgNow)} เป็น ≈ {fmt1(avgNow + Math.ceil(T.add / dl * 10) / 10)} Link/วัน → Run Rate ปิดเดือน ≈ <b>{fmt1(T.close)} Link ({pct(T.close / T.target)})</b></p>
+        <div className="fb-tbox"><table className="fb-table">
+          <thead><tr><th className="l">สาขา</th><th>เพิ่ม Link/วัน</th><th>รวมเพิ่ม</th><th>ยอดแรก No Sales (คน)</th><th>Telesales (Link)</th><th>เป้าโทร/คน/วัน</th><th>Run Rate ปิด</th><th>%RR ปิด</th></tr></thead>
+          <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{x.name.replace("True Shop ", "")}</td><td>{x.add > 0 ? perDay(x.add) : "รักษาระดับ"}</td><td>{fmt(x.add)}</td><td>{x.first > 0 ? fmt(x.first) : "—"}</td><td>{x.tele > 0 ? fmt(x.tele) : "—"}</td><td>{x.perP > 0 ? `${x.perP} สาย (${x.np} คน)` : "—"}</td><td>{fmt1(x.close)}</td><td className={x.close / x.target >= GOAL - 0.005 ? "fb-g" : "fb-r"}>{pct(x.close / x.target)}</td></tr>)}</tbody>
+          <tfoot><tr><th className="l">BMA V รวม</th><td>{perDay(T.add)}</td><td>{fmt(T.add)}</td><td>{fmt(T.first)}</td><td>{fmt(T.tele)}</td><td>≈ {fmt(T.calls)} สาย/วัน</td><td>{fmt1(T.close)}</td><td>{pct(T.close / T.target)}</td></tr></tfoot>
+        </table></div>
+        <h3>Approach รายคน</h3>
+        <div className="fb-tbox"><table className="fb-table">
+          <thead><tr><th className="l">กลุ่ม</th><th>เป้าโทร/วัน</th><th>วิธีเก็บยอด</th><th>เช็กทุกสิ้นวัน (CFR Indy)</th></tr></thead>
+          <tbody>
+            <tr><td className="l">No Sales ({T.ns} คน)</td><td>≥ 10 สาย</td><td className="l">หัวหน้าประกบ โทรฐานลูกค้าเดิม เสนอโปรใหม่ 579 (เน็ต+กล่องทีวี) ส่งลิงก์ TOL ทันทีหลังวางสาย ปิด Link แรกให้ได้ภายใน 3 วัน</td><td className="l">ได้ยอดแรกครบทุกคนภายใน 20 ธ.ค.</td></tr>
+            <tr><td className="l">RR_Multi (ต่ำกว่าเป้า)</td><td>≥ {MIN_CALLS} สาย</td><td className="l">โทรลูกค้า Postpaid / ซิมรายปีที่ยังไม่มี TOL พร้อมเช็กสถานะอาคาร Fiber ก่อนเสนอ แล้วส่งลิงก์ TOL ทุกสาย</td><td className="l">จำนวนสาย · ลิงก์ที่ส่ง · Link ที่ปิด</td></tr>
+            <tr><td className="l">RR_ITF / Ret_chpn_1</td><td>≥ {MIN_CALLS} สาย</td><td className="l">เสนอ TOL ร่วมตอนลูกค้าเข้าร้านทุกราย (Cross-sell) และโทรตามลูกค้าที่ให้ข้อมูลไว้ในวันก่อน</td><td className="l">Link ที่ปิดต่อวัน</td></tr>
+          </tbody>
+        </table></div>
+        <p className="fb-src">เป้า: ปิด Run Rate ≥ {Math.round(GOAL * 100)}% ต้องทำ ≈ {fmt1(needDay90(tot, GOAL, dl))} Link/วัน ตั้งแต่ 14 ธ.ค. · เพิ่มเฉพาะสาขาที่ยอดรายวันปัจจุบันยังไม่ถึงจังหวะที่ต้องทำ สาขาที่ถึงแล้วให้รักษาระดับ · เป้าโทรเป็นค่าประมาณ สมมติ {CONV} สายต่อ 1 Link (ปรับตามอัตราปิดจริง) และโทรขั้นต่ำ {MIN_CALLS} สาย/คน/วัน · ยอดแรก No Sales = 1 Link ต่อคนที่ยังไม่มียอด (ไม่นับพนักงานลา/ลาออก/ใหม่)</p>
       </section>;
     })()}
   </main>;
