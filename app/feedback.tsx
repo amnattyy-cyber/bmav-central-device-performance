@@ -38,11 +38,11 @@ const MONGKOL = {
   types: [["RR_Multi", 63, 432, 96, 20], ["Ret_chpn_1", 37, 281, 89, 4], ["RR_ITF", 21, 156, 90, 1], ["RR_ITF_Apple", 9, 72, 46, 0]] as [string, number, number, number, number][],
 };
 
-// แผนเพิ่มยอด Postpaid ราย Plan × SKU × สาขา — คิดแบบ Revenue ที่ทำได้จริง (ยกยอดรายวันให้ถึงค่าเฉลี่ย 5 วันที่ดีที่สุดของ ธ.ค.) · ค่าที่เสนอ ปรับได้
+// Action เพิ่มยอด Postpaid ราย Plan × SKU × สาขา — ตั้งเป้าปิด Run Rate ≥ 80% · โปร 699 ขึ้นไป (ตัด 499) · ค่าที่เสนอ ปรับได้
 const POST_PLAN = {
-  days: 18, avg: 51501, top5: 62652, fullNeed: 94823, best: 69514, ticket: 595, att: 0.05, iphPace: 44.4, price: { p599: 599, p499: 499, plat: 1699, lucky: 595 },
-  skus: [{"sku": "Galaxy A08", "sold": 198, "units": 26, "kind": "Entry"}, {"sku": "TECNO POP 20C", "sold": 74, "units": 9, "kind": "Entry"}, {"sku": "OPPO A6C", "sold": 21, "units": 3, "kind": "Entry"}, {"sku": "VIVO Y05", "sold": 16, "units": 0, "kind": "Entry"}, {"sku": "iPhone 18 Pro Max 256GB", "sold": 246, "units": 21, "kind": "iPhone"}, {"sku": "iPhone 18 Pro Max 512GB", "sold": 96, "units": 8, "kind": "iPhone"}, {"sku": "iPhone 18 Pro 256GB", "sold": 56, "units": 4, "kind": "iPhone"}, {"sku": "iPhone 17 Pro Max 256GB", "sold": 54, "units": 1, "kind": "iPhone"}] as { sku: string; sold: number; units: number; kind: string }[],
-  shops: [{"shop": "Central Rama 9", "gap": 117329, "add": 30200, "lucky": 11, "p599": 19, "p499": 11, "bundle": 8, "plat": 2, "sub": 51, "rev": 31605, "sku": [5, 2, 1, 0, 1, 1, 0, 0]}, {"shop": "Central Rama 3", "gap": 116490, "add": 29984, "lucky": 8, "p599": 16, "p499": 9, "bundle": 6, "plat": 4, "sub": 43, "rev": 29225, "sku": [4, 2, 0, 0, 2, 1, 1, 0]}, {"shop": "Central World 4Fl.", "gap": 93653, "add": 24106, "lucky": 9, "p599": 0, "p499": 0, "bundle": 0, "plat": 11, "sub": 20, "rev": 24044, "sku": [0, 0, 0, 0, 6, 2, 2, 1]}, {"shop": "Central Festival East Ville", "gap": 91975, "add": 23674, "lucky": 20, "p599": 2, "p499": 2, "bundle": 1, "plat": 5, "sub": 30, "rev": 23190, "sku": [1, 0, 0, 0, 3, 1, 1, 0]}, {"shop": "Mahboon Krong 4Fl.", "gap": 82877, "add": 21332, "lucky": 0, "p599": 14, "p499": 8, "bundle": 5, "plat": 3, "sub": 30, "rev": 20470, "sku": [3, 1, 1, 0, 2, 1, 0, 0]}, {"shop": "Emquartier", "gap": 73986, "add": 19044, "lucky": 0, "p599": 11, "p499": 6, "bundle": 4, "plat": 3, "sub": 24, "rev": 17076, "sku": [3, 1, 0, 0, 2, 1, 0, 0]}, {"shop": "Silom Complex", "gap": 70341, "add": 18105, "lucky": 2, "p599": 15, "p499": 9, "bundle": 6, "plat": 1, "sub": 33, "rev": 19959, "sku": [4, 2, 0, 0, 1, 0, 0, 0]}, {"shop": "Chamchuri Square 1", "gap": 52516, "add": 13518, "lucky": 0, "p599": 11, "p499": 7, "bundle": 5, "plat": 1, "sub": 24, "rev": 14776, "sku": [3, 1, 1, 0, 1, 0, 0, 0]}, {"shop": "Terminal 21", "gap": 24729, "add": 6365, "lucky": 0, "p599": 4, "p499": 2, "bundle": 1, "plat": 1, "sub": 8, "rev": 5692, "sku": [1, 0, 0, 0, 1, 0, 0, 0]}, {"shop": "Supreme Complex (D)", "gap": 17763, "add": 4572, "lucky": 3, "p599": 2, "p499": 2, "bundle": 1, "plat": 0, "sub": 8, "rev": 4580, "sku": [1, 0, 0, 0, 0, 0, 0, 0]}, {"shop": "Central Rama 9 4Fl.", "gap": 15370, "add": 3956, "lucky": 0, "p599": 1, "p499": 1, "bundle": 0, "plat": 2, "sub": 4, "rev": 4496, "sku": [0, 0, 0, 0, 1, 1, 0, 0]}, {"shop": "Lotus's Ramindra", "gap": 7978, "add": 2054, "lucky": 0, "p599": 2, "p499": 1, "bundle": 1, "plat": 0, "sub": 4, "rev": 2296, "sku": [1, 0, 0, 0, 0, 0, 0, 0]}, {"shop": "Fortune Town 1Fl.", "gap": 7758, "add": 1997, "lucky": 1, "p599": 0, "p499": 0, "bundle": 0, "plat": 1, "sub": 2, "rev": 2294, "sku": [0, 0, 0, 0, 1, 0, 0, 0]}, {"shop": "Makro Sri Ayutthaya", "gap": 4794, "add": 1234, "lucky": 3, "p599": 0, "p499": 0, "bundle": 0, "plat": 0, "sub": 3, "rev": 1785, "sku": [0, 0, 0, 0, 0, 0, 0, 0]}, {"shop": "Lotus's Rama 4", "gap": 2236, "add": 576, "lucky": 0, "p599": 1, "p499": 0, "bundle": 0, "plat": 0, "sub": 1, "rev": 599, "sku": [0, 0, 0, 0, 0, 0, 0, 0]}] as { shop: string; gap: number; add: number; lucky: number; p599: number; p499: number; bundle: number; plat: number; sub: number; rev: number; sku: number[] }[],
+  days: 18, avg: 51501, newPace: 68419, best: 69514, target: 2376330, actual: 669515, att: 0.05, iphPace: 44.4, price: { p699: 699, plat: 1699, lucky: 595 },
+  skus: [{"sku": "Galaxy A08", "sold": 198, "units": 37, "kind": "Entry"}, {"sku": "TECNO POP 20C", "sold": 74, "units": 14, "kind": "Entry"}, {"sku": "OPPO A6C", "sold": 21, "units": 4, "kind": "Entry"}, {"sku": "VIVO Y05", "sold": 16, "units": 0, "kind": "Entry"}, {"sku": "iPhone 18 Pro Max 256GB", "sold": 246, "units": 22, "kind": "iPhone"}, {"sku": "iPhone 18 Pro Max 512GB", "sold": 96, "units": 8, "kind": "iPhone"}, {"sku": "iPhone 18 Pro 256GB", "sold": 56, "units": 4, "kind": "iPhone"}, {"sku": "iPhone 17 Pro Max 256GB", "sold": 54, "units": 1, "kind": "iPhone"}] as { sku: string; sold: number; units: number; kind: string }[],
+  shops: [{"shop": "Central Rama 9", "gap": 117329, "rr": 65648, "add": 45820, "lucky": 17, "p699": 38, "bundle": 9, "plat": 2, "sub": 66, "rev": 46366, "sku": [6, 2, 1, 0, 1, 1, 0, 0], "close": 112014, "target": 182977}, {"shop": "Central Rama 3", "gap": 116490, "rr": 154412, "add": 45492, "lucky": 13, "p699": 36, "bundle": 9, "plat": 4, "sub": 62, "rev": 45986, "sku": [6, 2, 1, 0, 2, 1, 1, 0], "close": 200398, "target": 270902}, {"shop": "Central World 4Fl.", "gap": 93653, "rr": 263272, "add": 36574, "lucky": 15, "p699": 10, "bundle": 3, "plat": 11, "sub": 39, "rev": 36701, "sku": [2, 1, 0, 0, 6, 2, 2, 1], "close": 299973, "target": 356925}, {"shop": "Central Festival East Ville", "gap": 91975, "rr": 179878, "add": 35918, "lucky": 31, "p699": 10, "bundle": 3, "plat": 5, "sub": 49, "rev": 36027, "sku": [2, 1, 0, 0, 3, 1, 1, 0], "close": 215905, "target": 271852}, {"shop": "Mahboon Krong 4Fl.", "gap": 82877, "rr": 77525, "add": 32365, "lucky": 0, "p699": 32, "bundle": 8, "plat": 3, "sub": 43, "rev": 33057, "sku": [5, 2, 1, 0, 2, 1, 0, 0], "close": 110582, "target": 160402}, {"shop": "Emquartier", "gap": 73986, "rr": 211887, "add": 28893, "lucky": 0, "p699": 28, "bundle": 7, "plat": 3, "sub": 38, "rev": 29562, "sku": [5, 2, 0, 0, 2, 1, 0, 0], "close": 241449, "target": 285873}, {"shop": "Silom Complex", "gap": 70341, "rr": 70101, "add": 27470, "lucky": 4, "p699": 27, "bundle": 7, "plat": 1, "sub": 39, "rev": 27845, "sku": [5, 2, 0, 0, 1, 0, 0, 0], "close": 97946, "target": 140441}, {"shop": "Chamchuri Square 1", "gap": 52516, "rr": 38497, "add": 20509, "lucky": 0, "p699": 22, "bundle": 5, "plat": 1, "sub": 28, "rev": 20572, "sku": [3, 1, 1, 0, 1, 0, 0, 0], "close": 59069, "target": 91013}, {"shop": "Terminal 21", "gap": 24729, "rr": 170130, "add": 9657, "lucky": 0, "p699": 10, "bundle": 2, "plat": 1, "sub": 13, "rev": 10087, "sku": [1, 1, 0, 0, 1, 0, 0, 0], "close": 180217, "target": 194859}, {"shop": "Supreme Complex (D)", "gap": 17763, "rr": 13130, "add": 6937, "lucky": 4, "p699": 6, "bundle": 1, "plat": 0, "sub": 11, "rev": 7273, "sku": [1, 0, 0, 0, 0, 0, 0, 0], "close": 20403, "target": 30892}, {"shop": "Central Rama 9 4Fl.", "gap": 15370, "rr": 307811, "add": 6002, "lucky": 0, "p699": 2, "bundle": 0, "plat": 3, "sub": 5, "rev": 6495, "sku": [0, 0, 0, 0, 2, 1, 0, 0], "close": 314306, "target": 323181}, {"shop": "Lotus's Ramindra", "gap": 7978, "rr": 3904, "add": 3116, "lucky": 2, "p699": 2, "bundle": 1, "plat": 0, "sub": 5, "rev": 3287, "sku": [1, 0, 0, 0, 0, 0, 0, 0], "close": 7191, "target": 11882}, {"shop": "Fortune Town 1Fl.", "gap": 7758, "rr": 26224, "add": 3030, "lucky": 3, "p699": 0, "bundle": 0, "plat": 1, "sub": 4, "rev": 3484, "sku": [0, 0, 0, 0, 1, 0, 0, 0], "close": 29708, "target": 33982}, {"shop": "Makro Sri Ayutthaya", "gap": 4794, "rr": 4474, "add": 1872, "lucky": 4, "p699": 0, "bundle": 0, "plat": 0, "sub": 4, "rev": 2380, "sku": [0, 0, 0, 0, 0, 0, 0, 0], "close": 6854, "target": 9268}, {"shop": "Lotus's Rama 4", "gap": 2236, "rr": 9646, "add": 873, "lucky": 0, "p699": 2, "bundle": 0, "plat": 0, "sub": 2, "rev": 1398, "sku": [0, 0, 0, 0, 0, 0, 0, 0], "close": 11044, "target": 11882}] as unknown as { shop: string; target: number; rr: number; add: number; lucky: number; p699: number; bundle: number; plat: number; sub: number; rev: number; close: number; sku: number[] }[],
 };
 
 type PdtRow = { type: string; people: number; target: number; pdt: number; ach: number; noSales: number; low: number };
@@ -76,11 +76,11 @@ const CONTENT: Record<Kind, Content> = {
     ],
     evidence: "RR_Multi ทำได้ 37.4% ของเป้ารายคน และ 51 จาก 61 คนต่ำกว่า 50% ของเป้า (BMA V รวม 49.4% เฉลี่ย 15 Area 72.4%)",
     plan: [
-      ["9 ธ.ค. → ทุกวัน", "Telesales ฐานลูกค้าเดิม: โปร 499–599, เบอร์มงคล, แพ็กหนีน้ำ", "RM / ทีมขายหน้าร้าน", "สายโทร/คน/วัน · Revenue ที่ปิดได้"],
+      ["9 ธ.ค. → ทุกวัน", "Telesales ฐานลูกค้าเดิม: โปร 699 ขึ้นไป (รวมโปรหนีน้ำ), เบอร์มงคล, iPhone + Platinum 1699", "RM / ทีมขายหน้าร้าน", "สายโทร/คน/วัน · Revenue ที่ปิดได้"],
       ["9 ธ.ค. → ทุกสิ้นวัน", "ติดตาม CFR Indy รายคนทุกสิ้นวัน", "RM", "No Sales 9 (7 ธ.ค.) → 5 (14 ธ.ค.) → 0 คน ภายใน 22 ธ.ค."],
       ["9–13 ธ.ค.", "เบอร์มงคล: เสนอเบอร์มงคลกับลูกค้า Postpaid ทุกราย · เร่งสาขาที่ยังไม่มียอด (U Chu Liang 0 ยอด จาก 2 คน), Central Festival East Ville (No Sales 4 จาก 16) และ RR_Multi 20 คนที่ยังไม่มียอดให้ได้ยอดแรก", "RM / ทีมขายหน้าร้าน", "No Sales เบอร์มงคล 63 (6 ธ.ค.) → 25 (13 ธ.ค.) · เป้า ≤45 (15 ธ.ค.) และ ≤30 (22 ธ.ค.)"],
       ["9–22 ธ.ค.", "หัวหน้างานประกบกลุ่ม Bottom และ Multi-skill", "RM", "PDT RR_Multi 8,836 (7 ธ.ค.) → 8,375 (14 ธ.ค.) → 13,000 บาท/คน"],
-      ["10 ธ.ค. → ทุกวัน", "ลูกค้า Dtac รายเดือนเดิมที่เปลี่ยนโปรยาก: เสนอ Device Bundle รุ่นเริ่มต้น ร่วมกับ PC ในร้าน (เช่น Samsung)", "RM / ทีมขายหน้าร้าน", "ยอด Device Bundle ต่อวัน"],
+      ["10 ธ.ค. → ทุกวัน", "ลูกค้า Dtac รายเดือนเดิมที่เปลี่ยนโปรยาก: เสนอ Device Bundle รุ่นเริ่มต้น (Entry) + โปร 699 ร่วมกับ PC ในร้าน (เช่น Samsung)", "RM / ทีมขายหน้าร้าน", "ยอด Device Bundle ต่อวัน"],
     ],
     follow: [["%RR Revenue", "69.9%", "", "80%", "90%"], ["No Sales (คน)", "9", "5", "0", "0"], ["PDT RR_Multi (บาท/คน)", "8,836", "8,375", "11,000", "13,000"], ["เบอร์มงคล No Sales (คน)", "63 (1–6 ธ.ค.)", "25", "≤45", "≤30"]],
   },
@@ -250,43 +250,35 @@ export default function Feedback({ kind }: { kind: Kind }) {
     </section>
 
     {kind === "POST" && (() => {
-      const P = POST_PLAN, z = { gap: 0, add: 0, lucky: 0, p599: 0, p499: 0, bundle: 0, plat: 0, sub: 0, rev: 0 };
-      const tt = P.shops.reduce((o, x) => ({ gap: o.gap + x.gap, add: o.add + x.add, lucky: o.lucky + x.lucky, p599: o.p599 + x.p599, p499: o.p499 + x.p499, bundle: o.bundle + x.bundle, plat: o.plat + x.plat, sub: o.sub + x.sub, rev: o.rev + x.rev }), z);
-      const lever: [string, string, number, number][] = [
-        ["เบอร์มงคล (Postpaid)", `≈ ${fmt(P.price.lucky)}`, tt.lucky, tt.lucky * P.price.lucky], ["โปร 599 (Telesales / หน้าร้าน)", "599", tt.p599, tt.p599 * P.price.p599],
-        ["โปร 499 (Telesales / แพ็กหนีน้ำ)", "499", tt.p499, tt.p499 * P.price.p499], ["Dtac Device Bundle รุ่นเริ่มต้น (Android)", "599", tt.bundle, tt.bundle * P.price.p599],
+      const P = POST_PLAN;
+      const tt = P.shops.reduce((o, x) => ({ lucky: o.lucky + x.lucky, p699: o.p699 + x.p699, bundle: o.bundle + x.bundle, plat: o.plat + x.plat, sub: o.sub + x.sub, rev: o.rev + x.rev, close: o.close + x.close, target: o.target + x.target }), { lucky: 0, p699: 0, bundle: 0, plat: 0, sub: 0, rev: 0, close: 0, target: 0 });
+      const closeAll = P.actual + P.avg * P.days + tt.rev;
+      const actions: [string, string, number, number][] = [
+        ["เบอร์มงคล (Postpaid)", "≈ " + fmt(P.price.lucky), tt.lucky, tt.lucky * P.price.lucky],
+        ["โปร 699 ขึ้นไป (Telesales / หน้าร้าน · รวมโปรหนีน้ำ)", "699+", tt.p699, tt.p699 * P.price.p699],
+        ["Device Bundle รุ่นเริ่มต้น (Entry) + โปร 699", "699", tt.bundle, tt.bundle * P.price.p699],
         ["iPhone + เบอร์ Platinum 1699", "1,699", tt.plat, tt.plat * P.price.plat]];
       const entry = P.skus.filter((k) => k.kind === "Entry"), iph = P.skus.filter((k) => k.kind === "iPhone");
-      const projected = tot.actual + P.top5 * P.days;
       return <section className="fb-sec">
-        <h2><b>4.1</b> แผนเพิ่มยอด Postpaid: แผนไหน · SKU ไหน · สาขาไหน <small>(14–31 ธ.ค. · คิดเป็น Revenue)</small></h2>
-        <p className="fb-lead">ยอดรายวันตอนนี้เฉลี่ย {fmt(P.avg)} บาท/วัน แต่ถ้าจะถึงเป้าเดือนต้องทำ {fmt(P.fullNeed)} บาท/วัน ซึ่งสูงกว่าวันที่ดีที่สุดของเดือน ({fmt(P.best)}) จึงตั้งเป้าที่ทำได้จริง: ยกยอดรายวันให้ถึงค่าเฉลี่ย 5 วันที่ดีที่สุดของ ธ.ค. = <b>{fmt(P.top5)} บาท/วัน</b> (+{fmt(P.top5 - P.avg)} บาท/วัน, +{((P.top5 / P.avg - 1) * 100).toFixed(0)}%) → เพิ่ม ≈ <b>{fmt(tt.add)} บาท</b> ใน {P.days} วัน คิดเป็น Run Rate สิ้นเดือนราว <b>{pct(projected / tot.target)}</b> ของเป้า (ตอนนี้ {pct(ach)})</p>
+        <h2><b>4.1</b> Action เพิ่มยอด Postpaid <small>(14–31 ธ.ค. · เป้าปิด Run Rate ≥ 80%)</small></h2>
+        <p className="fb-lead">เพิ่มวันละ <b>{fmt(tt.rev / P.days)} บาท</b> รวม <b>{fmt(tt.rev)} บาท</b> ใน {P.days} วัน → ยอดรายวันจาก {fmt(P.avg)} เป็น ≈ {fmt(P.avg + tt.rev / P.days)} บาท/วัน → Run Rate ปิดเดือน ≈ <b>{fmt(closeAll)} บาท = {pct(closeAll / P.target)}</b> ของเป้า (ตอนนี้ {pct(ach)})</p>
         <div className="fb-tbox"><table className="fb-table">
-          <thead><tr><th className="l">แผน</th><th>ราคา/Sub (บาท)</th><th>Sub ที่ต้องเพิ่ม</th><th>Sub/วัน</th><th>Revenue เพิ่ม (บาท)</th><th>บาท/วัน</th></tr></thead>
-          <tbody>{lever.map(([n, pr, sub, rev]) => <tr key={n}><td className="l">{n}</td><td>{pr}</td><td><b>{fmt(sub)}</b></td><td>{fmt1(sub / P.days)}</td><td>{fmt(rev)}</td><td>{fmt(rev / P.days)}</td></tr>)}</tbody>
-          <tfoot><tr><th className="l">รวม</th><td></td><td>{fmt(tt.sub)}</td><td>{fmt1(tt.sub / P.days)}</td><td>{fmt(tt.rev)}</td><td>{fmt(tt.rev / P.days)}</td></tr></tfoot>
+          <thead><tr><th className="l">Action</th><th>ราคา/Sub (บาท)</th><th>เพิ่ม Sub/วัน</th><th>เพิ่ม บาท/วัน</th><th>รวม Sub</th><th>รวม บาท</th></tr></thead>
+          <tbody>{actions.map(([n, pr, sub, rev]) => <tr key={n}><td className="l">{n}</td><td>{pr}</td><td>{fmt1(sub / P.days)}</td><td>{fmt(rev / P.days)}</td><td><b>{fmt(sub)}</b></td><td>{fmt(rev)}</td></tr>)}</tbody>
+          <tfoot><tr><th className="l">รวม</th><td></td><td>{fmt1(tt.sub / P.days)}</td><td>{fmt(tt.rev / P.days)}</td><td>{fmt(tt.sub)}</td><td>{fmt(tt.rev)}</td></tr></tfoot>
         </table></div>
-        <h3>รายสาขา (เรียงตาม Gap มาก → น้อย)</h3>
+        <h3>รายสาขา</h3>
         <div className="fb-tbox"><table className="fb-table">
-          <thead><tr><th className="l">สาขา</th><th>Gap เต็ม (บาท)</th><th>Revenue ที่ต้องเพิ่ม (บาท)</th><th>Sub รวม</th><th>เบอร์มงคล</th><th>โปร 599</th><th>โปร 499</th><th>Bundle Android</th><th>iPhone + Platinum 1699</th><th>Revenue ตามแผน (บาท)</th></tr></thead>
-          <tbody>{P.shops.map((x) => <tr key={x.shop}><td className="l">{x.shop}</td><td>{fmt(x.gap)}</td><td>{fmt(x.add)}</td><td><b>{x.sub}</b></td><td>{x.lucky}</td><td>{x.p599}</td><td>{x.p499}</td><td>{x.bundle}</td><td>{x.plat}</td><td>{fmt(x.rev)}</td></tr>)}</tbody>
-          <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(tt.gap)}</td><td>{fmt(tt.add)}</td><td>{tt.sub}</td><td>{tt.lucky}</td><td>{tt.p599}</td><td>{tt.p499}</td><td>{tt.bundle}</td><td>{tt.plat}</td><td>{fmt(tt.rev)}</td></tr></tfoot>
+          <thead><tr><th className="l">สาขา</th><th>เพิ่ม บาท/วัน</th><th>รวมเพิ่ม (บาท)</th><th>Run Rate ปิด (บาท)</th><th>%RR ปิด</th></tr></thead>
+          <tbody>{P.shops.map((x) => <tr key={x.shop}><td className="l">{x.shop}</td><td>{fmt(x.rev / P.days)}</td><td>{fmt(x.rev)}</td><td>{fmt(x.close)}</td><td className={x.target > 0 && x.close / x.target >= 0.8 ? "fb-g" : "fb-r"}>{x.target > 0 ? pct(x.close / x.target) : "—"}</td></tr>)}</tbody>
+          <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(tt.rev / P.days)}</td><td>{fmt(tt.rev)}</td><td>{fmt(closeAll)}</td><td>{pct(closeAll / P.target)}</td></tr></tfoot>
         </table></div>
-        <h3>SKU Device ที่ต้องดัน (ต่อ Bundle / iPhone + Platinum)</h3>
-        <div className="fb-split">
-          <div className="fb-tbox"><table className="fb-table">
-            <thead><tr><th className="l">SKU</th><th>ขายแล้ว ธ.ค.</th><th>เป้าเพิ่ม (เครื่อง)</th><th>เครื่อง/วัน</th></tr></thead>
-            <tbody>{[...entry, ...iph].map((k) => <tr key={k.sku} className={k.kind === "iPhone" ? "fb-me" : ""}><td className="l">{k.sku}{k.kind === "iPhone" ? " + Platinum 1699" : " (Bundle)"}</td><td>{fmt(k.sold)}</td><td><b>{k.units}</b></td><td>{fmt1(k.units / P.days)}</td></tr>)}</tbody>
-          </table></div>
-        </div>
-        <h3>จำนวนเครื่องรายสาขา แยก SKU</h3>
-        <div>
-          <div className="fb-tbox"><table className="fb-table">
-            <thead><tr><th className="l">สาขา</th>{entry.map((k) => <th key={k.sku}>{k.sku}</th>)}{iph.map((k) => <th key={k.sku}>{k.sku.replace("iPhone ", "iPH ").replace(" Pro Max", " PM")}</th>)}</tr></thead>
-            <tbody>{P.shops.filter((x) => x.sku.some((v) => v > 0)).map((x) => <tr key={x.shop}><td className="l">{x.shop}</td>{x.sku.map((v, i) => <td key={i}>{v || "–"}</td>)}</tr>)}</tbody>
-          </table></div>
-        </div>
-        <p className="fb-src">วิธีคำนวณ: เป้าที่ทำได้จริง = ยกยอดรายวันจากเฉลี่ย {fmt(P.avg)} เป็น {fmt(P.top5)} บาท/วัน (ค่าเฉลี่ย 5 วันที่ดีที่สุดของ ธ.ค.) กระจายให้สาขาตามสัดส่วน Gap · iPhone + Platinum 1699 = {pct(P.att)} ของยอดขาย iPhone ที่คาดไว้ในช่วงที่เหลือ (ขายอยู่ราว {fmt1(P.iphPace)} เครื่อง/วัน) ที่เหลือแปลงเป็น Sub ด้วยรายได้เฉลี่ย/Sub ของสาขา แล้วแบ่ง เบอร์มงคล (ตาม Gap จริงของสาขา) · ส่วนที่เหลือ โปร 599 : โปร 499 : Bundle Android = 50 : 30 : 20 (ค่าที่เสนอ ปรับได้) · SKU แบ่งตามสัดส่วนยอดขายจริง ธ.ค. · Revenue ตามแผน = Sub × ราคาแผน ± ปัดเศษ · ที่มา: Sales Summary / Device Model ณ 14 ธ.ค., Google Sheet ยอดร้าน 1–13 ธ.ค., Lucky Number 1–13 ธ.ค.</p>
+        <h3>SKU Device</h3>
+        <div className="fb-tbox"><table className="fb-table">
+          <thead><tr><th className="l">SKU</th><th>ขายแล้ว ธ.ค.</th><th>เพิ่มเครื่อง/วัน</th><th>รวมเครื่อง</th></tr></thead>
+          <tbody>{[...entry, ...iph].map((k) => <tr key={k.sku} className={k.kind === "iPhone" ? "fb-me" : ""}><td className="l">{k.sku}{k.kind === "iPhone" ? " + Platinum 1699" : " (Bundle โปร 699)"}</td><td>{fmt(k.sold)}</td><td>{fmt1(k.units / P.days)}</td><td><b>{k.units}</b></td></tr>)}</tbody>
+        </table></div>
+        <p className="fb-src">เป้า: ปิด Run Rate ≥ 80% ต้องทำ ≈ {fmt(P.newPace)} บาท/วัน ตั้งแต่ 14 ธ.ค. (ใกล้วันที่ดีที่สุดของเดือน {fmt(P.best)}) · เพิ่มจากยอดรายวันปัจจุบัน {fmt(P.avg)} บาท/วัน กระจายให้สาขาตามสัดส่วน Gap · iPhone + Platinum 1699 = {pct(P.att)} ของยอดขาย iPhone ที่คาดไว้ (ขายอยู่ราว {fmt1(P.iphPace)} เครื่อง/วัน) · เบอร์มงคลตาม Gap จริงของสาขา · ที่เหลือเป็นโปร 699 ขึ้นไป : Bundle Entry + โปร 699 = 80 : 20 (ค่าที่เสนอ ปรับได้) · SKU แบ่งตามสัดส่วนยอดขายจริง ธ.ค. · ที่มา: Sales Summary / Device Model ณ 14 ธ.ค., Google Sheet ยอดร้าน 1–13 ธ.ค., Lucky Number 1–13 ธ.ค.</p>
       </section>;
     })()}
   </main>;
