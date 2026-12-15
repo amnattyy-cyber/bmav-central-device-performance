@@ -3,7 +3,13 @@ Usage: python3 scripts/mongkol_update.py <Lucky_Number_by_Employee.xlsx> [--area
 import argparse, json, re, datetime, pandas as pd
 ap = argparse.ArgumentParser(); ap.add_argument('xlsx'); ap.add_argument('--area', default='BMA V - Central'); a = ap.parse_args()
 x = pd.ExcelFile(a.xlsx)
-sheet = next(s for s in x.sheet_names if s.lower().startswith('lucky') and 'transaction' not in s.lower())
+cands = [s for s in x.sheet_names if s.lower().startswith('lucky') and 'transaction' not in s.lower()]
+if not cands:  # ไฟล์รายเดือน (Lucky_Number_Monthly_...): ใช้ชีตเดือนล่าสุดที่มีคอลัมน์ Target เช่น 'Dec 2026_1-13'
+    def has_target(s):
+        r = pd.read_excel(x, s, header=None, nrows=10)
+        return any('emp_id8' in [str(v).strip() for v in r.iloc[i]] and 'Target' in [str(v).strip() for v in r.iloc[i]] for i in range(len(r)))
+    cands = [s for s in reversed(x.sheet_names) if re.match(r'[A-Za-z]{3}\s*\d{4}', s) and has_target(s)][:1]
+sheet = cands[0]
 raw = pd.read_excel(x, sheet, header=None, nrows=10)
 hdr = next(i for i in range(len(raw)) if 'emp_id8' in [str(v).strip() for v in raw.iloc[i]])  # บางไฟล์มีแถว subtotal อยู่บนหัวตาราง
 d = pd.read_excel(x, sheet, header=hdr, dtype={'emp_id8': str, 'shop_code': str})
