@@ -365,12 +365,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
           <tbody>{P.shops.map((x) => <tr key={x.shop}><td className="l">{x.shop}</td><td>{fmt(Math.ceil(x.rev / P.days))}</td><td>{fmt(x.rev)}</td><td>{fmt(x.close)}</td><td className={x.target > 0 && x.close / x.target >= 0.8 ? "fb-g" : "fb-r"}>{x.target > 0 ? pct(x.close / x.target) : "—"}</td></tr>)}</tbody>
           <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(P.shops.reduce((o, x) => o + Math.ceil(x.rev / P.days), 0))}</td><td>{fmt(tt.rev)}</td><td>{fmt(closeAll)}</td><td>{pct(closeAll / P.target)}</td></tr></tfoot>
         </table></div>
-        <h3>SKU Device</h3>
-        <div className="fb-tbox"><table className="fb-table">
-          <thead><tr><th className="l">SKU</th><th>ขายแล้ว ธ.ค.</th><th>เพิ่มเครื่อง/วัน</th><th>รวมเครื่อง</th></tr></thead>
-          <tbody>{[...entry, ...iph].map((k) => <tr key={k.sku} className={k.kind === "iPhone" ? "fb-me" : ""}><td className="l">{k.sku}{k.kind === "iPhone" ? " + Platinum 1699" : " (Bundle โปร 699)"}</td><td>{fmt(k.sold)}</td><td>{fmt(Math.ceil(k.units / P.days))}</td><td><b>{k.units}</b></td></tr>)}</tbody>
-        </table></div>
-        <p className="fb-src">เป้า: ปิด Run Rate ≥ 80% ต้องทำ ≈ {fmt(P.newPace)} บาท/วัน ตั้งแต่ 14 ธ.ค. (ใกล้วันที่ดีที่สุดของเดือน {fmt(P.best)}) · เพิ่มจากยอดรายวันปัจจุบัน {fmt(P.avg)} บาท/วัน กระจายให้สาขาตามสัดส่วน Gap · iPhone + Platinum 1699 = {pct(P.att)} ของยอดขาย iPhone ที่คาดไว้ (ขายอยู่ราว {fmt1(P.iphPace)} เครื่อง/วัน) · เบอร์มงคลตาม Gap จริงของสาขา · ที่เหลือเป็นโปร 699 ขึ้นไป : Bundle + โปร 699 = 80 : 20 (ค่าที่เสนอ ปรับได้) · SKU แบ่งตามสัดส่วนยอดขายจริง ธ.ค. · ที่มา: Sales Summary / Device Model ณ 14 ธ.ค., Google Sheet ยอดร้าน 1–13 ธ.ค., Lucky Number 1–13 ธ.ค.</p>
+        <p className="fb-src">เป้า: ปิด Run Rate ≥ 80% ต้องทำ ≈ {fmt(P.newPace)} บาท/วัน ตั้งแต่ 14 ธ.ค. (ใกล้วันที่ดีที่สุดของเดือน {fmt(P.best)}) · เพิ่มจากยอดรายวันปัจจุบัน {fmt(P.avg)} บาท/วัน กระจายให้สาขาตามสัดส่วน Gap · iPhone + Platinum 1699 = {pct(P.att)} ของยอดขาย iPhone ที่คาดไว้ (ขายอยู่ราว {fmt1(P.iphPace)} เครื่อง/วัน) · เบอร์มงคลตาม Gap จริงของสาขา · ที่เหลือเป็นโปร 699 ขึ้นไป : Bundle + โปร 699 = 80 : 20 (ค่าที่เสนอ ปรับได้) · ที่มา: Sales Summary / Device Model ณ 14 ธ.ค., Google Sheet ยอดร้าน 1–13 ธ.ค., Lucky Number 1–13 ธ.ค.</p>
       </section>;
     })()}
     {kind === "TOL" && (() => {
