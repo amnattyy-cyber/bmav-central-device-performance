@@ -80,7 +80,7 @@ const CONTENT: Record<Kind, Content> = {
       ["14–20 ธ.ค. → ทุกสิ้นวัน", "ติดตาม CFR Indy รายคนทุกสิ้นวัน", "RM", "No Sales 1 (14 ธ.ค.) → 0 คน ภายใน 20 ธ.ค."],
       ["14–20 ธ.ค.", "เบอร์มงคล: เสนอเบอร์มงคลกับลูกค้า Postpaid ทุกราย · เร่ง Central Festival East Ville (No Sales 4 จาก 16) และ RR_Multi 20 คนที่ยังไม่มียอดให้ได้ยอดแรก", "RM / ทีมขายหน้าร้าน", "No Sales เบอร์มงคล 25 (13 ธ.ค.) → ≤20 (20 ธ.ค.)"],
       ["14–20 ธ.ค.", "หัวหน้างานประกบกลุ่ม Bottom และ Multi-skill", "RM", "PDT RR_Multi 8,808 (14 ธ.ค.) → 13,000 บาท/คน (20 ธ.ค.)"],
-      ["14–20 ธ.ค. → ทุกวัน", "เสนอ Device Bundle รุ่น (Entry) + โปร 699 พร้อมตั้งเป้ากับ PC ในร้าน (A08, POP 20)", "RM / ทีมขายหน้าร้าน", "ยอด Device Bundle ต่อวัน"],
+      ["14–20 ธ.ค. → ทุกวัน", "เสนอ Device Bundle + โปร 699 พร้อมตั้งเป้ากับ PC ในร้าน (A08, POP 20)", "RM / ทีมขายหน้าร้าน", "ยอด Device Bundle ต่อวัน"],
     ],
     follow: [["%RR Revenue", "69.9%", "", "80%", "90%"], ["No Sales (คน)", "9", "1", "0", "0"], ["PDT RR_Multi (บาท/คน)", "8,836", "8,808", "11,000", "13,000"], ["เบอร์มงคล No Sales (คน)", "63 (1–6 ธ.ค.)", "25", "≤22", "≤20"]],
   },
@@ -331,7 +331,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
       const actions: [string, string, number, number][] = [
         ["เบอร์มงคล (Postpaid)", fmt(P.price.lucky), tt.lucky, tt.lucky * P.price.lucky],
         ["โปร 699 ขึ้นไป (Telesales / หน้าร้าน · รวมโปรหนีน้ำ)", "699+", tt.p699, tt.p699 * P.price.p699],
-        ["Device Bundle รุ่นเริ่มต้น (Entry) + โปร 699", "699", tt.bundle, tt.bundle * P.price.p699],
+        ["Device Bundle รุ่นเริ่มต้น + โปร 699", "699", tt.bundle, tt.bundle * P.price.p699],
         ["iPhone + เบอร์ Platinum 1699", "1,699", tt.plat, tt.plat * P.price.plat]];
       const dSub = actions.reduce((o, x) => o + Math.ceil(x[2] / P.days), 0), dRev = actions.reduce((o, x) => o + Math.ceil(x[3] / P.days), 0);
       const entry = P.skus.filter((k) => k.kind === "Entry"), iph = P.skus.filter((k) => k.kind === "iPhone");
@@ -370,7 +370,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
           <thead><tr><th className="l">SKU</th><th>ขายแล้ว ธ.ค.</th><th>เพิ่มเครื่อง/วัน</th><th>รวมเครื่อง</th></tr></thead>
           <tbody>{[...entry, ...iph].map((k) => <tr key={k.sku} className={k.kind === "iPhone" ? "fb-me" : ""}><td className="l">{k.sku}{k.kind === "iPhone" ? " + Platinum 1699" : " (Bundle โปร 699)"}</td><td>{fmt(k.sold)}</td><td>{fmt(Math.ceil(k.units / P.days))}</td><td><b>{k.units}</b></td></tr>)}</tbody>
         </table></div>
-        <p className="fb-src">เป้า: ปิด Run Rate ≥ 80% ต้องทำ ≈ {fmt(P.newPace)} บาท/วัน ตั้งแต่ 14 ธ.ค. (ใกล้วันที่ดีที่สุดของเดือน {fmt(P.best)}) · เพิ่มจากยอดรายวันปัจจุบัน {fmt(P.avg)} บาท/วัน กระจายให้สาขาตามสัดส่วน Gap · iPhone + Platinum 1699 = {pct(P.att)} ของยอดขาย iPhone ที่คาดไว้ (ขายอยู่ราว {fmt1(P.iphPace)} เครื่อง/วัน) · เบอร์มงคลตาม Gap จริงของสาขา · ที่เหลือเป็นโปร 699 ขึ้นไป : Bundle Entry + โปร 699 = 80 : 20 (ค่าที่เสนอ ปรับได้) · SKU แบ่งตามสัดส่วนยอดขายจริง ธ.ค. · ที่มา: Sales Summary / Device Model ณ 14 ธ.ค., Google Sheet ยอดร้าน 1–13 ธ.ค., Lucky Number 1–13 ธ.ค.</p>
+        <p className="fb-src">เป้า: ปิด Run Rate ≥ 80% ต้องทำ ≈ {fmt(P.newPace)} บาท/วัน ตั้งแต่ 14 ธ.ค. (ใกล้วันที่ดีที่สุดของเดือน {fmt(P.best)}) · เพิ่มจากยอดรายวันปัจจุบัน {fmt(P.avg)} บาท/วัน กระจายให้สาขาตามสัดส่วน Gap · iPhone + Platinum 1699 = {pct(P.att)} ของยอดขาย iPhone ที่คาดไว้ (ขายอยู่ราว {fmt1(P.iphPace)} เครื่อง/วัน) · เบอร์มงคลตาม Gap จริงของสาขา · ที่เหลือเป็นโปร 699 ขึ้นไป : Bundle + โปร 699 = 80 : 20 (ค่าที่เสนอ ปรับได้) · SKU แบ่งตามสัดส่วนยอดขายจริง ธ.ค. · ที่มา: Sales Summary / Device Model ณ 14 ธ.ค., Google Sheet ยอดร้าน 1–13 ธ.ค., Lucky Number 1–13 ธ.ค.</p>
       </section>;
     })()}
     {kind === "TOL" && (() => {
