@@ -139,14 +139,14 @@ const TOL_PERF: [string, string, number, number, number, number, number, number,
   ["True Shop Supreme Complex (D)", "COCO", 7, 3, 0.461, -4, 0, 0, 7, 1.02, 0, 0.661, 0, 0.2],
 ];
 
-// ยอดตั้งแต่เริ่มแผน: [สาขา, Connect 14 ธ.ค., Connect 15 ธ.ค., Register 14 ธ.ค., Register 15 ธ.ค.] — 14 ธ.ค. จากไฟล์ Data_TOL_1-14_Dec.xlsx (นับ FLAG_KPI = KPI ตาม Connect / Register Day) · 15 ธ.ค. จากหน้า Performance-TrueOnline
+// ยอดตั้งแต่เริ่มแผน: [สาขา, Connect 14 ธ.ค., Connect 15 ธ.ค., Register 14 ธ.ค., Register 15 ธ.ค.] — 14 ธ.ค. จากไฟล์ Data_TOL_1-14_Dec.xlsx (FLAG_KPI = KPI · Register ไม่นับสถานะ Un-Complete) · 15 ธ.ค. จากหน้า Performance-TrueOnline
 const TOL_PLAN: [string, number, number, number, number][] = [
-  ["True Shop Terminal 21", 2, 1, 4, 3],
+  ["True Shop Terminal 21", 2, 1, 3, 3],
   ["True Shop Central Rama 9 4Fl.", 3, 3, 1, 6],
   ["True Shop Central Rama 9", 2, 1, 1, 0],
   ["True Shop Fortune Town 1Fl.", 0, 1, 1, 0],
   ["True Shop Station Lotus's Rama 4", 0, 0, 0, 1],
-  ["True Shop Central World 4Fl.", 1, 3, 4, 3],
+  ["True Shop Central World 4Fl.", 1, 3, 2, 3],
   ["True Shop Central Rama 3", 1, 0, 1, 2],
   ["True Shop Central Festival East Ville", 3, 1, 4, 1],
   ["True Shop Emquartier", 5, 6, 5, 3],
@@ -157,6 +157,32 @@ const TOL_PLAN: [string, number, number, number, number][] = [
   ["True Shop Makro Sri Ayutthaya", 0, 0, 0, 0],
   ["True Shop Supreme Complex (D)", 0, 0, 0, 0],
 ];
+
+// ยอดรายวัน BMA V ธ.ค. 1–15: Connect (นับ KPI) / Register (KPI ไม่นับ Un-Complete) — 1–14 ธ.ค. จากไฟล์ Data_TOL_1-14_Dec.xlsx · 15 ธ.ค. จากหน้า Performance-TrueOnline
+const TOL_DAILY = {
+  connect: [20, 16, 11, 17, 9, 6, 12, 28, 27, 10, 17, 18, 5, 19, 16],
+  register: [14, 19, 21, 18, 17, 17, 19, 22, 20, 20, 15, 20, 7, 18, 25],
+  weekend: [5, 6, 12, 13],
+};
+
+function DailyChart({ nov }: { nov: number[] }) {
+  const W = 1000, H = 300, L = 36, R = 16, T = 16, B = 30, N = 15;
+  const mx = Math.max(30, ...TOL_DAILY.connect, ...TOL_DAILY.register, ...nov);
+  const x = (d: number) => L + (d - 1) * (W - L - R) / (N - 1), y = (v: number) => T + (1 - v / mx) * (H - T - B);
+  const line = (a: number[]) => a.map((v, i) => `${i ? "L" : "M"}${x(i + 1).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const bw = (W - L - R) / (N - 1);
+  return <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto" }} role="img" aria-label="ยอดรายวัน Connect vs Register">
+    {TOL_DAILY.weekend.filter((d) => d <= N).map((d) => <rect key={d} x={x(d) - bw / 2} y={T} width={bw} height={H - T - B} fill="#eef0f3" />)}
+    {[0, 10, 20, 30].filter((g) => g <= mx).map((g) => <g key={g}><line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke="#e3e8ee" /><text x={L - 6} y={y(g) + 4} fontSize="11" textAnchor="end" fill="#6b7785">{g}</text></g>)}
+    <line x1={x(14)} x2={x(14)} y1={T} y2={H - B} stroke="#7a5af8" strokeDasharray="4 3" /><text x={x(14) - 4} y={T + 10} fontSize="11" textAnchor="end" fill="#7a5af8">เริ่มแผน 14 ธ.ค.</text>
+    <path d={line(nov.slice(0, N))} fill="none" stroke="#9aa8b8" strokeWidth="2" strokeDasharray="5 4" />
+    <path d={line(TOL_DAILY.register)} fill="none" stroke="#10a7e6" strokeWidth="2.5" />
+    <path d={line(TOL_DAILY.connect)} fill="none" stroke="#e5302f" strokeWidth="2.5" />
+    {TOL_DAILY.register.map((v, i) => <g key={"r" + i}><circle cx={x(i + 1)} cy={y(v)} r="3.5" fill="#10a7e6" /><text x={x(i + 1)} y={y(v) - 8} fontSize="11" textAnchor="middle" fill="#10a7e6">{v}</text></g>)}
+    {TOL_DAILY.connect.map((v, i) => <g key={"c" + i}><circle cx={x(i + 1)} cy={y(v)} r="3.5" fill="#e5302f" /><text x={x(i + 1)} y={y(v) + 16} fontSize="11" textAnchor="middle" fill="#e5302f">{v}</text></g>)}
+    {Array.from({ length: N }, (_, i) => <text key={i} x={x(i + 1)} y={H - 10} fontSize="11" textAnchor="middle" fill="#6b7785">{i + 1}/12</text>)}
+  </svg>;
+}
 
 export default function Feedback({ kind }: { kind: Kind }) {
   const c = CONTENT[kind];
@@ -337,6 +363,11 @@ export default function Feedback({ kind }: { kind: Kind }) {
       const sp = (v: number) => (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
       return <section className="fb-sec">
         <h2><b>4.1</b> Action เพิ่มยอด TOL <small>(ยอด Connect ถึง 14 ธ.ค. · เหลือ {dl} วัน · เป้า 100%)</small></h2>
+        <h3>ยอดรายวัน Connect vs Register</h3>
+        <div className="fb-tbox" style={{ padding: 8 }}>
+          <div style={{ display: "flex", gap: 16, fontSize: 12, flexWrap: "wrap", marginBottom: 4 }}><span style={{ color: "#e5302f" }}>● Connect ธ.ค.</span><span style={{ color: "#10a7e6" }}>● Register ธ.ค.</span><span style={{ color: "#7b8a9a" }}>┄ Connect พ.ย. (วันเดียวกัน)</span><span style={{ color: "#7a8794" }}>▮ เสาร์–อาทิตย์</span></div>
+          <DailyChart nov={(tolData["2026-11"]?.shops ?? []).reduce((o: number[], sh) => sh.co.slice(0, 15).map((v, i) => (o[i] || 0) + v), [] as number[])} />
+        </div>
         <p className="fb-lead">เพื่อให้ถึงเป้า 100% ต้องทำ <b>{fmt(T.need)} Link/วัน</b> ตั้งแต่ 15 ธ.ค. (เฉลี่ยตอนนี้ {fmt1(T.conn / 14)} Link/วัน) · เป้าเดือน {fmt(T.tg)} Link Connect {fmt(T.conn)} Link (%ACH {pct(T.ach)}) · Run Rate {fmt(T.rr)} Link ({pct(T.rrAch)}) · ต้องเพิ่มจากเฉลี่ยปัจจุบันอีก ≈ <b>{fmt(extraDay)} Link/วัน</b></p>
         <div className="fb-tbox"><table className="fb-table">
           <thead><tr><th className="l">สาขา</th><th>Type</th><th>เป้า</th><th>Connect</th><th>%ACH</th><th>GAP</th><th>Pending Install Dec</th><th>Pending Jan (ยกยอด)</th><th>RR Achieve</th><th>%ACH RR</th><th>Gap RR</th><th>MOM</th><th>เฉลี่ย Connect/วัน</th><th>ต้องทำ/วัน ถึงเป้า 100%</th><th>Connect 14–15 ธ.ค. (14+15)</th><th>Register 14–15 ธ.ค. (14+15)</th></tr></thead>
