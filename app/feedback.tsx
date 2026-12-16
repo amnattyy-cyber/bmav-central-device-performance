@@ -108,7 +108,7 @@ const CONTENT: Record<Kind, Content> = {
     ],
     evidence: "No Sales 21 จาก 115 คน · RR_Multi 40.0% ของเป้ารายคน · 68 คนต่ำกว่า 50% · ยอดวันหยุดเหลือ 11 จาก 18 Link/วัน (BMA V รวม 53.8% เฉลี่ย 15 Area 75.6% · ไม่นับพนักงานลา/ลาออก/ใหม่ 4 คน)",
     plan: [
-      ["14–20 ธ.ค. → ทุกวัน", "Telesales ฐานลูกค้าเดิม เสนอโปรใหม่ 579 (เน็ต+กล่องทีวี) และส่งลิงก์ TOL ทุกวัน", "RM / ทีมขายหน้าร้าน", "ลิงก์ TOL/คน/วัน · ยอดปิด"],
+      ["14–20 ธ.ค. → ทุกวัน", "Upsell TOL กับลูกค้า Counter Service ทุกราย เสนอโปรใหม่ 579 (เน็ต+กล่องทีวี) และส่งลิงก์ TOL ทุกวัน · Telesales ฐานลูกค้าเดิมเฉพาะช่วงว่าง", "RM / ทีมขายหน้าร้าน", "ลูกค้า Service ที่เสนอ TOL · Link ที่ปิด/วัน"],
       ["14–20 ธ.ค. → ทุกสิ้นวัน", "ติดตาม CFR Indy รายคน เริ่มจาก RR_Multi 19 คนที่ยังไม่มียอด · ซอยเป้าเป็นรายวันและโค้ชรายคนเพื่อไม่ให้ถอดใจ", "RM", "No Sales 21 (14 ธ.ค.) → เป้า ≤15 (20 ธ.ค.)"],
       ["14–20 ธ.ค.", "ประกบสาขาที่ยังเป็นศูนย์ (Lotus’s Ramindra ยอด 0 ณ 13 ธ.ค.) ให้ได้ยอดแรก", "RM", "ทุกสาขามียอด ≥1 (เหลือ Lotus’s Ramindra)"],
       ["14–20 ธ.ค.", "อบรมพนักงานหน้าสาขาเรื่องตรวจสอบและหาคู่สาย TOL ให้แม่นยำ", "RM", "พนักงานผ่านอบรมครบ"],
@@ -285,38 +285,37 @@ export default function Feedback({ kind }: { kind: Kind }) {
       </section>;
     })()}
     {kind === "TOL" && (() => {
-      const GOAL = 0.9, CONV = 20, MIN_CALLS = 20; // เป้าปิด Run Rate 90% · สมมติ 20 Lead ต่อ 1 Link · โทรขั้นต่ำ 5 สาย/คน/วัน
+      const GOAL = 0.9; // เป้าปิด Run Rate 90%
       const dl = month.days - DAYS;
       const rows = shops.map((x) => {
-        const [ns, np] = NO_SALES.TOL[x.name] ?? [0, 0];
+        const [ns] = NO_SALES.TOL[x.name] ?? [0, 0];
         const avg = x.actual / DAYS, need = (GOAL * x.target - x.actual) / dl;
         const add = Math.max(0, Math.ceil((need - avg) * dl - 1e-9));
-        const first = Math.min(ns, add), tele = add - first;
-        const calls = tele > 0 ? Math.ceil(tele * CONV / dl) : 0;
-        const perP = tele > 0 && np > 0 ? Math.max(MIN_CALLS, Math.ceil(calls / np)) : 0;
-        return { ...x, ns, np, add, first, tele, calls, perP, close: x.actual + avg * dl + add };
+        const first = Math.min(ns, add), rest = add - first;
+        const counter = Math.ceil(rest * 0.6), tele = rest - counter; // เน้น Upsell หน้าเคาน์เตอร์ 60% · Telesales 40%
+        return { ...x, ns, add, first, counter, tele, close: x.actual + avg * dl + add };
       }).sort((a, b) => b.add - a.add);
-      const T = rows.reduce((o, x) => ({ add: o.add + x.add, first: o.first + x.first, tele: o.tele + x.tele, calls: o.calls + x.calls, close: o.close + x.close, target: o.target + x.target, np: o.np + x.np, ns: o.ns + x.ns }), { add: 0, first: 0, tele: 0, calls: 0, close: 0, target: 0, np: 0, ns: 0 });
+      const T = rows.reduce((o, x) => ({ add: o.add + x.add, first: o.first + x.first, counter: o.counter + x.counter, tele: o.tele + x.tele, close: o.close + x.close, target: o.target + x.target, ns: o.ns + x.ns }), { add: 0, first: 0, counter: 0, tele: 0, close: 0, target: 0, ns: 0 });
       const perDay = (v: number) => fmt(Math.ceil(v / dl - 1e-9));
       const avgNow = tot.actual / DAYS;
       return <section className="fb-sec">
         <h2><b>4.1</b> Action เพิ่มยอด TOL <small>(14–31 ธ.ค. · เป้าปิด Run Rate ≥ {Math.round(GOAL * 100)}%)</small></h2>
         <p className="fb-lead">เพิ่มวันละ <b>{perDay(T.add)} Link</b> รวม <b>{fmt(T.add)} Link</b> ใน {dl} วัน → ยอดรายวันจาก {fmt1(avgNow)} เป็น ≈ {fmt1(avgNow + Math.ceil(T.add / dl))} Link/วัน → Run Rate ปิดเดือน ≈ <b>{fmt1(T.close)} Link ({pct(T.close / T.target)})</b></p>
         <div className="fb-tbox"><table className="fb-table">
-          <thead><tr><th className="l">สาขา</th><th>เพิ่ม Link/วัน</th><th>รวมเพิ่ม</th><th>ยอดแรก No Sales (คน)</th><th>Telesales (Link)</th><th>เป้า Lead/คน/วัน</th><th>Run Rate ปิด</th><th>%RR ปิด</th></tr></thead>
-          <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{x.name.replace("True Shop ", "")}</td><td>{x.add > 0 ? perDay(x.add) : "รักษาระดับ"}</td><td>{fmt(x.add)}</td><td>{x.first > 0 ? fmt(x.first) : "—"}</td><td>{x.tele > 0 ? fmt(x.tele) : "—"}</td><td>{x.perP > 0 ? `${x.perP} Lead (${x.np} คน)` : "—"}</td><td>{fmt1(x.close)}</td><td className={x.close / x.target >= GOAL - 0.005 ? "fb-g" : "fb-r"}>{pct(x.close / x.target)}</td></tr>)}</tbody>
-          <tfoot><tr><th className="l">BMA V รวม</th><td>{perDay(T.add)}</td><td>{fmt(T.add)}</td><td>{fmt(T.first)}</td><td>{fmt(T.tele)}</td><td>≈ {fmt(T.calls)} Lead/วัน</td><td>{fmt1(T.close)}</td><td>{pct(T.close / T.target)}</td></tr></tfoot>
+          <thead><tr><th className="l">สาขา</th><th>เพิ่ม Link/วัน</th><th>รวมเพิ่ม</th><th>Upsell หน้าเคาน์เตอร์ (Link)</th><th>ยอดแรก No Sales (Link)</th><th>Telesales (Link)</th><th>Run Rate ปิด</th><th>%RR ปิด</th></tr></thead>
+          <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{x.name.replace("True Shop ", "")}</td><td>{x.add > 0 ? perDay(x.add) : "รักษาระดับ"}</td><td>{fmt(x.add)}</td><td>{x.counter > 0 ? fmt(x.counter) : "—"}</td><td>{x.first > 0 ? fmt(x.first) : "—"}</td><td>{x.tele > 0 ? fmt(x.tele) : "—"}</td><td>{fmt1(x.close)}</td><td className={x.close / x.target >= GOAL - 0.005 ? "fb-g" : "fb-r"}>{pct(x.close / x.target)}</td></tr>)}</tbody>
+          <tfoot><tr><th className="l">BMA V รวม</th><td>{perDay(T.add)}</td><td>{fmt(T.add)}</td><td>{fmt(T.counter)}</td><td>{fmt(T.first)}</td><td>{fmt(T.tele)}</td><td>{fmt1(T.close)}</td><td>{pct(T.close / T.target)}</td></tr></tfoot>
         </table></div>
-        <h3>Approach รายคน</h3>
+        <h3>Approach เก็บยอด</h3>
         <div className="fb-tbox"><table className="fb-table">
-          <thead><tr><th className="l">กลุ่ม</th><th>เป้า Lead/วัน</th><th>วิธีเก็บยอด</th><th>เช็กทุกสิ้นวัน (CFR Indy)</th></tr></thead>
+          <thead><tr><th className="l">ช่องทาง</th><th>สัดส่วนยอดเพิ่ม</th><th>วิธีเก็บยอด</th><th>เช็กทุกสิ้นวัน (CFR Indy)</th></tr></thead>
           <tbody>
-            <tr><td className="l">No Sales ({T.ns} คน)</td><td>≥ {MIN_CALLS} Lead</td><td className="l">หัวหน้าประกบ โทรฐานลูกค้าเดิม เสนอโปรใหม่ 579 (เน็ต+กล่องทีวี) ส่งลิงก์ TOL ทันทีหลังวางสาย ปิด Link แรกให้ได้ภายใน 3 วัน</td><td className="l">ได้ยอดแรกครบทุกคนภายใน 20 ธ.ค.</td></tr>
-            <tr><td className="l">RR_Multi (ต่ำกว่าเป้า)</td><td>≥ {MIN_CALLS} Lead</td><td className="l">โทรลูกค้า Postpaid / ซิมรายปีที่ยังไม่มี TOL พร้อมเช็กสถานะอาคาร Fiber ก่อนเสนอ แล้วส่งลิงก์ TOL ทุกสาย</td><td className="l">จำนวน Lead · ลิงก์ที่ส่ง · Link ที่ปิด</td></tr>
-            <tr><td className="l">RR_ITF / Ret_chpn_1</td><td>≥ {MIN_CALLS} Lead</td><td className="l">เสนอ TOL ร่วมตอนลูกค้าเข้าร้านทุกราย (Cross-sell) และโทรตามลูกค้าที่ให้ข้อมูลไว้ในวันก่อน</td><td className="l">Link ที่ปิดต่อวัน</td></tr>
+            <tr><td className="l">Upsell หน้าเคาน์เตอร์ (Counter Service)</td><td>{fmt(T.counter)} Link</td><td className="l">ลูกค้าที่เข้ามาใช้บริการ (ชำระบิล เปลี่ยนซิม/โปร ย้ายค่าย เคสบริการอื่น) เสนอ TOL ทุกราย: เช็กที่อยู่และสถานะอาคาร Fiber ระหว่างรอคิว เสนอโปรใหม่ 579 (เน็ต+กล่องทีวี) แล้วเปิดสมัครต่อหน้าเคาน์เตอร์ทันที</td><td className="l">จำนวนลูกค้า Service ที่เสนอ TOL · Link ที่ปิด</td></tr>
+            <tr><td className="l">ยอดแรก No Sales ({T.ns} คน)</td><td>{fmt(T.first)} Link</td><td className="l">หัวหน้าประกบ ให้ได้ Link แรกภายใน 20 ธ.ค. โดยวางตัวที่เคาน์เตอร์ Service ช่วงลูกค้าหนาแน่น และฝึกปิดการขายตามบทสนทนาเดียวกับคนที่ทำยอดได้</td><td className="l">ได้ยอดแรกครบทุกคนภายใน 20 ธ.ค.</td></tr>
+            <tr><td className="l">Telesales ฐานลูกค้าเดิม</td><td>{fmt(T.tele)} Link</td><td className="l">ใช้ช่วงว่างจากหน้าร้าน โทรลูกค้า Postpaid / ซิมรายปีเดิมที่ยังไม่มี TOL เฉพาะรายที่มีโอกาสสูง แล้วส่งลิงก์ TOL ทันที</td><td className="l">Link ที่ปิดจากการโทร</td></tr>
           </tbody>
         </table></div>
-        <p className="fb-src">เป้า: ปิด Run Rate ≥ {Math.round(GOAL * 100)}% ต้องทำ ≈ {fmt1(needDay90(tot, GOAL, dl))} Link/วัน ตั้งแต่ 14 ธ.ค. · เพิ่มเฉพาะสาขาที่ยอดรายวันปัจจุบันยังไม่ถึงจังหวะที่ต้องทำ สาขาที่ถึงแล้วให้รักษาระดับ · เป้า Lead เป็นค่าประมาณ {CONV} Lead ต่อ 1 Link (อัตราปิด {Math.round(100 / CONV)}%) และ {MIN_CALLS} Lead/คน/วัน ทุกคน · Link/วัน ปัดเศษขึ้นเป็นจำนวนเต็มรายสาขา · ยอดแรก No Sales = 1 Link ต่อคนที่ยังไม่มียอด (ไม่นับพนักงานลา/ลาออก/ใหม่)</p>
+        <p className="fb-src">เป้า: ปิด Run Rate ≥ {Math.round(GOAL * 100)}% ต้องทำ ≈ {fmt1(needDay90(tot, GOAL, dl))} Link/วัน ตั้งแต่ 14 ธ.ค. · เพิ่มเฉพาะสาขาที่ยอดรายวันปัจจุบันยังไม่ถึงจังหวะที่ต้องทำ สาขาที่ถึงแล้วให้รักษาระดับ · Link/วัน ปัดเศษขึ้นเป็นจำนวนเต็มรายสาขา · ยอดแรก No Sales = 1 Link ต่อคนที่ยังไม่มียอด (ไม่นับพนักงานลา/ลาออก/ใหม่) ส่วนที่เหลือแบ่ง Upsell หน้าเคาน์เตอร์ 60% : Telesales 40% (ค่าที่เสนอ)</p>
       </section>;
     })()}
     {(() => {
