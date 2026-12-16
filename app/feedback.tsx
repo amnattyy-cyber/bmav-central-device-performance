@@ -184,6 +184,15 @@ function DailyChart({ nov }: { nov: number[] }) {
   </svg>;
 }
 
+// ยอดขายโปรหนีน้ำ (แคมเปญโค้ด + CUSTOM_SUBMODEL) BMA V ณ 15 ธ.ค. 2026 จากตารางที่ผู้ใช้ส่ง: [สาขา, เป้า 1–31, QTY 1–15, NET บาท, QTY วันนี้ 15/12, NET วันนี้]
+const WATER: [string, number, number, number, number, number][] = [
+  ["Mahboon Krong 4Fl.", 6, 3, 3397, 0, 0], ["Central World 4Fl.", 20, 3, 4297, 1, 1299], ["Central Rama 3", 20, 3, 6297, 0, 0],
+  ["Central Festival East Ville", 25, 3, 3997, 0, 0], ["Terminal 21", 9, 1, 799, 0, 0], ["Central Rama 9 4Fl.", 23, 2, 2598, 1, 1299],
+  ["Silom Complex", 12, 1, 1299, 0, 0], ["Central Rama 9", 10, 0, 0, 0, 0], ["Emquartier", 14, 0, 0, 0, 0],
+  ["at Chamchuri Square 1", 6, 0, 0, 0, 0], ["Supreme Complex (D)", 3, 0, 0, 0, 0], ["Fortune Town 1Fl.", 4, 0, 0, 0, 0],
+  ["Station Lotus's Rama 4", 3, 0, 0, 0, 0], ["Kiosk Lotus's Ramindra", 2, 0, 0, 0, 0], ["Makro Sri Ayutthaya", 3, 0, 0, 0, 0],
+];
+
 export default function Feedback({ kind }: { kind: Kind }) {
   const c = CONTENT[kind];
   const month = shopData["2026-12"];
@@ -334,6 +343,22 @@ export default function Feedback({ kind }: { kind: Kind }) {
           <tbody>{actions.map(([n, pr, sub, rev]) => <tr key={n}><td className="l">{n}</td><td>{pr}</td><td>{fmt(Math.ceil(sub / P.days))}</td><td>{fmt(Math.ceil(rev / P.days))}</td><td><b>{fmt(sub)}</b></td><td>{fmt(rev)}</td></tr>)}</tbody>
           <tfoot><tr><th className="l">รวม</th><td></td><td>{fmt(dSub)}</td><td>{fmt(dRev)}</td><td>{fmt(tt.sub)}</td><td>{fmt(tt.rev)}</td></tr></tfoot>
         </table></div>
+        {(() => {
+          const WD = 15, WL = 31 - WD; // ยอดถึง 15 ธ.ค. · เหลือ 16 วัน
+          const rows = WATER.map(([n, tg, q, net, tq, tn]) => ({ n, tg, q, net, tq, tn, ach: q / tg, rr: q / WD * 31, left: Math.max(0, tg - q) })).sort((x, y) => y.ach - x.ach || y.q - x.q);
+          const T = rows.reduce((o, x) => ({ tg: o.tg + x.tg, q: o.q + x.q, net: o.net + x.net, tq: o.tq + x.tq, tn: o.tn + x.tn, left: o.left + x.left }), { tg: 0, q: 0, net: 0, tq: 0, tn: 0, left: 0 });
+          const rrT = T.q / WD * 31;
+          return <>
+            <h3>ยอดขายโปรหนีน้ำ ปัจจุบัน 1–15 ธ.ค.</h3>
+            <p className="fb-lead">ขายได้ <b>{fmt(T.q)} เครื่อง / {fmt(T.net)} บาท</b> จากเป้า {fmt(T.tg)} เครื่อง (%ACH {pct(T.q / T.tg)}) · Run Rate คาดปิด ≈ {fmt(rrT)} เครื่อง ({pct(rrT / T.tg)}) · ต้องขายเพิ่มวันละ <b>{fmt(Math.ceil(T.left / WL))} เครื่อง</b> (16–31 ธ.ค.) ถึงเป้า 100%</p>
+            <div className="fb-tbox"><table className="fb-table">
+              <thead><tr><th className="l">สาขา</th><th>เป้า 1–31 (เครื่อง)</th><th>ขายแล้ว 1–15 (เครื่อง)</th><th>NET (บาท)</th><th>วันนี้ 15/12 (เครื่อง)</th><th>%ACH</th><th>Run Rate คาดปิด</th><th>%RR</th><th>ต้องขาย/วัน ถึงเป้า</th></tr></thead>
+              <tbody>{rows.map((x) => <tr key={x.n}><td className="l">{x.n}</td><td>{fmt(x.tg)}</td><td><b>{fmt(x.q)}</b></td><td>{x.net ? fmt(x.net) : "—"}</td><td>{x.tq ? fmt(x.tq) : "—"}</td><td className={x.ach >= 1 ? "fb-g" : x.ach < 0.1 ? "fb-r" : ""}>{pct(x.ach)}</td><td>{fmt(x.rr)}</td><td className={x.rr / x.tg >= 1 ? "fb-g" : x.rr / x.tg < 0.25 ? "fb-r" : ""}>{pct(x.rr / x.tg)}</td><td><b>{fmt(Math.ceil(x.left / WL - 1e-9))}</b></td></tr>)}</tbody>
+              <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(T.tg)}</td><td>{fmt(T.q)}</td><td>{fmt(T.net)}</td><td>{fmt(T.tq)}</td><td>{pct(T.q / T.tg)}</td><td>{fmt(rrT)}</td><td>{pct(rrT / T.tg)}</td><td><b>{fmt(Math.ceil(T.left / WL))}</b></td></tr></tfoot>
+            </table></div>
+            <p className="fb-src">ที่มา: ตารางโปรหนีน้ำ (แคมเปญโค้ด + CUSTOM_SUBMODEL) ณ 15 ธ.ค. · Run Rate = ขายแล้ว ÷ 15 × 31 · ต้องขาย/วัน = เป้าที่เหลือ ÷ {WL} วัน ปัดเศษขึ้นรายสาขา แถวรวมคำนวณจากเป้าที่เหลือรวม</p>
+          </>;
+        })()}
         <h3>รายสาขา</h3>
         <div className="fb-tbox"><table className="fb-table">
           <thead><tr><th className="l">สาขา</th><th>เพิ่ม บาท/วัน</th><th>รวมเพิ่ม (บาท)</th><th>Run Rate ปิด (บาท)</th><th>%RR ปิด</th></tr></thead>
