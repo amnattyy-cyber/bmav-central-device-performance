@@ -311,15 +311,22 @@ export default function Feedback({ kind }: { kind: Kind }) {
       const extra = rows.reduce((a, x) => a + Math.max(0, x.need - x.conn / 14), 0), first = rows.reduce((a, x) => a + Math.min(x.ns / dl, Math.max(0, x.need - x.conn / 14)), 0);
       const extraDay = Math.ceil(extra - 1e-9), firstDay = Math.min(extraDay, Math.ceil(first - 1e-9)), restDay = extraDay - firstDay;
       const counterDay = Math.ceil(restDay * 0.6 - 1e-9), teleDay = restDay - counterDay;
+      // ยอดตั้งแต่เริ่มแผน (14–15 ธ.ค.) จาก TOL Connect / Register (ดึงใหม่ทุกครั้งที่ deploy)
+      const cEnd = Math.min(15, tm?.connectDay ?? 0), rEnd = Math.min(15, tm?.registerDay ?? 0);
+      const hasPlan = !!tm && cEnd >= 14 && rEnd >= 14;
+      const planOf = (nm: string) => { const x = tm?.shops.find((q) => q.name === nm); return x ? { c: x.co.slice(13, cEnd).reduce((p2, q) => p2 + q, 0), r: x.ro.slice(13, rEnd).reduce((p2, q) => p2 + q, 0) } : { c: 0, r: 0 }; };
+      const planRows = new Map(rows.map((x) => [x.name, planOf(x.name)]));
+      const planT = [...planRows.values()].reduce((o, x) => ({ c: o.c + x.c, r: o.r + x.r }), { c: 0, r: 0 });
+      const planLbl = cEnd >= 15 && rEnd >= 15 ? "14–15 ธ.ค." : `14–${Math.max(cEnd, 14)} ธ.ค.`;
       const sg = (v: number) => (v > 0 ? "+" : "") + fmt(v);
       const sp = (v: number) => (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
       return <section className="fb-sec">
         <h2><b>4.1</b> Action เพิ่มยอด TOL <small>(ยอด Connect ถึง 14 ธ.ค. · เหลือ {dl} วัน · เป้า 100%)</small></h2>
         <p className="fb-lead">เพื่อให้ถึงเป้า 100% ต้องทำ <b>{fmt(T.need)} Link/วัน</b> ตั้งแต่ 15 ธ.ค. (เฉลี่ยตอนนี้ {fmt1(T.conn / 14)} Link/วัน) · เป้าเดือน {fmt(T.tg)} Link Connect {fmt(T.conn)} Link (%ACH {pct(T.ach)}) · Run Rate {fmt(T.rr)} Link ({pct(T.rrAch)}) · ต้องเพิ่มจากเฉลี่ยปัจจุบันอีก ≈ <b>{fmt(extraDay)} Link/วัน</b></p>
         <div className="fb-tbox"><table className="fb-table">
-          <thead><tr><th className="l">สาขา</th><th>Type</th><th>เป้า</th><th>Connect</th><th>%ACH</th><th>GAP</th><th>Pending Install Dec</th><th>Pending Jan (ยกยอด)</th><th>RR Achieve</th><th>%ACH RR</th><th>Gap RR</th><th>MOM</th><th>เฉลี่ย Connect/วัน</th><th>ต้องทำ/วัน ถึงเป้า 100%</th></tr></thead>
-          <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{x.name.replace("True Shop ", "")}</td><td>{x.type}</td><td>{fmt(x.tg)}</td><td>{fmt(x.conn)}</td><td className={x.ach < 0.3 ? "fb-r" : ""}>{pct(x.ach)}</td><td className={x.gap < 0 ? "fb-r" : "fb-g"}>{sg(x.gap)}</td><td>{fmt(x.pDec)}</td><td>{fmt(x.pJan)}</td><td>{fmt(x.rr)}</td><td className={x.rrAch < 0.5 ? "fb-r" : x.rrAch >= 0.9 ? "fb-g" : ""}>{pct(x.rrAch)}</td><td className={x.gapRR < 0 ? "fb-r" : "fb-g"}>{sg(x.gapRR)}</td><td className={x.mom < 0 ? "fb-r" : "fb-g"}>{sp(x.mom)}</td><td>{fmt(x.avg)}</td><td><b>{fmt(Math.ceil(x.need - 1e-9))}</b></td></tr>)}</tbody>
-          <tfoot><tr><th className="l">BMA V รวม</th><td></td><td>{fmt(T.tg)}</td><td>{fmt(T.conn)}</td><td>{pct(T.ach)}</td><td>{sg(T.gap)}</td><td>{fmt(T.pDec)}</td><td>{fmt(T.pJan)}</td><td>{fmt(T.rr)}</td><td>{pct(T.rrAch)}</td><td>{sg(T.gapRR)}</td><td>{sp(T.mom)}</td><td>{fmt(T.avg)}</td><td><b>{fmt(T.need)}</b></td></tr></tfoot>
+          <thead><tr><th className="l">สาขา</th><th>Type</th><th>เป้า</th><th>Connect</th><th>%ACH</th><th>GAP</th><th>Pending Install Dec</th><th>Pending Jan (ยกยอด)</th><th>RR Achieve</th><th>%ACH RR</th><th>Gap RR</th><th>MOM</th><th>เฉลี่ย Connect/วัน</th><th>ต้องทำ/วัน ถึงเป้า 100%</th><th>Connect {planLbl} (เริ่มแผน)</th><th>Register {planLbl} (เริ่มแผน)</th></tr></thead>
+          <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{x.name.replace("True Shop ", "")}</td><td>{x.type}</td><td>{fmt(x.tg)}</td><td>{fmt(x.conn)}</td><td className={x.ach < 0.3 ? "fb-r" : ""}>{pct(x.ach)}</td><td className={x.gap < 0 ? "fb-r" : "fb-g"}>{sg(x.gap)}</td><td>{fmt(x.pDec)}</td><td>{fmt(x.pJan)}</td><td>{fmt(x.rr)}</td><td className={x.rrAch < 0.5 ? "fb-r" : x.rrAch >= 0.9 ? "fb-g" : ""}>{pct(x.rrAch)}</td><td className={x.gapRR < 0 ? "fb-r" : "fb-g"}>{sg(x.gapRR)}</td><td className={x.mom < 0 ? "fb-r" : "fb-g"}>{sp(x.mom)}</td><td>{fmt(x.avg)}</td><td><b>{fmt(Math.ceil(x.need - 1e-9))}</b></td><td>{hasPlan ? fmt(planRows.get(x.name)!.c) : "รอข้อมูล"}</td><td>{hasPlan ? fmt(planRows.get(x.name)!.r) : "รอข้อมูล"}</td></tr>)}</tbody>
+          <tfoot><tr><th className="l">BMA V รวม</th><td></td><td>{fmt(T.tg)}</td><td>{fmt(T.conn)}</td><td>{pct(T.ach)}</td><td>{sg(T.gap)}</td><td>{fmt(T.pDec)}</td><td>{fmt(T.pJan)}</td><td>{fmt(T.rr)}</td><td>{pct(T.rrAch)}</td><td>{sg(T.gapRR)}</td><td>{sp(T.mom)}</td><td>{fmt(T.avg)}</td><td><b>{fmt(T.need)}</b></td><td>{hasPlan ? fmt(planT.c) : "—"}</td><td>{hasPlan ? fmt(planT.r) : "—"}</td></tr></tfoot>
         </table></div>
         <h3>Approach เก็บยอด</h3>
         <div className="fb-tbox"><table className="fb-table">
@@ -330,7 +337,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
             <tr><td className="l">Telesales ฐานลูกค้าเดิม</td><td>{fmt(teleDay)}</td><td className="l">ใช้ช่วงว่างจากหน้าร้าน โทรลูกค้า Postpaid / ซิมรายปีเดิมที่ยังไม่มี TOL เฉพาะรายที่มีโอกาสสูง แล้วส่งลิงก์ TOL ทันที</td><td className="l">Link ที่ปิดจากการโทร</td></tr>
           </tbody>
         </table></div>
-        <p className="fb-src">ที่มา: Performance-TrueOnline (kittiphanaum.github.io) ณ 14 ธ.ค. · ต้องทำ/วัน = GAP ÷ {dl} วันที่เหลือ (15–31 ธ.ค.) ปัดเศษขึ้นรายสาขา · เรียงจาก %ACH ต่ำสุด · การแบ่งช่องทาง Upsell 60% : Telesales 40% ของยอดส่วนที่เหลือหลังยอดแรก No Sales เป็นค่าที่เสนอ (ไม่นับพนักงานลา/ลาออก/ใหม่)</p>
+        <p className="fb-src">ที่มา: Performance-TrueOnline (kittiphanaum.github.io) ณ 14 ธ.ค. · คอลัมน์เริ่มแผน = Connect / Register ตั้งแต่ 14 ธ.ค. จากหน้า TOL Connect (อัปเดตทุกรอบ deploy) · ต้องทำ/วัน = GAP ÷ {dl} วันที่เหลือ (15–31 ธ.ค.) ปัดเศษขึ้นรายสาขา · เรียงจาก %ACH ต่ำสุด · การแบ่งช่องทาง Upsell 60% : Telesales 40% ของยอดส่วนที่เหลือหลังยอดแรก No Sales เป็นค่าที่เสนอ (ไม่นับพนักงานลา/ลาออก/ใหม่)</p>
       </section>;
     })()}
     {(() => {
