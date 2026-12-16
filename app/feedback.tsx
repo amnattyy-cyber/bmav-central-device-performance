@@ -319,5 +319,31 @@ export default function Feedback({ kind }: { kind: Kind }) {
         <p className="fb-src">เป้า: ปิด Run Rate ≥ {Math.round(GOAL * 100)}% ต้องทำ ≈ {fmt1(needDay90(tot, GOAL, dl))} Link/วัน ตั้งแต่ 14 ธ.ค. · เพิ่มเฉพาะสาขาที่ยอดรายวันปัจจุบันยังไม่ถึงจังหวะที่ต้องทำ สาขาที่ถึงแล้วให้รักษาระดับ · เป้า Lead เป็นค่าประมาณ {CONV} Lead ต่อ 1 Link (อัตราปิด {Math.round(100 / CONV)}%) และ {MIN_CALLS} Lead/คน/วัน ทุกคน · Link/วัน ปัดเศษขึ้นเป็นจำนวนเต็มรายสาขา · ยอดแรก No Sales = 1 Link ต่อคนที่ยังไม่มียอด (ไม่นับพนักงานลา/ลาออก/ใหม่)</p>
       </section>;
     })()}
+    {(() => {
+      const W1 = [0, 7], W2 = [7, 14]; // 1–7 ธ.ค. เทียบ 8–14 ธ.ค.
+      const sum = (a: number[], [f, t]: number[]) => a.slice(f, t).reduce((x, y) => x + (y || 0), 0);
+      const rows = month.rows.filter((r) => r[1] === kind && r[2] === unit).map((r) => {
+        const w1 = sum(r[7], W1), w2 = sum(r[7], W2), tg = r[3];
+        const r1 = tg > 0 ? w1 / 7 * month.days / tg : 0, r2 = tg > 0 ? w2 / 7 * month.days / tg : 0;
+        return { name: r[0], tg, w1, w2, d: w2 - w1, r1, r2 };
+      }).sort((a, b) => a.r2 - b.r2);
+      const T = rows.reduce((o, x) => ({ tg: o.tg + x.tg, w1: o.w1 + x.w1, w2: o.w2 + x.w2 }), { tg: 0, w1: 0, w2: 0 });
+      const t1 = T.w1 / 7 * month.days / T.tg, t2 = T.w2 / 7 * month.days / T.tg;
+      const up = rows.filter((x) => x.d > 0).length, down = rows.filter((x) => x.d < 0).length;
+      const top = [...rows].sort((a, b) => b.d - a.d).slice(0, 3).filter((x) => x.d > 0);
+      const sg = (v: number) => (v > 0 ? "+" : "") + fmt(v);
+      const nm = (x: string) => x.replace("True Shop ", "");
+      const dc = (v: number) => v > 0 ? "fb-g" : v < 0 ? "fb-r" : "";
+      return <section className="fb-sec">
+        <h2><b>5</b> เทียบ Week-on-Week <small>(8–14 ธ.ค. เทียบ 1–7 ธ.ค. · เรียงจากสาขา %RR ต่ำสุด)</small></h2>
+        <p className="fb-lead">BMA V รวม ยอดสัปดาห์ล่าสุด <b>{fmt(T.w2)} {c.unit}</b> {T.w2 >= T.w1 ? "เพิ่มขึ้น" : "ลดลง"} <b>{sg(T.w2 - T.w1)} {c.unit}</b> ({T.w1 > 0 ? sg(Math.round((T.w2 / T.w1 - 1) * 1000) / 10) + "%" : "—"}) · %RR {pct(t1)} → <b>{pct(t2)}</b> · สาขาที่ยอดเพิ่ม {up} สาขา ลดลง {down} สาขา{top.length ? " · เพิ่มมากสุด " + top.map((x) => `${nm(x.name)} ${sg(x.d)}`).join(", ") : ""}</p>
+        <div className="fb-tbox"><table className="fb-table">
+          <thead><tr><th className="l">สาขา</th><th>เป้า ({c.unit})</th><th>1–7 ธ.ค.</th><th>8–14 ธ.ค.</th><th>เพิ่ม/ลด</th><th>%</th><th>%RR 1–7</th><th>%RR 8–14</th><th>เปลี่ยน (จุด)</th></tr></thead>
+          <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{nm(x.name)}</td><td>{n(x.tg)}</td><td>{fmt(x.w1)}</td><td>{fmt(x.w2)}</td><td className={dc(x.d)}><b>{sg(x.d)}</b></td><td className={dc(x.d)}>{x.w1 > 0 ? sg(Math.round((x.w2 / x.w1 - 1) * 1000) / 10) + "%" : "—"}</td><td>{pct(x.r1)}</td><td className={x.r2 < 0.5 ? "fb-r" : x.r2 >= 0.9 ? "fb-g" : ""}>{pct(x.r2)}</td><td className={dc(x.r2 - x.r1)}>{sg(Math.round((x.r2 - x.r1) * 1000) / 10)}</td></tr>)}</tbody>
+          <tfoot><tr><th className="l">BMA V รวม</th><td>{n(T.tg)}</td><td>{fmt(T.w1)}</td><td>{fmt(T.w2)}</td><td>{sg(T.w2 - T.w1)}</td><td>{T.w1 > 0 ? sg(Math.round((T.w2 / T.w1 - 1) * 1000) / 10) + "%" : "—"}</td><td>{pct(t1)}</td><td>{pct(t2)}</td><td>{sg(Math.round((t2 - t1) * 1000) / 10)}</td></tr></tfoot>
+        </table></div>
+        <p className="fb-src">ที่มา: Google Sheet Dashboard_Data · ยอดรายวัน 1–7 และ 8–14 ธ.ค. 2026 · %RR สัปดาห์ = ยอดสัปดาห์ ÷ 7 × {month.days} ÷ เป้าเดือน (จังหวะเดียวกันทั้งสองสัปดาห์ เทียบกันตรง ๆ ได้)</p>
+      </section>;
+    })()}
   </main>;
 }
