@@ -120,6 +120,25 @@ const CONTENT: Record<Kind, Content> = {
 
 const needDay90 = (t: { target: number; actual: number }, g: number, dl: number) => (g * t.target - t.actual) / dl;
 
+// Performance-TrueOnline (kittiphanaum.github.io/Performance-TrueOnline) ณ 14 ธ.ค. 2026: [สาขา, Type, เป้า, Connect, %ACH, GAP, Pending Install Dec, Pending Jan, RR Achieve, %ACH RR, Gap RR, MOM, เฉลี่ย Connect/วัน, Connect/วัน ถึงเป้า 100%]
+const TOL_PERF: [string, string, number, number, number, number, number, number, number, number, number, number, number, number][] = [
+  ["True Shop Terminal 21", "Matching", 62, 23, 0.373, -39, 5, 0, 51, 0.827, -11, 0.34, 2, 2.3],
+  ["True Shop Central Rama 9 4Fl.", "Matching", 99, 45, 0.452, -54, 7, 0, 100, 1.002, 0, 0.246, 3, 3.2],
+  ["True Shop Central Rama 9", "Matching", 36, 16, 0.445, -20, 1, 0, 35, 0.986, -1, 0.074, 1, 1.2],
+  ["True Shop Fortune Town 1Fl.", "Non Matching", 14, 1, 0.07, -13, 1, 0, 2, 0.154, -12, -0.754, 0, 0.8],
+  ["True Shop Station Lotus's Rama 4", "Non Matching", 3, 2, 0.61, -1, 0, 0, 4, 1.35, 1, 0.107, 0, 0.1],
+  ["True Shop Central World 4Fl.", "Matching", 78, 21, 0.269, -57, 6, 0, 47, 0.596, -32, -0.17, 2, 3.4],
+  ["True Shop Central Rama 3", "Matching", 74, 19, 0.258, -55, 9, 0, 42, 0.571, -32, 0.169, 1, 3.2],
+  ["True Shop Central Festival East Ville", "Matching", 77, 29, 0.377, -48, 10, 0, 64, 0.836, -13, -0.056, 2, 2.8],
+  ["True Shop Emquartier", "Matching", 93, 35, 0.377, -58, 14, 0, 78, 0.834, -15, 0.192, 3, 3.4],
+  ["True Shop Mahboon Krong 4Fl.", "Non Matching", 24, 10, 0.416, -14, 0, 0, 22, 0.921, -2, 0.23, 1, 0.8],
+  ["True Shop Silom Complex", "Non Matching", 30, 8, 0.27, -22, 1, 0, 18, 0.597, -12, -0.291, 1, 1.3],
+  ["True Shop at Chamchuri Square 1", "Non Matching", 16, 2, 0.128, -14, 2, 1, 4, 0.282, -11, -0.631, 0, 0.8],
+  ["Kiosk Lotus's Ramindra", "Non Matching", 3, 0, 0, -3, 1, 0, 0, 0, -3, -1, 0, 0.2],
+  ["True Shop Makro Sri Ayutthaya", "Non Matching", 5, 1, 0.212, -4, 0, 0, 2, 0.47, -2, -0.446, 0, 0.2],
+  ["True Shop Supreme Complex (D)", "COCO", 7, 3, 0.461, -4, 0, 0, 7, 1.02, 0, 0.661, 0, 0.2],
+];
+
 export default function Feedback({ kind }: { kind: Kind }) {
   const c = CONTENT[kind];
   const month = shopData["2026-12"];
@@ -285,38 +304,33 @@ export default function Feedback({ kind }: { kind: Kind }) {
       </section>;
     })()}
     {kind === "TOL" && (() => {
-      const D = 14, dl = month.days - D; // ยอดถึง 14 ธ.ค. · เหลือ 17 วัน
-      const rows = month.rows.filter((r) => r[1] === "TOL" && r[2] === "qty").map((r) => {
-        const actual = r[7].slice(0, D).reduce((a: number, v: number) => a + (v || 0), 0), tg = r[3];
-        const avg = actual / D, rr = avg * month.days, gap = tg - actual;
-        const ts = tolShop.get(r[0]);
-        const [ns] = NO_SALES.TOL[r[0]] ?? [0, 0];
-        return { name: r[0], tg, actual, ach: tg > 0 ? actual / tg : 0, gap, avg, rr, rrAch: tg > 0 ? rr / tg : 0, gapRR: rr - tg, pend: ts?.pend ?? null, need: Math.max(0, gap) / dl, ns };
-      }).sort((a, b) => a.ach - b.ach);
-      const T = rows.reduce((o, x) => ({ tg: o.tg + x.tg, actual: o.actual + x.actual, rr: o.rr + x.rr, pend: o.pend + (x.pend ?? 0), ns: o.ns + x.ns, extra: o.extra + Math.max(0, x.need - x.avg), first: o.first + Math.min(x.ns / dl, Math.max(0, x.need - x.avg)) }), { tg: 0, actual: 0, rr: 0, pend: 0, ns: 0, extra: 0, first: 0 });
-      const needAll = Math.ceil(Math.max(0, T.tg - T.actual) / dl - 1e-9), avgAll = T.actual / D;
-      const extraDay = Math.ceil(T.extra - 1e-9), firstDay = Math.min(extraDay, Math.ceil(T.first - 1e-9)), restDay = extraDay - firstDay;
+      const dl = 17; // เหลือ 17 วัน (15–31 ธ.ค.)
+      const rows = TOL_PERF.map(([name, type, tg, conn, ach, gap, pDec, pJan, rr, rrAch, gapRR, mom, avg, need]) => ({ name, type, tg, conn, ach, gap, pDec, pJan, rr, rrAch, gapRR, mom, avg, need, ns: (NO_SALES.TOL["True Shop " + name] ?? NO_SALES.TOL[name] ?? [0, 0])[0] })).sort((a, b) => a.ach - b.ach);
+      const T = { tg: 620, conn: 215, ach: 0.347, gap: -405, pDec: 57, pJan: 1, rr: 476, rrAch: 0.768, gapRR: -144, mom: 0.049, avg: 15, need: 24 };
+      const ns = rows.reduce((a, x) => a + x.ns, 0);
+      const extra = rows.reduce((a, x) => a + Math.max(0, x.need - x.conn / 14), 0), first = rows.reduce((a, x) => a + Math.min(x.ns / dl, Math.max(0, x.need - x.conn / 14)), 0);
+      const extraDay = Math.ceil(extra - 1e-9), firstDay = Math.min(extraDay, Math.ceil(first - 1e-9)), restDay = extraDay - firstDay;
       const counterDay = Math.ceil(restDay * 0.6 - 1e-9), teleDay = restDay - counterDay;
-      const sg = (v: number) => (Math.round(v) > 0 ? "+" : "") + fmt(v);
-      const pd = tm ? new Date(`${tm.asOf}T00:00:00+07:00`).toLocaleDateString("th-TH", { day: "numeric", month: "short" }) : "";
+      const sg = (v: number) => (v > 0 ? "+" : "") + fmt(v);
+      const sp = (v: number) => (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
       return <section className="fb-sec">
-        <h2><b>4.1</b> Action เพิ่มยอด TOL <small>(ยอดถึง 14 ธ.ค. · เหลือ {dl} วัน · เป้า 100%)</small></h2>
-        <p className="fb-lead">เพื่อให้ถึงเป้า 100% ต้องทำ <b>{fmt(needAll)} Link/วัน</b> ตั้งแต่ 15 ธ.ค. (เฉลี่ยตอนนี้ {fmt1(avgAll)} Link/วัน) · เป้าเดือน {fmt(T.tg)} Link ยอด 1–14 ธ.ค. {fmt(T.actual)} Link (%ACH {pct(T.actual / T.tg)}) · Run Rate {fmt(T.rr)} Link ({pct(T.rr / T.tg)}) · ต้องเพิ่มจากเฉลี่ยปัจจุบันอีก ≈ <b>{fmt(extraDay)} Link/วัน</b></p>
+        <h2><b>4.1</b> Action เพิ่มยอด TOL <small>(ยอด Connect ถึง 14 ธ.ค. · เหลือ {dl} วัน · เป้า 100%)</small></h2>
+        <p className="fb-lead">เพื่อให้ถึงเป้า 100% ต้องทำ <b>{fmt(T.need)} Link/วัน</b> ตั้งแต่ 15 ธ.ค. (เฉลี่ยตอนนี้ {fmt1(T.conn / 14)} Link/วัน) · เป้าเดือน {fmt(T.tg)} Link Connect {fmt(T.conn)} Link (%ACH {pct(T.ach)}) · Run Rate {fmt(T.rr)} Link ({pct(T.rrAch)}) · ต้องเพิ่มจากเฉลี่ยปัจจุบันอีก ≈ <b>{fmt(extraDay)} Link/วัน</b></p>
         <div className="fb-tbox"><table className="fb-table">
-          <thead><tr><th className="l">สาขา</th><th>เป้า</th><th>ยอด 1–14 ธ.ค.</th><th>%ACH</th><th>GAP</th><th>Pending Install{pd ? ` (${pd})` : ""}</th><th>Run Rate</th><th>%ACH RR</th><th>Gap RR</th><th>เฉลี่ย/วัน</th><th>ต้องทำ/วัน ถึงเป้า 100%</th></tr></thead>
-          <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{x.name.replace("True Shop ", "")}</td><td>{fmt1(x.tg)}</td><td>{fmt(x.actual)}</td><td className={x.ach < 0.3 ? "fb-r" : ""}>{pct(x.ach)}</td><td className={x.gap > 0 ? "fb-r" : "fb-g"}>{x.gap > 0 ? "-" + fmt(x.gap) : "+" + fmt(-x.gap)}</td><td>{x.pend === null ? "—" : fmt(x.pend)}</td><td>{fmt(x.rr)}</td><td className={x.rrAch < 0.5 ? "fb-r" : x.rrAch >= 0.9 ? "fb-g" : ""}>{pct(x.rrAch)}</td><td className={Math.round(x.gapRR) < 0 ? "fb-r" : "fb-g"}>{sg(x.gapRR)}</td><td>{fmt1(x.avg)}</td><td><b>{x.gap > 0 ? fmt(Math.ceil(x.need - 1e-9)) : "0"}</b></td></tr>)}</tbody>
-          <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt1(T.tg)}</td><td>{fmt(T.actual)}</td><td>{pct(T.actual / T.tg)}</td><td>{"-" + fmt(T.tg - T.actual)}</td><td>{fmt(T.pend)}</td><td>{fmt(T.rr)}</td><td>{pct(T.rr / T.tg)}</td><td>{sg(T.rr - T.tg)}</td><td>{fmt1(avgAll)}</td><td><b>{fmt(needAll)}</b></td></tr></tfoot>
+          <thead><tr><th className="l">สาขา</th><th>Type</th><th>เป้า</th><th>Connect</th><th>%ACH</th><th>GAP</th><th>Pending Install Dec</th><th>Pending Jan (ยกยอด)</th><th>RR Achieve</th><th>%ACH RR</th><th>Gap RR</th><th>MOM</th><th>เฉลี่ย Connect/วัน</th><th>ต้องทำ/วัน ถึงเป้า 100%</th></tr></thead>
+          <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{x.name.replace("True Shop ", "")}</td><td>{x.type}</td><td>{fmt(x.tg)}</td><td>{fmt(x.conn)}</td><td className={x.ach < 0.3 ? "fb-r" : ""}>{pct(x.ach)}</td><td className={x.gap < 0 ? "fb-r" : "fb-g"}>{sg(x.gap)}</td><td>{fmt(x.pDec)}</td><td>{fmt(x.pJan)}</td><td>{fmt(x.rr)}</td><td className={x.rrAch < 0.5 ? "fb-r" : x.rrAch >= 0.9 ? "fb-g" : ""}>{pct(x.rrAch)}</td><td className={x.gapRR < 0 ? "fb-r" : "fb-g"}>{sg(x.gapRR)}</td><td className={x.mom < 0 ? "fb-r" : "fb-g"}>{sp(x.mom)}</td><td>{fmt(x.avg)}</td><td><b>{fmt(Math.ceil(x.need - 1e-9))}</b></td></tr>)}</tbody>
+          <tfoot><tr><th className="l">BMA V รวม</th><td></td><td>{fmt(T.tg)}</td><td>{fmt(T.conn)}</td><td>{pct(T.ach)}</td><td>{sg(T.gap)}</td><td>{fmt(T.pDec)}</td><td>{fmt(T.pJan)}</td><td>{fmt(T.rr)}</td><td>{pct(T.rrAch)}</td><td>{sg(T.gapRR)}</td><td>{sp(T.mom)}</td><td>{fmt(T.avg)}</td><td><b>{fmt(T.need)}</b></td></tr></tfoot>
         </table></div>
         <h3>Approach เก็บยอด</h3>
         <div className="fb-tbox"><table className="fb-table">
           <thead><tr><th className="l">ช่องทาง</th><th>เพิ่มจากเฉลี่ยปัจจุบัน (Link/วัน)</th><th>วิธีเก็บยอด</th><th>เช็กทุกสิ้นวัน (CFR Indy)</th></tr></thead>
           <tbody>
             <tr><td className="l">Upsell หน้าเคาน์เตอร์ (Counter Service)</td><td>{fmt(counterDay)}</td><td className="l">ลูกค้าที่เข้ามาใช้บริการ (ชำระบิล เปลี่ยนซิม/โปร ย้ายค่าย เคสบริการอื่น) เสนอ TOL ทุกราย: เช็กที่อยู่และสถานะอาคาร Fiber ระหว่างรอคิว เสนอโปรใหม่ 579 (เน็ต+กล่องทีวี) แล้วเปิดสมัครต่อหน้าเคาน์เตอร์ทันที</td><td className="l">จำนวนลูกค้า Service ที่เสนอ TOL · Link ที่ปิด</td></tr>
-            <tr><td className="l">ยอดแรก No Sales ({T.ns} คน)</td><td>{fmt(firstDay)}</td><td className="l">หัวหน้าประกบ ให้ได้ Link แรกภายใน 20 ธ.ค. โดยวางตัวที่เคาน์เตอร์ Service ช่วงลูกค้าหนาแน่น และฝึกปิดการขายตามบทสนทนาเดียวกับคนที่ทำยอดได้</td><td className="l">ได้ยอดแรกครบทุกคนภายใน 20 ธ.ค.</td></tr>
+            <tr><td className="l">ยอดแรก No Sales ({ns} คน)</td><td>{fmt(firstDay)}</td><td className="l">หัวหน้าประกบ ให้ได้ Link แรกภายใน 20 ธ.ค. โดยวางตัวที่เคาน์เตอร์ Service ช่วงลูกค้าหนาแน่น และฝึกปิดการขายตามบทสนทนาเดียวกับคนที่ทำยอดได้</td><td className="l">ได้ยอดแรกครบทุกคนภายใน 20 ธ.ค.</td></tr>
             <tr><td className="l">Telesales ฐานลูกค้าเดิม</td><td>{fmt(teleDay)}</td><td className="l">ใช้ช่วงว่างจากหน้าร้าน โทรลูกค้า Postpaid / ซิมรายปีเดิมที่ยังไม่มี TOL เฉพาะรายที่มีโอกาสสูง แล้วส่งลิงก์ TOL ทันที</td><td className="l">Link ที่ปิดจากการโทร</td></tr>
           </tbody>
         </table></div>
-        <p className="fb-src">ต้องทำ/วัน = GAP ÷ {dl} วันที่เหลือ (15–31 ธ.ค.) ปัดเศษขึ้นรายสาขา · รวมคำนวณจาก GAP รวม · เรียงจาก %ACH ต่ำสุด · ยอดจาก Google Sheet Dashboard_Data · Pending Install จากหน้า TOL Connect (อัปเดตตามรอบดึงข้อมูล) · การแบ่งช่องทาง Upsell 60% : Telesales 40% ของยอดส่วนที่เหลือหลังยอดแรก No Sales เป็นค่าที่เสนอ (ไม่นับพนักงานลา/ลาออก/ใหม่)</p>
+        <p className="fb-src">ที่มา: Performance-TrueOnline (kittiphanaum.github.io) ณ 14 ธ.ค. · ต้องทำ/วัน = GAP ÷ {dl} วันที่เหลือ (15–31 ธ.ค.) ปัดเศษขึ้นรายสาขา · เรียงจาก %ACH ต่ำสุด · การแบ่งช่องทาง Upsell 60% : Telesales 40% ของยอดส่วนที่เหลือหลังยอดแรก No Sales เป็นค่าที่เสนอ (ไม่นับพนักงานลา/ลาออก/ใหม่)</p>
       </section>;
     })()}
     {(() => {
