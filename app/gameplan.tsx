@@ -210,7 +210,7 @@ export default function Gameplan() {
     <section ref={panel} className="gp-panel">
       <header className="gp-head">
         <div>
-          <p className="gp-kicker">{meta.area} · Gameplan รายพนักงาน</p>
+          <p className="gp-kicker">{meta.area} · {meta.title.split(" · ")[0]}</p>
           <h1>{brandKeys.map((b) => brands[b]).join(" · ")}</h1>
           <p className="gp-sub">{dLabel(meta.from)}–{dLabel(meta.to)} · ขายทุก {meta.min} เครื่องในวันเดียว รับ Voucher {meta.amt} บาท (เช่น 4 เครื่อง = 200 บาท · นับแยกแต่ละรุ่น แต่ละวัน) · ข้อมูลถึง {last ? `${dLabel(last)} ${days[last].lastBill.slice(11, 16)} น.` : "-"}</p>
         </div>

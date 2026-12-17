@@ -22,9 +22,11 @@ SHOPS = {
 BRANDS = {
     "A08": {"label": "Samsung Galaxy A08", "match": "GALAXY A08"},
     "POP20": {"label": "TECNO POP 20C", "match": "TECNO,POP20C"},
+    "HONOR20A": {"label": "HONOR Play 20A", "match": "HONOR,PLAY 20A"},
 }
-META = {"area": "BMA V - Central", "from": "2026-12-10", "to": "2026-12-13", "min": 2, "amt": 100,
-        "title": "Gameplan 10–13 ธ.ค. · ขาย ≥2 เครื่อง/วัน รับ Voucher 100"}
+# รอบที่ 1: 10–13 ธ.ค. (A08, POP 20C) · รอบที่ 2: 17–20 ธ.ค. Gameplan Entry model (A08, POP 20C, HONOR Play 20A)
+META = {"area": "BMA V - Central", "from": "2026-12-17", "to": "2026-12-20", "min": 2, "amt": 100,
+        "title": "Gameplan Entry model 17–20 ธ.ค. · ขาย 2 เครื่องขึ้นไป/วัน รับ Voucher 100 (แยก Brand)"}
 
 
 def is_thai(s):
