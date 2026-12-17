@@ -20,11 +20,11 @@ SHOPS = {
     "80101630": "Kiosk Lotus's Ramindra",
 }
 BRANDS = {
-    "A08": {"label": "Samsung Galaxy A08", "match": "GALAXY A08"},
-    "POP20": {"label": "TECNO POP 20C", "match": "TECNO,POP20C"},
-    "HONOR20A": {"label": "HONOR Play 20A", "match": "HONOR,PLAY 20A"},
+    "A08": {"label": "Samsung Galaxy A08 4/64", "match": "GALAXY A08,4G,4/64"},
+    "POP20": {"label": "TECNO POP 20C 4/64", "match": "TECNO,POP20C,4G,4/64"},
+    "HONOR20A": {"label": "HONOR Play 20A 4/64", "match": "HONOR,PLAY 20A,4G,4/64"},
 }
-# รอบที่ 1: 10–13 ธ.ค. (A08, POP 20C) · รอบที่ 2: 17–20 ธ.ค. Gameplan Entry model (A08, POP 20C, HONOR Play 20A)
+# เฉพาะรุ่น 4/64 (Natty 17 ธ.ค.) · รอบที่ 1: 10–13 ธ.ค. (A08, POP 20C) · รอบที่ 2: 17–20 ธ.ค. Gameplan Entry model (A08, POP 20C, HONOR Play 20A)
 META = {"area": "BMA V - Central", "from": "2026-12-17", "to": "2026-12-20", "min": 2, "amt": 100,
         "title": "Gameplan Entry model 17–20 ธ.ค. · ขาย 2 เครื่องขึ้นไป/วัน รับ Voucher 100 (แยก Brand)"}
 

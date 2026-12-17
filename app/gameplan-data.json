@@ -810,7 +810,7 @@
     ]
    },
    "lastBill": "2026-12-16 20:20",
-   "updated": "2026-12-17 14:25"
+   "updated": "2026-12-17 14:28"
   }
  },
  "meta": {
@@ -820,7 +820,7 @@
   "min": 2,
   "amt": 100,
   "title": "Gameplan Entry model 17–20 ธ.ค. · ขาย 2 เครื่องขึ้นไป/วัน รับ Voucher 100 (แยก Brand)",
-  "updated": "2026-12-17 14:25"
+  "updated": "2026-12-17 14:28"
  },
  "shops": {
   "80101269": "Mahboon Krong 4Fl.",
@@ -841,8 +841,8 @@
   "80101630": "Kiosk Lotus's Ramindra"
  },
  "brands": {
-  "A08": "Samsung Galaxy A08",
-  "POP20": "TECNO POP 20C",
-  "HONOR20A": "HONOR Play 20A"
+  "A08": "Samsung Galaxy A08 4/64",
+  "POP20": "TECNO POP 20C 4/64",
+  "HONOR20A": "HONOR Play 20A 4/64"
  }
 }
