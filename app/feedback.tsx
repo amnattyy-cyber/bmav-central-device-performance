@@ -184,15 +184,23 @@ function DailyChart({ nov }: { nov: number[] }) {
   </svg>;
 }
 
-// Migrate / Convergence / Device Bundling รายสาขา ยอดถึง 16 ธ.ค. 2026 (จากตารางที่ผู้ใช้ส่ง) [shop, migQty, migNet, convQty, convNet, devQty, devNet]
-const MIGRATE: [string, number, number, number, number, number, number][] = [
-  ["Central Festival East Ville", 40, 24033, 4, 529, 15, 11536], ["Central Rama 9 4Fl.", 48, 24530, 8, 1606, 10, 7950],
-  ["Central Rama 3", 32, 17342, 4, 1435, 10, 8190], ["Central Rama 9", 13, 6917, 3, 607, 8, 6092],
-  ["Emquartier", 22, 13582, 5, 1388, 1, 1499], ["Central World 4Fl.", 21, 12324, 1, 301, 12, 9234],
-  ["Silom Complex", 16, 7135, 3, 1532, 5, 3120], ["Terminal 21", 15, 9807, 3, 306, 3, 2197],
-  ["Mahboon Krong 4Fl.", 8, 4132, 1, 535, 8, 5703], ["Supreme Complex (D)", 13, 5597, 0, 0, 0, 0],
-  ["Chamchuri Square 1", 7, 2725, 0, 0, 0, 0], ["Station Lotus's Rama 4", 4, 1250, 0, 0, 0, 0],
-  ["Fortune Town 1Fl.", 2, 818, 0, 0, 0, 0], ["Makro Sri Ayutthaya", 1, 339, 0, 0, 0, 0]];
+// Migrate รายวัน 1–16 ธ.ค. 2026 รายสาขา (จากตาราง Pivot ที่ผู้ใช้ส่ง) [shop, qty[16], net[16]]
+const MIGRATE: [string, number[], number[]][] = [
+  ["Central Festival East Ville", [1, 5, 1, 0, 2, 4, 2, 4, 2, 2, 1, 3, 2, 4, 4, 3], [599, 3145, 1199, 0, 419, 2497, 698, 1596, 1298, 2598, 1199, 1297, 1298, 2796, 1676, 1718]],
+  ["Central Rama 9 4Fl.", [4, 6, 5, 1, 4, 3, 3, 1, 3, 3, 0, 4, 3, 1, 5, 2], [1656, 3144, 3385, 199, 1596, 1397, 2697, 479, 2197, 1198, 0, 1436, 1347, 399, 1802, 1598]],
+  ["Central Rama 3", [2, 6, 2, 3, 3, 3, 3, 0, 2, 1, 1, 0, 0, 4, 1, 1], [1623, 3894, 998, 1598, 1598, 1247, 1197, 0, 799, 524, 599, 0, 0, 2317, 599, 349]],
+  ["Central Rama 9", [0, 1, 1, 1, 0, 3, 0, 2, 0, 0, 2, 0, 0, 1, 1, 1], [0, 399, 299, 599, 0, 1577, 0, 1048, 0, 0, 1298, 0, 0, 399, 599, 699]],
+  ["Emquartier", [1, 0, 4, 1, 4, 1, 3, 1, 0, 3, 0, 1, 1, 1, 1, 0], [550, 0, 2896, 599, 1697, 1199, 1498, 599, 0, 1548, 0, 499, 1499, 499, 499, 0]],
+  ["Central World 4Fl.", [1, 2, 2, 1, 0, 3, 1, 1, 2, 1, 3, 0, 0, 2, 1, 1], [1299, 1398, 998, 399, 0, 1597, 399, 499, 1143, 1299, 1397, 0, 0, 898, 399, 599]],
+  ["Silom Complex", [1, 2, 1, 1, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 0, 1], [499, 758, 399, 399, 0, 758, 0, 0, 0, 729, 599, 1297, 0, 1298, 0, 399]],
+  ["Terminal 21", [1, 1, 1, 1, 2, 1, 3, 0, 0, 0, 2, 1, 1, 0, 0, 1], [499, 1199, 1199, 499, 919, 499, 1897, 0, 0, 0, 899, 1199, 399, 0, 0, 599]],
+  ["Mahboon Krong 4Fl.", [1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 3, 0, 0], [599, 599, 0, 0, 0, 399, 0, 599, 0, 0, 599, 0, 0, 1337, 0, 0]],
+  ["Supreme Complex (D)", [2, 1, 0, 1, 1, 1, 0, 1, 1, 2, 0, 1, 0, 2, 0, 0], [998, 339, 0, 339, 399, 339, 0, 399, 399, 738, 0, 599, 0, 1048, 0, 0]],
+  ["Chamchuri Square 1", [0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 1], [0, 0, 449, 600, 0, 0, 0, 0, 0, 0, 0, 0, 339, 0, 998, 339]],
+  ["Station Lotus's Rama 4", [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 300, 650, 0, 0, 300, 0, 0, 0]],
+  ["Fortune Town 1Fl.", [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 339, 0, 0, 479, 0, 0, 0, 0]],
+  ["Makro Sri Ayutthaya", [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 339, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ["Kiosk Lotus's Ramindra", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]];
 // ยอดขายโปรหนีน้ำ (แคมเปญโค้ด + CUSTOM_SUBMODEL) BMA V ณ 15 ธ.ค. 2026 จากตารางที่ผู้ใช้ส่ง: [สาขา, เป้า 1–31, QTY 1–15, NET บาท, QTY วันนี้ 15/12, NET วันนี้]
 const WATER: [string, number, number, number, number, number][] = [
   ["Mahboon Krong 4Fl.", 6, 3, 3397, 0, 0], ["Central World 4Fl.", 20, 3, 4297, 1, 1299], ["Central Rama 3", 20, 3, 6297, 0, 0],
@@ -393,22 +401,32 @@ export default function Feedback({ kind }: { kind: Kind }) {
         })()}
         {(() => {
           const MD = 16, ML = 31 - MD, GOAL = 20; // ยอดถึง 16 ธ.ค. · เหลือ 15 วัน
-          const T0 = MIGRATE.reduce((o, x) => ({ q: o.q + x[1], net: o.net + x[2], cq: o.cq + x[3], dq: o.dq + x[5] }), { q: 0, net: 0, cq: 0, dq: 0 });
-          const now = T0.q / MD, per = T0.net / T0.q;
-          // แบ่งเป้า 20 หมายเลข/วัน ตามสัดส่วนยอดเดิมของแต่ละสาขา (ปัดเป็นจำนวนเต็ม รวม = 20)
-          const raw = MIGRATE.map((x) => GOAL * x[1] / T0.q), tg = raw.map(Math.floor);
-          let rem = GOAL - tg.reduce((a, b) => a + b, 0);
-          raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).slice(0, rem).forEach(([, i]) => { tg[i]++; });
-          const addDay = GOAL - now, addTotal = addDay * ML;
+          const post: Record<string, number> = {};
+          month.rows.forEach((r: any) => { if (r[1] === "POST" && r[2] === "qty") post[String(r[0]).replace("True Shop ", "").replace(/^at /, "")] = (r[7] as number[]).slice(0, MD).reduce((a, b) => a + b, 0); });
+          const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
+          const R = MIGRATE.map(([n, q, net]) => { const tq = sum(q), pq = post[n] ?? 0; return { n, q, tq, net: sum(net), pq, mix: pq ? tq / pq : 0, base: tq / MD, last7: sum(q.slice(9)) / 7, act: q.filter((v) => v > 0).length / MD }; });
+          const TQ = sum(R.map((x) => x.tq)), TP = sum(R.map((x) => x.pq)), TN = sum(R.map((x) => x.net)), mixA = TQ / TP;
+          const now = TQ / MD, per = TN / TQ, need = GOAL - now;
+          // ช่องโต = ยอดที่ควรได้ถ้า Mix Migrate เท่าค่าเฉลี่ย BMA V − baseline เดิม (สาขาที่ Mix สูงกว่าเฉลี่ยแล้ว = 0)
+          const gap = R.map((x) => Math.max(0, mixA * x.pq / MD - x.base)), gs = sum(gap);
+          const grow = gap.map((g) => gs ? g / gs * need : 0);
+          const tot = R.map((x, i) => Math.round((x.base + grow[i]) * ML));
           return <>
-            <h3>Action Migrate: เพิ่มจาก ≈{Math.round(now)} เป็น {GOAL} หมายเลข/วัน (17–31 ธ.ค.)</h3>
-            <p className="fb-lead">ยอดถึง 16 ธ.ค. Migrate <b>{fmt(T0.q)} หมายเลข / {fmt(T0.net)} บาท</b> = เฉลี่ย <b>{now.toFixed(1)}/วัน</b> → ตั้งเป้า <b>{GOAL}/วัน</b> (เพิ่ม ≈ {addDay.toFixed(1)}/วัน · รวม ≈ {fmt(Math.round(addTotal))} หมายเลข ใน {ML} วัน ≈ {fmt(Math.round(addTotal * per))} บาท ที่ {fmt(Math.round(per))} บาท/หมายเลข)</p>
+            <h3>Baseline Migrate รายสาขา และ Growth ที่ควรเพิ่ม (17–31 ธ.ค.)</h3>
+            <p className="fb-lead">ยอดถึง 16 ธ.ค. Migrate <b>{fmt(TQ)} หมายเลข / {fmt(TN)} บาท</b> = เฉลี่ย <b>{now.toFixed(1)}/วัน</b> (Mix {pct(mixA)} ของ Postpaid) → เป้า <b>{GOAL}/วัน</b> ต้องเพิ่ม ≈ <b>{need.toFixed(1)}/วัน</b> (รวม ≈ {fmt(Math.round(need * ML))} หมายเลข ≈ {fmt(Math.round(need * ML * per))} บาท ที่ {fmt(Math.round(per))} บาท/หมายเลข)</p>
             <div className="fb-tbox"><table className="fb-table">
-              <thead><tr><th className="l">สาขา</th><th>Migrate 1–16 (หมายเลข)</th><th>NET (บาท)</th><th>เฉลี่ยตอนนี้/วัน</th><th>เป้า/วัน (17–31)</th><th>เพิ่ม/วัน</th><th>Convergence (Sub)</th><th>Device Bundling (เครื่อง)</th></tr></thead>
-              <tbody>{MIGRATE.map((x, i) => <tr key={x[0]}><td className="l">{x[0]}</td><td><b>{fmt(x[1])}</b></td><td>{fmt(x[2])}</td><td>{(x[1] / MD).toFixed(1)}</td><td><b>{tg[i]}</b></td><td className={tg[i] - x[1] / MD > 0 ? "fb-r" : ""}>+{Math.max(0, tg[i] - x[1] / MD).toFixed(1)}</td><td>{x[3] ? fmt(x[3]) : "—"}</td><td>{x[5] ? fmt(x[5]) : "—"}</td></tr>)}</tbody>
-              <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(T0.q)}</td><td>{fmt(T0.net)}</td><td>{now.toFixed(1)}</td><td>{GOAL}</td><td>+{addDay.toFixed(1)}</td><td>{fmt(T0.cq)}</td><td>{fmt(T0.dq)}</td></tr></tfoot>
+              <thead><tr><th className="l">สาขา</th><th>Migrate 1–16</th><th>Postpaid 1–16</th><th>Mix %</th><th>Baseline/วัน (เฉลี่ย 1–16)</th><th>7 วันล่าสุด/วัน</th><th>วันที่ขายได้</th><th>สถานะ</th><th>เป้า/วัน</th><th>Growth/วัน</th><th>เป้ารวม 17–31</th></tr></thead>
+              <tbody>{R.map((x, i) => { const ok = gap[i] === 0; return <tr key={x.n}><td className="l">{x.n}</td><td><b>{fmt(x.tq)}</b></td><td>{fmt(x.pq)}</td><td className={ok ? "fb-g" : "fb-r"}>{pct(x.mix)}</td><td>{x.base.toFixed(1)}</td><td>{x.last7.toFixed(1)}</td><td>{pct(x.act)}</td><td className={ok ? "fb-g" : "fb-r"}>{ok ? "ทำได้ดีแล้ว · คงฐาน" : "มีช่องโต · เร่ง"}</td><td><b>{(x.base + grow[i]).toFixed(1)}</b></td><td className={grow[i] > 0 ? "fb-r" : ""}>{grow[i] > 0 ? "+" + grow[i].toFixed(1) : "0"}</td><td><b>{fmt(tot[i])}</b></td></tr>; })}</tbody>
+              <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(TQ)}</td><td>{fmt(TP)}</td><td>{pct(mixA)}</td><td>{now.toFixed(1)}</td><td>{(sum(R.map((x) => x.last7))).toFixed(1)}</td><td></td><td></td><td>{GOAL}</td><td>+{need.toFixed(1)}</td><td>{fmt(sum(tot))}</td></tr></tfoot>
             </table></div>
-            <p className="fb-src">ที่มา: ตาราง Pivot ยอดขาย Convergence / Device Bundling / Migrate ณ 16 ธ.ค. · เป้า/วันแบ่งตามสัดส่วนยอด Migrate เดิมของแต่ละสาขา (รวม {GOAL}) · สาขาที่ยอดน้อยควรเร่งผ่าน Counter Service / ลูกค้าเดิมที่ย้ายค่ายหรือเปลี่ยนโปร</p>
+            <p className="fb-src">วิธีคิด: Baseline = Migrate เฉลี่ยต่อวัน 1–16 ธ.ค. · Mix = Migrate ÷ Postpaid (หมายเลข) · สาขาที่ Mix ≥ ค่าเฉลี่ย BMA V ({pct(mixA)}) ถือว่าทำได้ดีแล้ว ให้คงฐานเดิม ไม่เพิ่มเป้า · Growth {need.toFixed(1)}/วัน แบ่งให้เฉพาะสาขาที่ Mix ต่ำกว่าเฉลี่ย ตามช่องโต (Postpaid ของสาขา × Mix เฉลี่ย − Baseline) · เป้ารวม = (Baseline + Growth) × {ML} วัน</p>
+            <h3>Migrate รายวัน รายสาขา (หมายเลข · 1–16 ธ.ค.)</h3>
+            <div className="fb-tbox"><table className="fb-table">
+              <thead><tr><th className="l">สาขา</th>{Array.from({ length: MD }, (_, i) => <th key={i}>{i + 1}</th>)}<th>รวม</th></tr></thead>
+              <tbody>{R.map((x) => <tr key={x.n}><td className="l">{x.n}</td>{x.q.map((v, i) => <td key={i} style={{ background: v ? `rgba(29,111,184,${Math.min(0.1 + v * 0.1, 0.6)})` : undefined, textAlign: "center" }}>{v || "·"}</td>)}<td><b>{x.tq}</b></td></tr>)}</tbody>
+              <tfoot><tr><th className="l">BMA V รวม</th>{Array.from({ length: MD }, (_, i) => <td key={i} style={{ textAlign: "center" }}>{sum(R.map((x) => x.q[i]))}</td>)}<td>{TQ}</td></tr></tfoot>
+            </table></div>
+            <p className="fb-src">ที่มา: ตาราง Pivot Migrate รายวัน ณ 16 ธ.ค. (ผลรวมรายวันและยอดรวมตรงกับตารางต้นทาง) · Postpaid จากข้อมูลยอดขายรายสาขา</p>
           </>;
         })()}
         <h3>รายสาขา</h3>
