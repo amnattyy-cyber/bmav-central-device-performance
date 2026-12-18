@@ -1,6 +1,6 @@
 "use client";
 
-// หน้า Feedback Postpaid / Feedback TOL สำหรับนำเสนอผู้บริหาร: ยอดร้าน 1–13 ธ.ค. 2026 (ภาพนิ่ง ไม่เปลี่ยนตามข้อมูลรายวัน)
+// หน้า Feedback Postpaid / Feedback TOL สำหรับนำเสนอผู้บริหาร: ยอดร้าน 1–17 ธ.ค. 2026 (ภาพนิ่ง ไม่เปลี่ยนตามข้อมูลรายวัน)
 import shopJson from "./overview-shop.json";
 import type { ShopData } from "./overview-data";
 import tolJson from "./tol-data.json";
@@ -10,7 +10,7 @@ const tolData = tolJson as unknown as Record<string, { asOf: string; days: numbe
 
 type Kind = "POST" | "TOL";
 const shopData = shopJson as unknown as ShopData;
-const DAYS = 13; // ยอดวันที่ 1–13 ธ.ค.
+const DAYS = 17; // ยอดวันที่ 1–17 ธ.ค.
 const fmt = (n: number) => new Intl.NumberFormat("th-TH", { maximumFractionDigits: 0 }).format(n);
 const fmt1 = (n: number) => new Intl.NumberFormat("th-TH", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
@@ -221,7 +221,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
 
   return <main className="ov-page fb-page">
     <header className="ov-hero">
-      <div><span>BMAV-CENTRAL • FEEDBACK • ยอด 1–13 ธ.ค. 2026</span><h1>Feedback {c.title}</h1>
+      <div><span>BMAV-CENTRAL • FEEDBACK • ยอด 1–17 ธ.ค. 2026</span><h1>Feedback {c.title}</h1>
         <p>ผลงานเทียบเป้า → สาเหตุหลัก → Action พร้อมวันที่ • มุม {c.unitLong}</p></div>
       <div className="ov-actions">
         <a href={other === "POST" ? "#/feedback-post" : "#/feedback-tol"}>Feedback {other === "POST" ? "Postpaid" : "TOL"} →</a>
@@ -232,15 +232,15 @@ export default function Feedback({ kind }: { kind: Kind }) {
     <section className="fb-sec">
       <h2><b>1</b> ผลงานเทียบเป้า</h2>
       <div className="fb-rank">
-        <div><small>อันดับใน 15 Area ({c.rank.kpi})</small><strong>15 / 15</strong><span>BMA V {c.rank.area} · 15 Area {c.rank.areaAvg} · {c.rank.overall}</span></div>
+        <div><small>อันดับใน 15 Area ({c.rank.kpi} · ณ 1–13 ธ.ค.)</small><strong>15 / 15</strong><span>BMA V {c.rank.area} · 15 Area {c.rank.areaAvg} · {c.rank.overall}</span></div>
         <p>Bottom 3: <b>BMA V – Central {c.rank.area}</b> › {c.rank.second} › {c.rank.third}</p>
       </div>
       <div className="fb-kpis">
         <div><small>เป้าเดือน ({c.unit})</small><strong>{fmt(tot.target)}</strong></div>
-        <div><small>ยอดจริง 1–13 ธ.ค.</small><strong>{fmt(tot.actual)}</strong><span>{pct(tot.actual / tot.target)} ของเป้า</span></div>
+        <div><small>ยอดจริง 1–{DAYS} ธ.ค.</small><strong>{fmt(tot.actual)}</strong><span>{pct(tot.actual / tot.target)} ของเป้า</span></div>
         <div className="fb-bad"><small>Run Rate สิ้นเดือน</small><strong>{pct(ach)}</strong><span>{fmt(tot.rr)} {c.unit}</span></div>
         <div className="fb-bad"><small>Gap ถึงเป้า (RR)</small><strong>{fmt(gap)}</strong><span>{c.unit}</span></div>
-        <div><small>ต้องทำต่อวัน (14–31 ธ.ค.)</small><strong>{fmt(needDay)}</strong><span>ตอนนี้ {fmt(perDay)}/วัน (+{((needDay / perDay - 1) * 100).toFixed(0)}%)</span></div>
+        <div><small>ต้องทำต่อวัน ({DAYS + 1}–31 ธ.ค.)</small><strong>{fmt(needDay)}</strong><span>ตอนนี้ {fmt(perDay)}/วัน (+{((needDay / perDay - 1) * 100).toFixed(0)}%)</span></div>
         <div className={mom !== null && mom < 0 ? "fb-bad" : ""}><small>MoM (RR เทียบยอดจริง พ.ย.)</small><strong>{mom === null ? "—" : `${mom >= 0 ? "+" : "−"}${Math.abs(mom * 100).toFixed(1)}%`}</strong><span>ยอดรายวัน: {daily.map((v) => fmt(v)).join(" · ")}</span></div>
       </div>
       {isTol && <><h3>TOL Connect · Register · Pending</h3>
@@ -251,7 +251,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
       </div></>}
       <h3>รายสาขา · {below50} สาขาต่ำกว่า 50%</h3>
       <div className="fb-tbox"><table className="fb-table">
-        <thead><tr><th className="l">สาขา</th><th>เป้า ({c.unit})</th><th>ยอด 1–13 ธ.ค.</th><th>Run Rate</th><th>%RR</th>{isTol && <><th>Register 1–{rDay}</th><th>Connect 1–{cDay}</th><th>Pending</th></>}<th>No Sales รายคน (ณ 14 ธ.ค.)</th></tr></thead>
+        <thead><tr><th className="l">สาขา</th><th>เป้า ({c.unit})</th><th>ยอด 1–{DAYS} ธ.ค.</th><th>Run Rate</th><th>%RR</th>{isTol && <><th>Register 1–{rDay}</th><th>Connect 1–{cDay}</th><th>Pending</th></>}<th>No Sales รายคน (ณ 14 ธ.ค.)</th></tr></thead>
         <tbody>{shops.map((s) => {
           const ns = NO_SALES[kind][s.name];
           return <tr key={s.name}><td className="l">{short(s.name)}</td><td>{fmt(s.target)}</td><td>{fmt(s.actual)}</td><td>{fmt(s.rr)}</td>
@@ -261,7 +261,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
         })}</tbody>
         <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(tot.target)}</td><td>{fmt(tot.actual)}</td><td>{fmt(tot.rr)}</td><td>{pct(ach)}</td>{isTol && <><td>{fmt(tolTot.r)}</td><td>{fmt(tolTot.c)}</td><td>{fmt(tolTot.pend)}</td></>}<td>{CONTENT[kind].pdt.find((p) => p.type === "BMA V รวม")?.noSales} คน</td></tr></tfoot>
       </table></div>
-      <p className="fb-src">ที่มา: Google Sheet Dashboard_Data (เป้าร้าน) ยอดวันที่ 1–13 ธ.ค. 2026 · Run Rate = ยอด 13 วัน ÷ 13 × 31 · อันดับ 15 Area จากไฟล์ data-2026-12-14 (Sale Performance ธ.ค. 2026 ข้อมูลถึง 13 ธ.ค., ตัวเลขอาจต่างจากยอดร้านเล็กน้อยจากการอัปเดตย้อนหลัง) · No Sales จาก PDT By Indy ณ 14 ธ.ค.{isTol ? ` · Register / Connect / Pending จากหน้า TOL Connect ข้อมูลถึง ${pendDate} (อาจคนละช่วงกับยอดร้าน 1–13)` : ""} · สีแดง = ต่ำกว่า 50%</p>
+      <p className="fb-src">ที่มา: Google Sheet Dashboard_Data (เป้าร้าน) ยอดวันที่ 1–17 ธ.ค. 2026 · Run Rate = ยอด 13 วัน ÷ 13 × 31 · อันดับ 15 Area จากไฟล์ data-2026-12-14 (Sale Performance ธ.ค. 2026 ข้อมูลถึง 13 ธ.ค., ตัวเลขอาจต่างจากยอดร้านเล็กน้อยจากการอัปเดตย้อนหลัง) · No Sales จาก PDT By Indy ณ 14 ธ.ค.{isTol ? ` · Register / Connect / Pending จากหน้า TOL Connect ข้อมูลถึง ${pendDate} (อาจคนละช่วงกับยอดร้าน 1–13)` : ""} · สีแดง = ต่ำกว่า 50%</p>
     </section>
 
     <section className="fb-sec">
