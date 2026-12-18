@@ -193,7 +193,7 @@ const WATER: [string, number, number, number, number, number][] = [
   ["Station Lotus's Rama 4", 3, 0, 0, 0, 0], ["Kiosk Lotus's Ramindra", 2, 0, 0, 0, 0], ["Makro Sri Ayutthaya", 3, 0, 0, 0, 0],
 ];
 
-function DailyBars({ daily, avg, togo, days, unit, compact }: { daily: number[]; avg: number; togo: number; days: number; unit: string; compact: boolean }) {
+function DailyBars({ daily, avg, togo, days, unit, compact, bar }: { daily: number[]; avg: number; togo: number; days: number; unit: string; compact: boolean; bar: string }) {
   const W = 1000, H = 300, L = 48, R = 14, T = 18, B = 30, N = days, D = daily.length;
   const mx = Math.max(togo, ...daily) * 1.15 || 1;
   const bw = (W - L - R) / N, x = (d: number) => L + (d - 1) * bw, y = (v: number) => T + (1 - v / mx) * (H - T - B);
@@ -202,7 +202,7 @@ function DailyBars({ daily, avg, togo, days, unit, compact }: { daily: number[];
   return <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto" }} role="img" aria-label="ยอดขายรายวันและ To go">
     {Array.from({ length: N }, (_, i) => i + 1).filter(wk).map((d) => <rect key={d} x={x(d)} y={T} width={bw} height={H - T - B} fill="#f1f3f6" />)}
     {[0, 0.5, 1].map((g) => <g key={g}><line x1={L} x2={W - R} y1={y(mx / 1.15 * g)} y2={y(mx / 1.15 * g)} stroke="#e3e8ee" /><text x={L - 6} y={y(mx / 1.15 * g) + 4} fontSize="11" textAnchor="end" fill="#6b7785">{f(mx / 1.15 * g)}</text></g>)}
-    {daily.map((v, i) => <g key={i}><rect x={x(i + 1) + 3} y={y(v)} width={bw - 6} height={H - B - y(v)} rx="2" fill={v >= togo ? "#2f9e6b" : "#6c7ae0"} /><text x={x(i + 1) + bw / 2} y={y(v) - 4} fontSize="10" textAnchor="middle" fill="#445">{f(v)}</text></g>)}
+    {daily.map((v, i) => <g key={i}><rect x={x(i + 1) + 3} y={y(v)} width={bw - 6} height={H - B - y(v)} rx="2" fill={v >= togo ? "#2f9e6b" : bar} /><text x={x(i + 1) + bw / 2} y={y(v) - 4} fontSize="10" textAnchor="middle" fill="#445">{f(v)}</text></g>)}
     <line x1={L} x2={x(D + 1)} y1={y(avg)} y2={y(avg)} stroke="#8a94a6" strokeDasharray="5 4" /><text x={x(D + 1) + 6} y={y(avg) + 4} fontSize="11" fill="#6b7785">เฉลี่ยตอนนี้ {f(avg)}/วัน</text>
     <line x1={x(D + 1)} x2={W - R} y1={y(togo)} y2={y(togo)} stroke="#e5302f" strokeWidth="3" /><line x1={L} x2={W - R} y1={y(togo)} y2={y(togo)} stroke="#e5302f" strokeWidth="1" strokeDasharray="2 4" />
     <text x={W - R - 4} y={y(togo) - 6} fontSize="12" fontWeight="700" textAnchor="end" fill="#e5302f">To go ต้องทำ {f(togo)}/วัน ({unit}) ตั้งแต่ {D + 1} ธ.ค.</text>
@@ -236,7 +236,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
   const isTol = kind === "TOL" && !!tm;
   const pendDate = tm ? new Date(`${tm.asOf}T00:00:00+07:00`).toLocaleDateString("th-TH", { day: "numeric", month: "short" }) : "";
 
-  return <main className="ov-page fb-page">
+  return <main className={`ov-page fb-page ${isTol ? "fb-tol" : "fb-post"}`}>
     <header className="ov-hero">
       <div><span>BMAV-CENTRAL • FEEDBACK • ยอด 1–17 ธ.ค. 2026</span><h1>Feedback {c.title}</h1>
         <p>ผลงานเทียบเป้า → สาเหตุหลัก → Action พร้อมวันที่ • มุม {c.unitLong}</p></div>
@@ -262,8 +262,8 @@ export default function Feedback({ kind }: { kind: Kind }) {
       </div>
       <h3>ยอดขายรายวัน และ To go ตั้งแต่ {DAYS + 1} ธ.ค.</h3>
       <div className="fb-tbox" style={{ padding: 8 }}>
-        <div style={{ display: "flex", gap: 16, fontSize: 12, flexWrap: "wrap", marginBottom: 4 }}><span style={{ color: "#2f9e6b" }}>■ วันที่ทำได้ ≥ To go</span><span style={{ color: "#6c7ae0" }}>■ วันที่ต่ำกว่า To go</span><span style={{ color: "#e5302f" }}>━ To go ต่อวัน ({fmt(needDay)} {c.unit})</span><span style={{ color: "#7a8794" }}>▮ เสาร์–อาทิตย์</span></div>
-        <DailyBars daily={daily} avg={perDay} togo={needDay} days={month.days} unit={c.unit} compact={!isTol} />
+        <div style={{ display: "flex", gap: 16, fontSize: 12, flexWrap: "wrap", marginBottom: 4 }}><span style={{ color: "#2f9e6b" }}>■ วันที่ทำได้ ≥ To go</span><span style={{ color: isTol ? "#4a90d9" : "#e8803f" }}>■ วันที่ต่ำกว่า To go</span><span style={{ color: "#e5302f" }}>━ To go ต่อวัน ({fmt(needDay)} {c.unit})</span><span style={{ color: "#7a8794" }}>▮ เสาร์–อาทิตย์</span></div>
+        <DailyBars daily={daily} avg={perDay} togo={needDay} days={month.days} unit={c.unit} compact={!isTol} bar={isTol ? "#4a90d9" : "#e8803f"} />
         <p className="fb-src" style={{ margin: "4px 0 0" }}>To go = (เป้าเดือน − ยอดจริง 1–{DAYS}) ÷ {daysLeft} วันที่เหลือ ({DAYS + 1}–31 ธ.ค.) · ตอนนี้ทำได้เฉลี่ย {fmt(perDay)} {c.unit}/วัน ต้องเพิ่มอีก {((needDay / perDay - 1) * 100).toFixed(0)}% เพื่อถึงเป้า 100%</p>
       </div>
       {isTol && <><h3>TOL Connect · Register · Pending</h3>

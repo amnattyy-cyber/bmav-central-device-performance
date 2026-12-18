@@ -410,3 +410,15 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .mongkol-nosale-chips b{margin-left:4px}
 .fb-sec h2 small{font-size:13px;font-weight:500;color:#64748b}
 .gp-brand-title.gp-honor20a{background:#2f9e44}
+
+/* Feedback theme: TOL = ฟ้า · Postpaid = ส้ม */
+.fb-tol .ov-hero{background:linear-gradient(120deg,#0b3a6e,#1d6fb8)}.fb-tol .ov-hero span{color:#bfe0ff}.fb-tol .ov-hero p{color:#d6e8fa}
+.fb-post .ov-hero{background:linear-gradient(120deg,#7c2d12,#d9622b)}.fb-post .ov-hero span{color:#ffd9b8}.fb-post .ov-hero p{color:#ffe6d2}
+.fb-tol .fb-sec{border-color:#cfe1f4}.fb-post .fb-sec{border-color:#f3d9c8}
+.fb-tol .fb-sec h2 b{background:#1d6fb8}.fb-post .fb-sec h2 b{background:#d9622b}
+.fb-tol .fb-table th,.fb-tol .fb-table tfoot th,.fb-tol .fb-table tfoot td{background:#e6f1fc}.fb-tol .fb-table tfoot th,.fb-tol .fb-table tfoot td{border-top-color:#1d6fb8}
+.fb-post .fb-table th,.fb-post .fb-table tfoot th,.fb-post .fb-table tfoot td{background:#fdeee3}.fb-post .fb-table tfoot th,.fb-post .fb-table tfoot td{border-top-color:#d9622b}
+.fb-tol .fb-rank,.fb-tol .fb-kpis .fb-bad{background:#eaf4ff;border-color:#b9d6f2}.fb-tol .fb-rank small{color:#1f4e7f}.fb-tol .fb-rank strong,.fb-tol .fb-kpis .fb-bad strong{color:#1d6fb8}
+.fb-tol .fb-card{border-left-color:#1d6fb8}.fb-tol .fb-card b,.fb-tol .fb-date{color:#1d6fb8}
+.fb-tol .fb-evidence{background:#0b2a4a}.fb-tol .fb-evidence b{color:#bfe0ff}
+.fb-post .fb-evidence{background:#7c2d12}.fb-post .fb-evidence b{color:#ffd9b8}
