@@ -162,24 +162,31 @@ export default function Gameplan() {
   const allPeople = useMemo(() => brandKeys.flatMap((b) => buildPeople(b, cols, !!preview, "all")), [cols.join(), preview]);
   const shopList = Object.entries(shops).filter(([code]) => allPeople.some((p) => p.shop === code));
 
+  const [smsDay, setSmsDay] = useState("latest");
+  const smsDays = smsDay === "all" ? cols : [smsDay === "latest" || !cols.includes(smsDay) ? cols[cols.length - 1] : smsDay].filter(Boolean);
   const sms = useMemo(() => {
-    const lines = [`🎟 ${meta.area} · Device Gameplan`, `ขายทุก ${meta.min} เครื่อง/วัน รับ Voucher ${meta.amt} บาท (แยกแต่ละรุ่น)`];
+    const one = smsDays.length === 1;
+    const lines = [`🎟 ${meta.area} · ${meta.title.split(" · ")[0]}${one ? ` · สรุปวันที่ ${dLabel(smsDays[0])}` : ""}`,
+      `ขายทุก ${meta.min} เครื่อง/วัน รับ Voucher ${meta.amt} บาท (แยกแต่ละรุ่น)`];
+    if (one && days[smsDays[0]]) lines.push(`ข้อมูลถึง ${days[smsDays[0]].lastBill.slice(11, 16)} น.${preview ? " (ตัวอย่าง ก่อนเริ่ม)" : ""}`);
     let grand = 0;
     for (const b of brandKeys) {
+      let v = 0;
       lines.push("", `📱 ${brands[b]}`);
-      for (const d of cols) {
-        const list = (days[d]?.brands[b] ?? []).filter((r) => r.qty >= meta.min && (shop === "all" || r.shop === shop));
-        lines.push(`📅 ${dLabel(d)}${preview ? " (ตัวอย่าง ก่อนเริ่ม)" : ""} · ${list.length} คน`);
+      for (const d of smsDays) {
+        const rows = (days[d]?.brands[b] ?? []).filter((r) => shop === "all" || r.shop === shop);
+        const list = rows.filter((r) => r.qty >= meta.min);
+        const units = rows.reduce((a, r) => a + r.qty, 0);
+        lines.push(`${one ? "" : `📅 ${dLabel(d)} · `}ขาย ${units} เครื่อง · ${rows.length} คน · ได้ Voucher ${list.length} คน`);
         list.forEach((r, i) => lines.push(`${i + 1}. ${r.name} (${shops[r.shop] ?? r.shop}) ${r.qty} เครื่อง = ${Math.floor(r.qty / meta.min)} ใบ`));
-        if (!list.length) lines.push("- ยังไม่มีผู้ได้รับ voucher");
+        v += list.reduce((a, r) => a + Math.floor(r.qty / meta.min), 0);
       }
-      const v = byBrand[b].reduce((a, p) => a + p.hits, 0);
       grand += v;
-      if (!preview) lines.push(`รวม ${brands[b]} ${v} ใบ = ${num(v * meta.amt)} บาท`);
+      if (!preview) lines.push(`รวม ${v} ใบ = ${num(v * meta.amt)} บาท`);
     }
-    if (!preview) lines.push("", `รวมทั้งหมด ${grand} ใบ = ${num(grand * meta.amt)} บาท`);
+    if (!preview) lines.push("", `รวม${one ? `วันที่ ${dLabel(smsDays[0])}` : "ทั้งรอบ"} ${grand} ใบ = ${num(grand * meta.amt)} บาท`);
     return lines.join("\n");
-  }, [byBrand, cols.join(), preview, shop]);
+  }, [smsDays.join(), preview, shop]);
 
   const copy = async () => {
     try { await navigator.clipboard.writeText(sms); setCopied(true); window.setTimeout(() => setCopied(false), 1500); } catch { /* ignore */ }
@@ -232,7 +239,11 @@ export default function Gameplan() {
     </section>
 
     <section className="gp-sms" data-no-capture>
-      <div className="gp-sms-head"><h2>ข้อความแจ้งน้อง ๆ</h2><button type="button" onClick={copy}>{copied ? "คัดลอกแล้ว ✓" : "📋 คัดลอกข้อความ"}</button></div>
+      <div className="gp-sms-head"><h2>ข้อความแจ้งน้อง ๆ</h2><label className="gp-sms-day"><span>สรุปของ</span><select value={smsDay} onChange={(e) => setSmsDay(e.target.value)}>
+        <option value="latest">วันล่าสุด ({cols.length ? dLabel(cols[cols.length - 1]) : "-"})</option>
+        {cols.slice(0, -1).reverse().map((d) => <option key={d} value={d}>{dLabel(d)}</option>)}
+        {cols.length > 1 && <option value="all">ทั้งรอบ {dLabel(meta.from)}–{dLabel(meta.to)}</option>}
+      </select></label><button type="button" onClick={copy}>{copied ? "คัดลอกแล้ว ✓" : "📋 คัดลอกข้อความ"}</button></div>
       <pre>{sms}</pre>
     </section>
   </main>;

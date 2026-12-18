@@ -422,3 +422,4 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 22px
 .fb-tol .fb-card{border-left-color:#1d6fb8}.fb-tol .fb-card b,.fb-tol .fb-date{color:#1d6fb8}
 .fb-tol .fb-evidence{background:#0b2a4a}.fb-tol .fb-evidence b{color:#bfe0ff}
 .fb-post .fb-evidence{background:#7c2d12}.fb-post .fb-evidence b{color:#ffd9b8}
+.gp-sms-day{margin-left:auto;margin-right:10px;display:flex;gap:6px;align-items:center;font-size:14px;color:#5a6478}.gp-sms-day select{padding:6px 8px;border-radius:8px;border:1px solid #c9d1e3;font-size:14px}
