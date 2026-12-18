@@ -184,6 +184,15 @@ function DailyChart({ nov }: { nov: number[] }) {
   </svg>;
 }
 
+// Migrate / Convergence / Device Bundling รายสาขา ยอดถึง 16 ธ.ค. 2026 (จากตารางที่ผู้ใช้ส่ง) [shop, migQty, migNet, convQty, convNet, devQty, devNet]
+const MIGRATE: [string, number, number, number, number, number, number][] = [
+  ["Central Festival East Ville", 40, 24033, 4, 529, 15, 11536], ["Central Rama 9 4Fl.", 48, 24530, 8, 1606, 10, 7950],
+  ["Central Rama 3", 32, 17342, 4, 1435, 10, 8190], ["Central Rama 9", 13, 6917, 3, 607, 8, 6092],
+  ["Emquartier", 22, 13582, 5, 1388, 1, 1499], ["Central World 4Fl.", 21, 12324, 1, 301, 12, 9234],
+  ["Silom Complex", 16, 7135, 3, 1532, 5, 3120], ["Terminal 21", 15, 9807, 3, 306, 3, 2197],
+  ["Mahboon Krong 4Fl.", 8, 4132, 1, 535, 8, 5703], ["Supreme Complex (D)", 13, 5597, 0, 0, 0, 0],
+  ["Chamchuri Square 1", 7, 2725, 0, 0, 0, 0], ["Station Lotus's Rama 4", 4, 1250, 0, 0, 0, 0],
+  ["Fortune Town 1Fl.", 2, 818, 0, 0, 0, 0], ["Makro Sri Ayutthaya", 1, 339, 0, 0, 0, 0]];
 // ยอดขายโปรหนีน้ำ (แคมเปญโค้ด + CUSTOM_SUBMODEL) BMA V ณ 15 ธ.ค. 2026 จากตารางที่ผู้ใช้ส่ง: [สาขา, เป้า 1–31, QTY 1–15, NET บาท, QTY วันนี้ 15/12, NET วันนี้]
 const WATER: [string, number, number, number, number, number][] = [
   ["Mahboon Krong 4Fl.", 6, 3, 3397, 0, 0], ["Central World 4Fl.", 20, 3, 4297, 1, 1299], ["Central Rama 3", 20, 3, 6297, 0, 0],
@@ -380,6 +389,26 @@ export default function Feedback({ kind }: { kind: Kind }) {
               <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(T.tg)}</td><td>{fmt(T.q)}</td><td>{fmt(T.net)}</td><td>{fmt(T.tq)}</td><td>{pct(T.q / T.tg)}</td><td>{fmt(rrT)}</td><td>{pct(rrT / T.tg)}</td><td><b>{fmt(Math.ceil(T.left / WL))}</b></td></tr></tfoot>
             </table></div>
             <p className="fb-src">ที่มา: ตารางโปรหนีน้ำ (แคมเปญโค้ด + CUSTOM_SUBMODEL) ณ 15 ธ.ค. · Run Rate = ขายแล้ว ÷ 15 × 31 · ต้องขาย/วัน = เป้าที่เหลือ ÷ {WL} วัน ปัดเศษขึ้นรายสาขา แถวรวมคำนวณจากเป้าที่เหลือรวม</p>
+          </>;
+        })()}
+        {(() => {
+          const MD = 16, ML = 31 - MD, GOAL = 20; // ยอดถึง 16 ธ.ค. · เหลือ 15 วัน
+          const T0 = MIGRATE.reduce((o, x) => ({ q: o.q + x[1], net: o.net + x[2], cq: o.cq + x[3], dq: o.dq + x[5] }), { q: 0, net: 0, cq: 0, dq: 0 });
+          const now = T0.q / MD, per = T0.net / T0.q;
+          // แบ่งเป้า 20 หมายเลข/วัน ตามสัดส่วนยอดเดิมของแต่ละสาขา (ปัดเป็นจำนวนเต็ม รวม = 20)
+          const raw = MIGRATE.map((x) => GOAL * x[1] / T0.q), tg = raw.map(Math.floor);
+          let rem = GOAL - tg.reduce((a, b) => a + b, 0);
+          raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).slice(0, rem).forEach(([, i]) => { tg[i]++; });
+          const addDay = GOAL - now, addTotal = addDay * ML;
+          return <>
+            <h3>Action Migrate: เพิ่มจาก ≈{Math.round(now)} เป็น {GOAL} หมายเลข/วัน (17–31 ธ.ค.)</h3>
+            <p className="fb-lead">ยอดถึง 16 ธ.ค. Migrate <b>{fmt(T0.q)} หมายเลข / {fmt(T0.net)} บาท</b> = เฉลี่ย <b>{now.toFixed(1)}/วัน</b> → ตั้งเป้า <b>{GOAL}/วัน</b> (เพิ่ม ≈ {addDay.toFixed(1)}/วัน · รวม ≈ {fmt(Math.round(addTotal))} หมายเลข ใน {ML} วัน ≈ {fmt(Math.round(addTotal * per))} บาท ที่ {fmt(Math.round(per))} บาท/หมายเลข)</p>
+            <div className="fb-tbox"><table className="fb-table">
+              <thead><tr><th className="l">สาขา</th><th>Migrate 1–16 (หมายเลข)</th><th>NET (บาท)</th><th>เฉลี่ยตอนนี้/วัน</th><th>เป้า/วัน (17–31)</th><th>เพิ่ม/วัน</th><th>Convergence (Sub)</th><th>Device Bundling (เครื่อง)</th></tr></thead>
+              <tbody>{MIGRATE.map((x, i) => <tr key={x[0]}><td className="l">{x[0]}</td><td><b>{fmt(x[1])}</b></td><td>{fmt(x[2])}</td><td>{(x[1] / MD).toFixed(1)}</td><td><b>{tg[i]}</b></td><td className={tg[i] - x[1] / MD > 0 ? "fb-r" : ""}>+{Math.max(0, tg[i] - x[1] / MD).toFixed(1)}</td><td>{x[3] ? fmt(x[3]) : "—"}</td><td>{x[5] ? fmt(x[5]) : "—"}</td></tr>)}</tbody>
+              <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(T0.q)}</td><td>{fmt(T0.net)}</td><td>{now.toFixed(1)}</td><td>{GOAL}</td><td>+{addDay.toFixed(1)}</td><td>{fmt(T0.cq)}</td><td>{fmt(T0.dq)}</td></tr></tfoot>
+            </table></div>
+            <p className="fb-src">ที่มา: ตาราง Pivot ยอดขาย Convergence / Device Bundling / Migrate ณ 16 ธ.ค. · เป้า/วันแบ่งตามสัดส่วนยอด Migrate เดิมของแต่ละสาขา (รวม {GOAL}) · สาขาที่ยอดน้อยควรเร่งผ่าน Counter Service / ลูกค้าเดิมที่ย้ายค่ายหรือเปลี่ยนโปร</p>
           </>;
         })()}
         <h3>รายสาขา</h3>
