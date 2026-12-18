@@ -193,6 +193,23 @@ const WATER: [string, number, number, number, number, number][] = [
   ["Station Lotus's Rama 4", 3, 0, 0, 0, 0], ["Kiosk Lotus's Ramindra", 2, 0, 0, 0, 0], ["Makro Sri Ayutthaya", 3, 0, 0, 0, 0],
 ];
 
+function DailyBars({ daily, avg, togo, days, unit, compact }: { daily: number[]; avg: number; togo: number; days: number; unit: string; compact: boolean }) {
+  const W = 1000, H = 300, L = 48, R = 14, T = 18, B = 30, N = days, D = daily.length;
+  const mx = Math.max(togo, ...daily) * 1.15 || 1;
+  const bw = (W - L - R) / N, x = (d: number) => L + (d - 1) * bw, y = (v: number) => T + (1 - v / mx) * (H - T - B);
+  const f = (v: number) => (compact ? (v / 1000).toFixed(0) + "k" : String(Math.round(v)));
+  const wk = (d: number) => { const w = new Date(2026, 11, d).getDay(); return w === 0 || w === 6; };
+  return <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto" }} role="img" aria-label="ยอดขายรายวันและ To go">
+    {Array.from({ length: N }, (_, i) => i + 1).filter(wk).map((d) => <rect key={d} x={x(d)} y={T} width={bw} height={H - T - B} fill="#f1f3f6" />)}
+    {[0, 0.5, 1].map((g) => <g key={g}><line x1={L} x2={W - R} y1={y(mx / 1.15 * g)} y2={y(mx / 1.15 * g)} stroke="#e3e8ee" /><text x={L - 6} y={y(mx / 1.15 * g) + 4} fontSize="11" textAnchor="end" fill="#6b7785">{f(mx / 1.15 * g)}</text></g>)}
+    {daily.map((v, i) => <g key={i}><rect x={x(i + 1) + 3} y={y(v)} width={bw - 6} height={H - B - y(v)} rx="2" fill={v >= togo ? "#2f9e6b" : "#6c7ae0"} /><text x={x(i + 1) + bw / 2} y={y(v) - 4} fontSize="10" textAnchor="middle" fill="#445">{f(v)}</text></g>)}
+    <line x1={L} x2={x(D + 1)} y1={y(avg)} y2={y(avg)} stroke="#8a94a6" strokeDasharray="5 4" /><text x={x(D + 1) + 6} y={y(avg) + 4} fontSize="11" fill="#6b7785">เฉลี่ยตอนนี้ {f(avg)}/วัน</text>
+    <line x1={x(D + 1)} x2={W - R} y1={y(togo)} y2={y(togo)} stroke="#e5302f" strokeWidth="3" /><line x1={L} x2={W - R} y1={y(togo)} y2={y(togo)} stroke="#e5302f" strokeWidth="1" strokeDasharray="2 4" />
+    <text x={W - R - 4} y={y(togo) - 6} fontSize="12" fontWeight="700" textAnchor="end" fill="#e5302f">To go ต้องทำ {f(togo)}/วัน ({unit}) ตั้งแต่ {D + 1} ธ.ค.</text>
+    {Array.from({ length: N }, (_, i) => <text key={i} x={x(i + 1) + bw / 2} y={H - 10} fontSize="10" textAnchor="middle" fill={i + 1 > D ? "#b0b8c4" : "#6b7785"}>{i + 1}</text>)}
+  </svg>;
+}
+
 export default function Feedback({ kind }: { kind: Kind }) {
   const c = CONTENT[kind];
   const month = shopData["2026-12"];
@@ -243,6 +260,12 @@ export default function Feedback({ kind }: { kind: Kind }) {
         <div><small>ต้องทำต่อวัน ({DAYS + 1}–31 ธ.ค.)</small><strong>{fmt(needDay)}</strong><span>ตอนนี้ {fmt(perDay)}/วัน (+{((needDay / perDay - 1) * 100).toFixed(0)}%)</span></div>
         <div className={mom !== null && mom < 0 ? "fb-bad" : ""}><small>MoM (RR เทียบยอดจริง พ.ย.)</small><strong>{mom === null ? "—" : `${mom >= 0 ? "+" : "−"}${Math.abs(mom * 100).toFixed(1)}%`}</strong><span>ยอดรายวัน: {daily.map((v) => fmt(v)).join(" · ")}</span></div>
       </div>
+      <h3>ยอดขายรายวัน และ To go ตั้งแต่ {DAYS + 1} ธ.ค.</h3>
+      <div className="fb-tbox" style={{ padding: 8 }}>
+        <div style={{ display: "flex", gap: 16, fontSize: 12, flexWrap: "wrap", marginBottom: 4 }}><span style={{ color: "#2f9e6b" }}>■ วันที่ทำได้ ≥ To go</span><span style={{ color: "#6c7ae0" }}>■ วันที่ต่ำกว่า To go</span><span style={{ color: "#e5302f" }}>━ To go ต่อวัน ({fmt(needDay)} {c.unit})</span><span style={{ color: "#7a8794" }}>▮ เสาร์–อาทิตย์</span></div>
+        <DailyBars daily={daily} avg={perDay} togo={needDay} days={month.days} unit={c.unit} compact={!isTol} />
+        <p className="fb-src" style={{ margin: "4px 0 0" }}>To go = (เป้าเดือน − ยอดจริง 1–{DAYS}) ÷ {daysLeft} วันที่เหลือ ({DAYS + 1}–31 ธ.ค.) · ตอนนี้ทำได้เฉลี่ย {fmt(perDay)} {c.unit}/วัน ต้องเพิ่มอีก {((needDay / perDay - 1) * 100).toFixed(0)}% เพื่อถึงเป้า 100%</p>
+      </div>
       {isTol && <><h3>TOL Connect · Register · Pending</h3>
       <div className="fb-kpis">
         <div><small>Register 1–{rDay} ธ.ค. (เป้า {fmt(tolTot.tr)})</small><strong>{fmt(tolTot.r)} Link</strong><span>Run Rate {pct(tolRR(tolTot.r, tolTot.tr, rDay))} ของเป้า Register</span></div>
@@ -251,15 +274,15 @@ export default function Feedback({ kind }: { kind: Kind }) {
       </div></>}
       <h3>รายสาขา · {below50} สาขาต่ำกว่า 50%</h3>
       <div className="fb-tbox"><table className="fb-table">
-        <thead><tr><th className="l">สาขา</th><th>เป้า ({c.unit})</th><th>ยอด 1–{DAYS} ธ.ค.</th><th>Run Rate</th><th>%RR</th>{isTol && <><th>Register 1–{rDay}</th><th>Connect 1–{cDay}</th><th>Pending</th></>}<th>No Sales รายคน (ณ 14 ธ.ค.)</th></tr></thead>
+        <thead><tr><th className="l">สาขา</th><th>เป้า ({c.unit})</th><th>ยอด 1–{DAYS} ธ.ค.</th><th>Run Rate</th><th>%RR</th><th>To go/วัน ({DAYS + 1}–31)</th>{isTol && <><th>Register 1–{rDay}</th><th>Connect 1–{cDay}</th><th>Pending</th></>}<th>No Sales รายคน (ณ 14 ธ.ค.)</th></tr></thead>
         <tbody>{shops.map((s) => {
           const ns = NO_SALES[kind][s.name];
           return <tr key={s.name}><td className="l">{short(s.name)}</td><td>{fmt(s.target)}</td><td>{fmt(s.actual)}</td><td>{fmt(s.rr)}</td>
-            <td className={s.ach < 0.5 ? "fb-r" : s.ach >= 0.9 ? "fb-g" : ""}>{pct(s.ach)}</td>
+            <td className={s.ach < 0.5 ? "fb-r" : s.ach >= 0.9 ? "fb-g" : ""}>{pct(s.ach)}</td><td><b>{fmt(Math.ceil(Math.max(0, s.target - s.actual) / daysLeft - 1e-9))}</b></td>
             {isTol && (() => { const x = tolShop.get(s.name); return <><td>{x ? fmt(x.r) : "—"}</td><td>{x ? fmt(x.c) : "—"}</td><td className={x && x.pend >= 5 ? "fb-r" : ""}>{x ? fmt(x.pend) : "—"}</td></>; })()}
             <td className={ns && ns[0] / ns[1] >= 0.5 ? "fb-r" : ""}>{ns ? `${ns[0]} จาก ${ns[1]}` : "—"}</td></tr>;
         })}</tbody>
-        <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(tot.target)}</td><td>{fmt(tot.actual)}</td><td>{fmt(tot.rr)}</td><td>{pct(ach)}</td>{isTol && <><td>{fmt(tolTot.r)}</td><td>{fmt(tolTot.c)}</td><td>{fmt(tolTot.pend)}</td></>}<td>{CONTENT[kind].pdt.find((p) => p.type === "BMA V รวม")?.noSales} คน</td></tr></tfoot>
+        <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(tot.target)}</td><td>{fmt(tot.actual)}</td><td>{fmt(tot.rr)}</td><td>{pct(ach)}</td><td><b>{fmt(Math.ceil(needDay - 1e-9))}</b></td>{isTol && <><td>{fmt(tolTot.r)}</td><td>{fmt(tolTot.c)}</td><td>{fmt(tolTot.pend)}</td></>}<td>{CONTENT[kind].pdt.find((p) => p.type === "BMA V รวม")?.noSales} คน</td></tr></tfoot>
       </table></div>
       <p className="fb-src">ที่มา: Google Sheet Dashboard_Data (เป้าร้าน) ยอดวันที่ 1–17 ธ.ค. 2026 · Run Rate = ยอด 13 วัน ÷ 13 × 31 · อันดับ 15 Area จากไฟล์ data-2026-12-14 (Sale Performance ธ.ค. 2026 ข้อมูลถึง 13 ธ.ค., ตัวเลขอาจต่างจากยอดร้านเล็กน้อยจากการอัปเดตย้อนหลัง) · No Sales จาก PDT By Indy ณ 14 ธ.ค.{isTol ? ` · Register / Connect / Pending จากหน้า TOL Connect ข้อมูลถึง ${pendDate} (อาจคนละช่วงกับยอดร้าน 1–13)` : ""} · สีแดง = ต่ำกว่า 50%</p>
     </section>
