@@ -289,20 +289,6 @@ export default function Feedback({ kind }: { kind: Kind }) {
       <p className="fb-evidence">ผลที่เห็นในตัวเลข (PDT ณ 14 ธ.ค.): <b>{c.evidence}</b></p>
     </section>
 
-    <section className="fb-sec">
-      <h2><b>4</b> Action Plan พร้อมวันที่</h2>
-      <div className="fb-tbox"><table className="fb-table fb-plan">
-        <thead><tr><th className="l">วันที่</th><th className="l">Action</th><th className="l">ผู้รับผิดชอบ</th><th className="l">ตัวชี้วัด</th></tr></thead>
-        <tbody>{c.plan.map(([d, a, o, k]) => <tr key={a}><td className="l fb-date">{d}</td><td className="l">{a}</td><td className="l">{o}</td><td className="l">{k}</td></tr>)}</tbody>
-      </table></div>
-      <h3>จุดตรวจผล</h3>
-      <div className="fb-tbox"><table className="fb-table">
-        <thead><tr><th className="l">ตัวชี้วัด</th><th>1–7 ธ.ค.</th><th>ล่าสุด (13–14 ธ.ค.)</th><th>17 ธ.ค.</th><th>20 ธ.ค.</th></tr></thead>
-        <tbody>{c.follow.map(([k, a, now, b, d], i) => <tr key={k}><td className="l">{k}</td><td className="fb-r">{a}</td><td className={i === 0 ? "fb-r" : ""}>{i === 0 ? pct(ach) : now}</td><td>{b}</td><td>{d}</td></tr>)}</tbody>
-      </table></div>
-      <p className="fb-src">Action จากการสรุปกับทีมพื้นที่ BMA V และสรุป Feedback &amp; Action Plan พื้นที่ BMA5 (8 ธ.ค. 2026) · รอบ 1–13 ธ.ค. BMA V ยังเป็น Bottom จึงยังใช้แผนเดิมต่อ ตัวเลขในแผนอัปเดตเป็นข้อมูลล่าสุด (13–14 ธ.ค.) · วันที่และเป้าที่ 17 / 20 ธ.ค. เป็นค่าที่เสนอ</p>
-    </section>
-
     {kind === "POST" && (() => {
       const dl = month.days - DAYS;
       const qRows = new Map(month.rows.filter((r) => r[1] === "POST" && r[2] === "qty").map((r) => [r[0], r]));
@@ -320,7 +306,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
       const ml = mk.areas.map((a) => ({ n: a.branch.replace(/^True Shop (\(dtac\) )?/, "").replace(/^Kiosk /, "").replace(/^at /, "").replace("Fl.4", "4Fl."), tg: a.target, act: a.actual, ach: a.target > 0 ? a.actual / a.target : 0, rr: a.rrEndMonth, gap: Math.max(0, a.target - a.actual), ns: a.noSaleCount, ind: a.indyCount })).sort((a, b) => a.ach - b.ach);
       const MT = ml.reduce((o, x) => ({ tg: o.tg + x.tg, act: o.act + x.act, gap: o.gap + x.gap, ns: o.ns + x.ns, ind: o.ind + x.ind, rr: o.rr + x.rr }), { tg: 0, act: 0, gap: 0, ns: 0, ind: 0, rr: 0 });
       return <section className="fb-sec">
-        <h2><b>4.1</b> Action เพิ่มยอด Postpaid <small>(ยอดถึง {DAYS} ธ.ค. · เหลือ {dl} วัน · เป้า 100%)</small></h2>
+        <h2><b>4</b> Action เพิ่มยอด Postpaid <small>(ยอดถึง {DAYS} ธ.ค. · เหลือ {dl} วัน · เป้า 100%)</small></h2>
         <h3>ภาพรวมพื้นที่ และรายสาขา</h3>
         <p className="fb-lead">BMA V ยอด Net <b>{fmt(T.act)} บาท</b> ({pct(T.act / T.tg)} ของเป้า {fmt(T.tg)}) · Run Rate {fmt(T.rr)} บาท (<b>{pct(T.rr / T.tg)}</b>) · Qty {fmt(T.qa)} จากเป้า {fmt(T.qt)} · เพื่อปิดเป้า 100% ต้องได้ <b>{fmt(T.gap / dl)} บาท/วัน</b> ({fmt(qNeedT)} Sub/วัน) ตั้งแต่ {DAYS + 1} ธ.ค.</p>
         <div className="fb-tbox"><table className="fb-table">
@@ -398,7 +384,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
       const nm = (x: string) => short(x);
       const focus = (x: typeof rows[number]) => [x.pend >= 5 ? "ตาม Pending → Connect" : "", x.stuck >= 5 ? "Telesales Gap Install" : "", x.ns > 0 ? "ยอดแรก (ประกบ No Sales)" : ""].filter(Boolean).join(" · ") || "Upsell เคาน์เตอร์ (Retention / Multi)";
       return <section className="fb-sec">
-        <h2><b>4.1</b> Action เพิ่มยอด TOL <small>(ยอด Connect ถึง {cD} ธ.ค. · Register ถึง {rD} ธ.ค. · เหลือ {dc} วัน · เป้า 100%)</small></h2>
+        <h2><b>4</b> Action เพิ่มยอด TOL <small>(ยอด Connect ถึง {cD} ธ.ค. · Register ถึง {rD} ธ.ค. · เหลือ {dc} วัน · เป้า 100%)</small></h2>
         <h3>ภาพรวมพื้นที่ และรายสาขา</h3>
         <p className="fb-lead">BMA V Connect <b>{fmt(T.conn)} Link ({pct(T.conn / T.tg)})</b> จากเป้า {fmt(T.tg)} · Pending Install {fmt(T.pend)} · Run Rate {fmt(T.rr)} (<b>{pct(T.rr / T.tg)}</b>) · เพื่อปิดเป้า 100% ต้อง <b>Connect {fmt(Math.ceil(needC))} Link/วัน</b> (ตอนนี้ {fmt1(T.conn / cD)}) และ <b>Regis {fmt(Math.ceil(needR))}/วัน</b> (ตอนนี้ {fmt1(T.reg / rD)}) ตั้งแต่ {cD + 1} ธ.ค.</p>
         <div className="fb-tbox"><table className="fb-table">
