@@ -114,23 +114,24 @@ const CONTENT: Record<Kind, Content> = {
 
 const needDay90 = (t: { target: number; actual: number }, g: number, dl: number) => (g * t.target - t.actual) / dl;
 
-// Migrate รายวัน 1–16 ธ.ค. 2026 รายสาขา (จากตาราง Pivot ที่ผู้ใช้ส่ง) [shop, qty[16], net[16]]
+// Migrate (ACTIVITY_GROUP = MIGRATE) รายวัน 1–18 ธ.ค. 2026 รายสาขา จากไฟล์ Post ในโฟลเดอร์ Drive (DATA_ASOF 18 ธ.ค.) [shop, qty[18], net[18]]
 const MIGRATE: [string, number[], number[]][] = [
-  ["Central Festival East Ville", [1, 5, 1, 0, 2, 4, 2, 4, 2, 2, 1, 3, 2, 4, 4, 3], [599, 3145, 1199, 0, 419, 2497, 698, 1596, 1298, 2598, 1199, 1297, 1298, 2796, 1676, 1718]],
-  ["Central Rama 9 4Fl.", [4, 6, 5, 1, 4, 3, 3, 1, 3, 3, 0, 4, 3, 1, 5, 2], [1656, 3144, 3385, 199, 1596, 1397, 2697, 479, 2197, 1198, 0, 1436, 1347, 399, 1802, 1598]],
-  ["Central Rama 3", [2, 6, 2, 3, 3, 3, 3, 0, 2, 1, 1, 0, 0, 4, 1, 1], [1623, 3894, 998, 1598, 1598, 1247, 1197, 0, 799, 524, 599, 0, 0, 2317, 599, 349]],
-  ["Central Rama 9", [0, 1, 1, 1, 0, 3, 0, 2, 0, 0, 2, 0, 0, 1, 1, 1], [0, 399, 299, 599, 0, 1577, 0, 1048, 0, 0, 1298, 0, 0, 399, 599, 699]],
-  ["Emquartier", [1, 0, 4, 1, 4, 1, 3, 1, 0, 3, 0, 1, 1, 1, 1, 0], [550, 0, 2896, 599, 1697, 1199, 1498, 599, 0, 1548, 0, 499, 1499, 499, 499, 0]],
-  ["Central World 4Fl.", [1, 2, 2, 1, 0, 3, 1, 1, 2, 1, 3, 0, 0, 2, 1, 1], [1299, 1398, 998, 399, 0, 1597, 399, 499, 1143, 1299, 1397, 0, 0, 898, 399, 599]],
-  ["Silom Complex", [1, 2, 1, 1, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 0, 1], [499, 758, 399, 399, 0, 758, 0, 0, 0, 729, 599, 1297, 0, 1298, 0, 399]],
-  ["Terminal 21", [1, 1, 1, 1, 2, 1, 3, 0, 0, 0, 2, 1, 1, 0, 0, 1], [499, 1199, 1199, 499, 919, 499, 1897, 0, 0, 0, 899, 1199, 399, 0, 0, 599]],
-  ["Mahboon Krong 4Fl.", [1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 3, 0, 0], [599, 599, 0, 0, 0, 399, 0, 599, 0, 0, 599, 0, 0, 1337, 0, 0]],
-  ["Supreme Complex (D)", [2, 1, 0, 1, 1, 1, 0, 1, 1, 2, 0, 1, 0, 2, 0, 0], [998, 339, 0, 339, 399, 339, 0, 399, 399, 738, 0, 599, 0, 1048, 0, 0]],
-  ["Chamchuri Square 1", [0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 1], [0, 0, 449, 600, 0, 0, 0, 0, 0, 0, 0, 0, 339, 0, 998, 339]],
-  ["Station Lotus's Rama 4", [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 300, 650, 0, 0, 300, 0, 0, 0]],
-  ["Fortune Town 1Fl.", [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 339, 0, 0, 479, 0, 0, 0, 0]],
-  ["Makro Sri Ayutthaya", [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 339, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
-  ["Kiosk Lotus's Ramindra", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]];
+  ["Central Festival East Ville", [1, 5, 1, 0, 2, 4, 2, 4, 2, 2, 0, 3, 2, 4, 4, 3, 1, 2], [599, 3145, 1199, 0, 419, 2496, 698, 1596, 1298, 2598, 0, 1297, 1298, 2796, 1676, 1518, 699, 1098]],
+  ["Central Rama 9 4Fl.", [4, 6, 5, 1, 4, 3, 3, 1, 3, 3, 0, 4, 3, 1, 5, 6, 0, 1], [1656, 3144, 3385, 199, 1596, 1397, 2697, 479, 2197, 1198, 0, 1436, 1347, 399, 1802, 5165, 0, 399]],
+  ["Central Rama 3", [2, 6, 2, 3, 3, 3, 4, 0, 2, 1, 1, 0, 0, 4, 1, 1, 1, 1], [1623, 3894, 998, 1598, 1598, 1247, 1598, 0, 799, 524, 599, 0, 0, 2317, 599, 349, 499, 499]],
+  ["Central Rama 9", [0, 1, 2, 1, 0, 3, 0, 2, 0, 0, 2, 0, 0, 1, 1, 1, 1, 0], [0, 399, 503, 599, 0, 1577, 0, 1048, 0, 0, 1298, 0, 0, 399, 599, 699, 599, 0]],
+  ["Emquartier", [1, 0, 4, 1, 4, 1, 3, 1, 0, 3, 0, 1, 1, 1, 1, 0, 2, 2], [550, 0, 2896, 599, 1697, 1199, 1498, 599, 0, 1548, 0, 499, 1499, 499, 499, 0, 1698, 1249]],
+  ["Central World 4Fl.", [1, 1, 2, 1, 0, 3, 1, 1, 2, 1, 3, 0, 0, 2, 1, 1, 0, 0], [1299, 699, 998, 399, 0, 1597, 399, 499, 1143, 1299, 1397, 0, 0, 898, 399, 599, 0, 0]],
+  ["Silom Complex", [1, 2, 2, 1, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 0, 1, 1, 0], [499, 758, 1096, 399, 0, 758, 0, 0, 0, 729, 599, 1297, 0, 1298, 0, 399, 599, 0]],
+  ["Terminal 21", [1, 1, 1, 1, 2, 1, 3, 0, 0, 0, 2, 1, 1, 0, 0, 1, 0, 0], [499, 1199, 1199, 499, 919, 499, 1897, 0, 0, 0, 899, 1199, 399, 0, 0, 599, 0, 0]],
+  ["Mahboon Krong 4Fl.", [1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 3, 0, 0, 1, 0], [599, 599, 0, 0, 0, 399, 0, 599, 0, 0, 599, 0, 0, 1337, 0, 0, 599, 0]],
+  ["Supreme Complex (D)", [2, 1, 0, 1, 1, 1, 0, 1, 1, 2, 0, 1, 0, 2, 0, 0, 2, 0], [998, 339, 0, 339, 399, 339, 0, 399, 399, 738, 0, 599, 0, 1048, 0, 0, 938, 0]],
+  ["Chamchuri Square 1", [0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 1, 0, 0], [0, 0, 449, 600, 0, 0, 0, 0, 0, 0, 0, 0, 339, 0, 998, 339, 0, 0]],
+  ["Station Lotus's Rama 4", [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 300, 650, 0, 0, 300, 0, 0, 0, 0, 399]],
+  ["Fortune Town 1Fl.", [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 339, 0, 0, 479, 0, 0, 0, 0, 559, 0]],
+  ["Makro Sri Ayutthaya", [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 339, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ["Kiosk Lotus's Ramindra", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]];
+
 function DailyBars({ daily, avg, togo, days, unit, compact, bar }: { daily: number[]; avg: number; togo: number; days: number; unit: string; compact: boolean; bar: string }) {
   const W = 1000, H = 300, L = 48, R = 14, T = 18, B = 30, N = days, D = daily.length;
   const mx = Math.max(togo, ...daily) * 1.15 || 1;
@@ -316,7 +317,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
       const qNeedT = Math.max(0, T.qt - T.qa) / dl;
       const mk = mongkolJson as unknown as { meta: { asOf: string; actualLabel?: string }; areas: { branch: string; target: number; actual: number; rrEndMonth: number; noSaleCount: number; indyCount: number; daily: (number | null)[] }[] };
       const mdays = mk.areas[0]?.daily.filter((v) => v !== null).length ?? 20, mleft = month.days - mdays, price = 699;
-      const ml = mk.areas.map((a) => ({ n: a.branch.replace(/^True Shop (\(dtac\) )?/, "").replace(/^Kiosk /, ""), tg: a.target, act: a.actual, ach: a.target > 0 ? a.actual / a.target : 0, rr: a.rrEndMonth, gap: Math.max(0, a.target - a.actual), ns: a.noSaleCount, ind: a.indyCount })).sort((a, b) => a.ach - b.ach);
+      const ml = mk.areas.map((a) => ({ n: a.branch.replace(/^True Shop (\(dtac\) )?/, "").replace(/^Kiosk /, "").replace(/^at /, "").replace("Fl.4", "4Fl."), tg: a.target, act: a.actual, ach: a.target > 0 ? a.actual / a.target : 0, rr: a.rrEndMonth, gap: Math.max(0, a.target - a.actual), ns: a.noSaleCount, ind: a.indyCount })).sort((a, b) => a.ach - b.ach);
       const MT = ml.reduce((o, x) => ({ tg: o.tg + x.tg, act: o.act + x.act, gap: o.gap + x.gap, ns: o.ns + x.ns, ind: o.ind + x.ind, rr: o.rr + x.rr }), { tg: 0, act: 0, gap: 0, ns: 0, ind: 0, rr: 0 });
       return <section className="fb-sec">
         <h2><b>4.1</b> Action เพิ่มยอด Postpaid <small>(ยอดถึง {DAYS} ธ.ค. · เหลือ {dl} วัน · เป้า 100%)</small></h2>
@@ -344,11 +345,11 @@ export default function Feedback({ kind }: { kind: Kind }) {
 
         <h3>Action 2 · เพิ่ม Migrate</h3>
         {(() => {
-          const MD = 16, ML = 31 - MD, GOAL = 20; // ยอดถึง 16 ธ.ค. · เหลือ 15 วัน
+          const MD = MIGRATE[0][1].length, ML = 31 - MD, GOAL = 20; // ยอดถึง 18 ธ.ค. · เหลือ 13 วัน
           const post: Record<string, number> = {};
           month.rows.forEach((r: any) => { if (r[1] === "POST" && r[2] === "qty") post[String(r[0]).replace("True Shop ", "").replace(/^at /, "")] = (r[7] as number[]).slice(0, MD).reduce((a, b) => a + b, 0); });
           const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
-          const R = MIGRATE.map(([n, q, net]) => { const tq = sum(q), pq = post[n] ?? 0; return { n, q, tq, net: sum(net), pq, mix: pq ? tq / pq : 0, base: tq / MD, last7: sum(q.slice(9)) / 7, act: q.filter((v) => v > 0).length / MD }; });
+          const R = MIGRATE.map(([n, q, net]) => { const tq = sum(q), pq = post[n] ?? 0; return { n, q, tq, net: sum(net), pq, mix: pq ? tq / pq : 0, base: tq / MD, last7: sum(q.slice(MD - 7)) / 7, act: q.filter((v) => v > 0).length / MD }; });
           const TQ = sum(R.map((x) => x.tq)), TP = sum(R.map((x) => x.pq)), TN = sum(R.map((x) => x.net)), mixA = TQ / TP;
           const now = TQ / MD, per = TN / TQ, need = GOAL - now;
           // ช่องโต = ยอดที่ควรได้ถ้า Mix Migrate เท่าค่าเฉลี่ย BMA V − baseline เดิม (สาขาที่ Mix สูงกว่าเฉลี่ยแล้ว = 0)
@@ -356,21 +357,21 @@ export default function Feedback({ kind }: { kind: Kind }) {
           const grow = gap.map((g) => gs ? g / gs * need : 0);
           const tot = R.map((x, i) => Math.round((x.base + grow[i]) * ML));
           return <>
-            <h3>Baseline Migrate รายสาขา และ Growth ที่ควรเพิ่ม (17–31 ธ.ค.)</h3>
-            <p className="fb-lead">ยอดถึง 16 ธ.ค. Migrate <b>{fmt(TQ)} หมายเลข / {fmt(TN)} บาท</b> = เฉลี่ย <b>{now.toFixed(1)}/วัน</b> (Mix {pct(mixA)} ของ Postpaid) → เป้า <b>{GOAL}/วัน</b> ต้องเพิ่ม ≈ <b>{need.toFixed(1)}/วัน</b> (รวม ≈ {fmt(Math.round(need * ML))} หมายเลข ≈ {fmt(Math.round(need * ML * per))} บาท ที่ {fmt(Math.round(per))} บาท/หมายเลข)</p>
+            <h3>Baseline Migrate รายสาขา และ Growth ที่ควรเพิ่ม ({MD + 1}–31 ธ.ค.)</h3>
+            <p className="fb-lead">ยอดถึง {MD} ธ.ค. Migrate <b>{fmt(TQ)} หมายเลข / {fmt(TN)} บาท</b> = เฉลี่ย <b>{now.toFixed(1)}/วัน</b> (Mix {pct(mixA)} ของ Postpaid) → เป้า <b>{GOAL}/วัน</b> ต้องเพิ่ม ≈ <b>{need.toFixed(1)}/วัน</b> (รวม ≈ {fmt(Math.round(need * ML))} หมายเลข ≈ {fmt(Math.round(need * ML * per))} บาท ที่ {fmt(Math.round(per))} บาท/หมายเลข)</p>
             <div className="fb-tbox"><table className="fb-table">
-              <thead><tr><th className="l">สาขา</th><th>Migrate 1–16</th><th>Postpaid 1–16</th><th>Mix %</th><th>Baseline/วัน (เฉลี่ย 1–16)</th><th>7 วันล่าสุด/วัน</th><th>วันที่ขายได้</th><th>สถานะ</th><th>เป้า/วัน</th><th>Growth/วัน</th><th>เป้ารวม 17–31</th></tr></thead>
+              <thead><tr><th className="l">สาขา</th><th>Migrate 1–{MD}</th><th>Postpaid 1–{MD}</th><th>Mix %</th><th>Baseline/วัน (เฉลี่ย 1–{MD})</th><th>7 วันล่าสุด/วัน</th><th>วันที่ขายได้</th><th>สถานะ</th><th>เป้า/วัน</th><th>Growth/วัน</th><th>เป้ารวม {MD + 1}–31</th></tr></thead>
               <tbody>{R.map((x, i) => { const ok = gap[i] === 0; return <tr key={x.n}><td className="l">{x.n}</td><td><b>{fmt(x.tq)}</b></td><td>{fmt(x.pq)}</td><td className={ok ? "fb-g" : "fb-r"}>{pct(x.mix)}</td><td>{x.base.toFixed(1)}</td><td>{x.last7.toFixed(1)}</td><td>{pct(x.act)}</td><td className={ok ? "fb-g" : "fb-r"}>{ok ? "ทำได้ดีแล้ว · คงฐาน" : "มีช่องโต · เร่ง"}</td><td><b>{(x.base + grow[i]).toFixed(1)}</b></td><td className={grow[i] > 0 ? "fb-r" : ""}>{grow[i] > 0 ? "+" + grow[i].toFixed(1) : "0"}</td><td><b>{fmt(tot[i])}</b></td></tr>; })}</tbody>
               <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(TQ)}</td><td>{fmt(TP)}</td><td>{pct(mixA)}</td><td>{now.toFixed(1)}</td><td>{(sum(R.map((x) => x.last7))).toFixed(1)}</td><td></td><td></td><td>{GOAL}</td><td>+{need.toFixed(1)}</td><td>{fmt(sum(tot))}</td></tr></tfoot>
             </table></div>
-            <p className="fb-src">วิธีคิด: Baseline = Migrate เฉลี่ยต่อวัน 1–16 ธ.ค. · Mix = Migrate ÷ Postpaid (หมายเลข) · สาขาที่ Mix ≥ ค่าเฉลี่ย BMA V ({pct(mixA)}) ถือว่าทำได้ดีแล้ว ให้คงฐานเดิม ไม่เพิ่มเป้า · Growth {need.toFixed(1)}/วัน แบ่งให้เฉพาะสาขาที่ Mix ต่ำกว่าเฉลี่ย ตามช่องโต (Postpaid ของสาขา × Mix เฉลี่ย − Baseline) · เป้ารวม = (Baseline + Growth) × {ML} วัน</p>
-            <h3>Migrate รายวัน รายสาขา (หมายเลข · 1–16 ธ.ค.)</h3>
+            <p className="fb-src">วิธีคิด: Baseline = Migrate เฉลี่ยต่อวัน 1–{MD} ธ.ค. · Mix = Migrate ÷ Postpaid (หมายเลข) · สาขาที่ Mix ≥ ค่าเฉลี่ย BMA V ({pct(mixA)}) ถือว่าทำได้ดีแล้ว ให้คงฐานเดิม ไม่เพิ่มเป้า · Growth {need.toFixed(1)}/วัน แบ่งให้เฉพาะสาขาที่ Mix ต่ำกว่าเฉลี่ย ตามช่องโต (Postpaid ของสาขา × Mix เฉลี่ย − Baseline) · เป้ารวม = (Baseline + Growth) × {ML} วัน</p>
+            <h3>Migrate รายวัน รายสาขา (หมายเลข · 1–{MD} ธ.ค.)</h3>
             <div className="fb-tbox"><table className="fb-table">
               <thead><tr><th className="l">สาขา</th>{Array.from({ length: MD }, (_, i) => <th key={i}>{i + 1}</th>)}<th>รวม</th></tr></thead>
               <tbody>{R.map((x) => <tr key={x.n}><td className="l">{x.n}</td>{x.q.map((v, i) => <td key={i} style={{ background: v ? `rgba(29,111,184,${Math.min(0.1 + v * 0.1, 0.6)})` : undefined, textAlign: "center" }}>{v || "·"}</td>)}<td><b>{x.tq}</b></td></tr>)}</tbody>
               <tfoot><tr><th className="l">BMA V รวม</th>{Array.from({ length: MD }, (_, i) => <td key={i} style={{ textAlign: "center" }}>{sum(R.map((x) => x.q[i]))}</td>)}<td>{TQ}</td></tr></tfoot>
             </table></div>
-            <p className="fb-src">ที่มา: ตาราง Pivot Migrate รายวัน ณ 16 ธ.ค. (ผลรวมรายวันและยอดรวมตรงกับตารางต้นทาง) · Postpaid จากข้อมูลยอดขายรายสาขา</p>
+            <p className="fb-src">ที่มา: ไฟล์ Post (Drive) ACTIVITY_GROUP = MIGRATE ณ {MD} ธ.ค. · Postpaid จากข้อมูลยอดขายรายสาขา</p>
           </>;
         })()}
       </section>;
@@ -414,7 +415,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
         <div className="fb-tbox"><table className="fb-table">
           <thead><tr><th>#</th><th className="l">Action</th><th className="l">ทำอย่างไร</th><th className="l">เช็กผล</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td className="l"><b>Telesales จาก Gap Install / ลูกค้าเดิม</b></td><td className="l">โทรลูกค้าที่ Register แล้วแต่ยังไม่ Connect (Regis ค้าง {fmt(T.stuck)} รายการ) และลูกค้าเดิมที่ยังไม่มี TOL (Postpaid / ซิมรายปี) ใช้ช่วงร้านว่าง</td><td className="l">จำนวนที่โทร / นัดติดตั้งได้ ต่อวัน</td></tr>
+            <tr><td>1</td><td className="l"><b>Telesales จาก Gap Install / ลูกค้าเดิม</b></td><td className="l">โทรลูกค้าที่ Register แล้วแต่ยังไม่ Connect (Gap Install {fmt(T.stuck)} Link) และลูกค้าเดิมที่ยังไม่มี TOL (Postpaid / ซิมรายปี) ใช้ช่วงร้านว่าง</td><td className="l">จำนวนที่โทร / นัดติดตั้งได้ ต่อวัน</td></tr>
             <tr><td>2</td><td className="l"><b>Upsell หน้าเคาน์เตอร์ (Retention / Multi)</b></td><td className="l">ลูกค้าที่มาใช้บริการ (ชำระบิล เปลี่ยนซิม/โปร ย้ายค่าย) เสนอ TOL ทุกราย โดยเฉพาะกลุ่ม Retention และ Multi</td><td className="l">Regis จากเคาน์เตอร์ ต่อวัน</td></tr>
             <tr><td>3</td><td className="l"><b>CFR ทุกวัน รายกรุ๊ป Indy</b></td><td className="l">หัวหน้าเช็ก CFR สิ้นวัน แยกตามกรุ๊ป Indy (ตารางด้านล่าง) ติดตามคนที่ยังไม่มี Connect {fmt(T.ns)} คนก่อน</td><td className="l">Connect / Regis รายกรุ๊ป เทียบเป้า</td></tr>
             <tr><td>4</td><td className="l"><b>ติดตาม Pending และ Gap Install ให้กลับมาเป็น Connect</b></td><td className="l">Pending Install Dec {fmt(T.pend)} (ยกยอด Jan {fmt(T.pendJan)}) ตามนัดช่างทุกวัน เคลียร์เคสค้าง แล้วนับเป็น Connect ภายในเดือน</td><td className="l">Pending ลดลง / Connect เพิ่ม ต่อวัน</td></tr>
@@ -427,11 +428,11 @@ export default function Feedback({ kind }: { kind: Kind }) {
         </table></div></>}
         <h3>ติดตาม Pending / Gap Install รายสาขา</h3>
         <div className="fb-tbox"><table className="fb-table">
-          <thead><tr><th className="l">สาขา</th><th>Pending Dec</th><th>Pending Jan</th><th>Regis ค้าง (Regis − Connect)</th><th>No Sales (คน)</th><th className="l">โฟกัส</th></tr></thead>
+          <thead><tr><th className="l">สาขา</th><th>Pending Dec</th><th>Pending Jan</th><th>Gap Install (Regis − Connect · ต้องติดตาม)</th><th>No Sales (คน)</th><th className="l">โฟกัส</th></tr></thead>
           <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{nm(x.name)}</td><td className={x.pend >= 5 ? "fb-r" : ""}>{fmt(x.pend)}</td><td>{fmt(x.pendJan)}</td><td className={x.stuck >= 5 ? "fb-r" : ""}>{fmt(x.stuck)}</td><td>{x.ns}</td><td className="l">{focus(x)}</td></tr>)}</tbody>
           <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(T.pend)}</td><td>{fmt(T.pendJan)}</td><td>{fmt(T.stuck)}</td><td>{T.ns}</td><td></td></tr></tfoot>
         </table></div>
-        <p className="fb-src">ที่มา: Performance-TrueOnline (kittiphanaum.github.io) Connect ถึง {cD} ธ.ค. · Register ถึง {rD} ธ.ค. · Pending ณ {asOfTxt} · RR = Connect ÷ {cD} × {dim} · ต้องทำ/วัน = (เป้า − ยอดจริง) ÷ {dc} วัน (Regis ใช้เป้า Register ÷ {dr} วัน) · No Sales (ยอดแรก) ณ 14 ธ.ค. จาก PDT By Indy · โฟกัสสาขา: Pending ≥ 5 / Regis ค้าง ≥ 5 / มี No Sales</p>
+        <p className="fb-src">ที่มา: Performance-TrueOnline (kittiphanaum.github.io) Connect ถึง {cD} ธ.ค. · Register ถึง {rD} ธ.ค. · Pending ณ {asOfTxt} · RR = Connect ÷ {cD} × {dim} · ต้องทำ/วัน = (เป้า − ยอดจริง) ÷ {dc} วัน (Regis ใช้เป้า Register ÷ {dr} วัน) · No Sales (ยอดแรก) ณ 14 ธ.ค. จาก PDT By Indy · โฟกัสสาขา: Pending ≥ 5 / Gap Install ≥ 5 / มี No Sales</p>
       </section>;
     })()}
     {(() => {
