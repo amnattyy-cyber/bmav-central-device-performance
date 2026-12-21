@@ -329,8 +329,8 @@ export default function Feedback({ kind }: { kind: Kind }) {
         <p className="fb-lead">BMA V ยอด Net <b>{fmt(T.act)} บาท</b> ({pct(T.act / T.tg)} ของเป้า {fmt(T.tg)}) · Run Rate {fmt(T.rr)} บาท (<b>{pct(T.rr / T.tg)}</b>) · Qty {fmt(T.qa)} จากเป้า {fmt(T.qt)} · เพื่อปิดเป้า 100% ต้องได้ <b>{fmt(T.gap / dl)} บาท/วัน</b> ({fmt(qNeedT)} Sub/วัน) ตั้งแต่ {DAYS + 1} ธ.ค.</p>
         <div className="fb-tbox"><table className="fb-table">
           <thead><tr><th className="l">สาขา</th><th>TG Net (บาท)</th><th>Net (บาท)</th><th>%Achieve</th><th>RR (บาท)</th><th>%RR</th><th>Gap (บาท)</th><th>ต้องได้/วัน (บาท)</th><th>TG Qty</th><th>Qty</th><th>ต้องได้/วัน (Sub)</th></tr></thead>
-          <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{short(x.name)}</td><td>{fmt(x.tg)}</td><td>{fmt(x.act)}</td><td>{pct(x.ach)}</td><td>{fmt(x.rr)}</td><td className={x.rrAch < 0.7 ? "fb-r" : x.rrAch >= 1 ? "fb-g" : ""}>{pct(x.rrAch)}</td><td>{fmt(x.gap)}</td><td><b>{fmt(x.need)}</b></td><td>{fmt(x.qt)}</td><td>{fmt(x.qa)}</td><td>{x.qNeed >= 0.05 ? fmt1(x.qNeed) : "0"}</td></tr>)}</tbody>
-          <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(T.tg)}</td><td>{fmt(T.act)}</td><td>{pct(T.act / T.tg)}</td><td>{fmt(T.rr)}</td><td>{pct(T.rr / T.tg)}</td><td>{fmt(T.gap)}</td><td><b>{fmt(T.gap / dl)}</b></td><td>{fmt(T.qt)}</td><td>{fmt(T.qa)}</td><td><b>{fmt1(qNeedT)}</b></td></tr></tfoot>
+          <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{short(x.name)}</td><td>{fmt(x.tg)}</td><td>{fmt(x.act)}</td><td>{pct(x.ach)}</td><td>{fmt(x.rr)}</td><td className={x.rrAch < 0.7 ? "fb-r" : x.rrAch >= 1 ? "fb-g" : ""}>{pct(x.rrAch)}</td><td>{fmt(x.gap)}</td><td><b>{fmt(x.need)}</b></td><td>{fmt(x.qt)}</td><td>{fmt(x.qa)}</td><td>{fmt(Math.ceil(x.qNeed - 1e-9))}</td></tr>)}</tbody>
+          <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(T.tg)}</td><td>{fmt(T.act)}</td><td>{pct(T.act / T.tg)}</td><td>{fmt(T.rr)}</td><td>{pct(T.rr / T.tg)}</td><td>{fmt(T.gap)}</td><td><b>{fmt(T.gap / dl)}</b></td><td>{fmt(T.qt)}</td><td>{fmt(T.qa)}</td><td><b>{fmt(Math.ceil(qNeedT - 1e-9))}</b></td></tr></tfoot>
         </table></div>
         <h3>ยอด Qty รายวัน (Sub) และยอดที่ต้องได้ต่อวัน</h3>
         <div className="fb-tbox" style={{ padding: 8 }}>
@@ -342,8 +342,8 @@ export default function Feedback({ kind }: { kind: Kind }) {
         <p className="fb-lead">เป้า {fmt(MT.tg)} Sub ทำได้ <b>{fmt(MT.act)} Sub ({pct(MT.act / MT.tg)})</b> · Run Rate ปิดเดือน ≈ {fmt(Math.round(MT.rr))} Sub · ยังขาด <b>{fmt(MT.gap)} Sub</b> ต้องได้ <b>{fmt(Math.ceil(MT.gap / mleft))} Sub/วัน</b> ({mleft} วัน) ≈ {fmt(Math.round(MT.gap * price))} บาท ที่ {price} บาท/Sub · No Sales {MT.ns} จาก {MT.ind} คน</p>
         <div className="fb-tbox"><table className="fb-table">
           <thead><tr><th className="l">สาขา</th><th>Indy</th><th>เป้า (Sub)</th><th>ยอดจริง</th><th>%Achieve</th><th>RR ปิดเดือน</th><th>Gap (Sub)</th><th>ต้องได้/วัน</th><th>≈ บาท ({price})</th><th>No Sales (คน)</th></tr></thead>
-          <tbody>{ml.map((x) => <tr key={x.n}><td className="l">{x.n}</td><td>{x.ind}</td><td>{fmt(x.tg)}</td><td>{fmt(x.act)}</td><td className={x.ach < 0.4 ? "fb-r" : x.ach >= 1 ? "fb-g" : ""}>{pct(x.ach)}</td><td>{fmt1(x.rr)}</td><td>{fmt(x.gap)}</td><td><b>{fmt1(x.gap / mleft)}</b></td><td>{fmt(Math.round(x.gap * price))}</td><td className={x.ns > 0 && x.ns / x.ind >= 0.5 ? "fb-r" : ""}>{x.ns}</td></tr>)}</tbody>
-          <tfoot><tr><th className="l">BMA V รวม</th><td>{MT.ind}</td><td>{fmt(MT.tg)}</td><td>{fmt(MT.act)}</td><td>{pct(MT.act / MT.tg)}</td><td>{fmt(Math.round(MT.rr))}</td><td>{fmt(MT.gap)}</td><td><b>{fmt1(MT.gap / mleft)}</b></td><td>{fmt(Math.round(MT.gap * price))}</td><td>{MT.ns}</td></tr></tfoot>
+          <tbody>{ml.map((x) => <tr key={x.n}><td className="l">{x.n}</td><td>{x.ind}</td><td>{fmt(x.tg)}</td><td>{fmt(x.act)}</td><td className={x.ach < 0.4 ? "fb-r" : x.ach >= 1 ? "fb-g" : ""}>{pct(x.ach)}</td><td>{fmt1(x.rr)}</td><td>{fmt(x.gap)}</td><td><b>{fmt(Math.ceil(x.gap / mleft - 1e-9))}</b></td><td>{fmt(Math.round(x.gap * price))}</td><td className={x.ns > 0 && x.ns / x.ind >= 0.5 ? "fb-r" : ""}>{x.ns}</td></tr>)}</tbody>
+          <tfoot><tr><th className="l">BMA V รวม</th><td>{MT.ind}</td><td>{fmt(MT.tg)}</td><td>{fmt(MT.act)}</td><td>{pct(MT.act / MT.tg)}</td><td>{fmt(Math.round(MT.rr))}</td><td>{fmt(MT.gap)}</td><td><b>{fmt(Math.ceil(MT.gap / mleft - 1e-9))}</b></td><td>{fmt(Math.round(MT.gap * price))}</td><td>{MT.ns}</td></tr></tfoot>
         </table></div>
         <p className="fb-src">ที่มา: Lucky Number by Employee (FLAG = Y) ณ {mdays} ธ.ค. · ต้องได้/วัน = Gap ÷ {mleft} วัน · เบอร์มงคลเฉลี่ย {price} บาท/Sub · CFR สิ้นวันรายคน เน้นคน No Sales และ RR_Multi</p>
 
@@ -360,12 +360,15 @@ export default function Feedback({ kind }: { kind: Kind }) {
           // Growth รวม BMA V = เป้า 20/วัน − Baseline พ.ย. · แบ่งให้สาขาที่ Mix (พ.ย.) ต่ำกว่าเฉลี่ย ตามช่องโต; สาขาที่ Mix สูงกว่าเฉลี่ยแล้ว คงฐาน พ.ย.
           const gap = R.map((x) => Math.max(0, mixN * x.np / ND - x.nbase)), gs = sum(gap);
           const grow = gap.map((g) => gs ? g / gs * growth : 0);
-          const tot = R.map((x, i) => Math.round((x.nbase + grow[i]) * ML));
+          // ปัดเป็นจำนวนเต็มด้วยวิธีเศษมากสุด ให้ผลรวมรายสาขาเท่ากับยอดรวม BMA V
+          const intAlloc = (v: number[], total: number) => { const f = v.map(Math.floor); let r = total - sum(f); v.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]).slice(0, Math.max(0, r)).forEach(([, i]) => { f[i]++; }); return f; };
+          const tot = intAlloc(R.map((x, i) => (x.nbase + grow[i]) * ML), GOAL * ML);
+          const wh = (v: number) => v >= 0.5 ? String(Math.round(v)) : v > 0.05 ? "<1" : "0";
           const projTot = TQ + GOAL * ML;
           const sg = (v: number) => (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
           return <>
             <h3>ภาพรวม BMA V · Baseline พ.ย. → Growth</h3>
-            <p className="fb-lead">Baseline พ.ย. Migrate <b>{fmt(NQ)} หมายเลข / {fmt(NN)} บาท</b> = เฉลี่ย <b>{nAvg.toFixed(1)}/วัน</b> · ธ.ค. ถึง {MD} ธ.ค. เฉลี่ย <b>{dAvg.toFixed(1)}/วัน</b> ({sg(dAvg / nAvg - 1)} จาก พ.ย.) · เป้า {GOAL}/วัน คือ Growth <b>+{growth.toFixed(1)}/วัน ({sg(GOAL / nAvg - 1)} จาก Baseline พ.ย.)</b></p>
+            <p className="fb-lead">Baseline พ.ย. Migrate <b>{fmt(NQ)} หมายเลข / {fmt(NN)} บาท</b> = เฉลี่ย <b>{nAvg.toFixed(1)}/วัน</b> · ธ.ค. ถึง {MD} ธ.ค. เฉลี่ย <b>{dAvg.toFixed(1)}/วัน</b> ({sg(dAvg / nAvg - 1)} จาก พ.ย.) · เป้า {GOAL}/วัน คือ Growth <b>+{Math.round(growth)}/วัน ({sg(GOAL / nAvg - 1)} จาก Baseline พ.ย.)</b></p>
             <div className="fb-tbox"><table className="fb-table">
               <thead><tr><th className="l">ช่วง</th><th>วัน</th><th>Migrate (หมายเลข)</th><th>NET (บาท)</th><th>เฉลี่ย/วัน</th><th>Growth เทียบ Baseline พ.ย.</th></tr></thead>
               <tbody>
@@ -377,13 +380,13 @@ export default function Feedback({ kind }: { kind: Kind }) {
             </table></div>
             <p className="fb-src">NET เป้า/รวมเดือน ประมาณจากค่าเฉลี่ย {fmt(Math.round(TN / TQ))} บาท/หมายเลขของ ธ.ค. · Baseline = Migrate รวมทั้งเดือน พ.ย. ÷ {ND} วัน</p>
             <h3>กระจายเป้า Migrate รายสาขา ({MD + 1}–31 ธ.ค.)</h3>
-            <p className="fb-lead">Growth รวม +{growth.toFixed(1)}/วัน แบ่งให้เฉพาะสาขาที่ Mix Migrate ÷ Postpaid ของ พ.ย. ต่ำกว่าค่าเฉลี่ย BMA V ({pct(mixN)}) ตามช่องโต · สาขาที่ Mix สูงกว่าเฉลี่ยแล้ว คงฐาน พ.ย. ไม่เพิ่มเป้า</p>
+            <p className="fb-lead">Growth รวม +{Math.round(growth)}/วัน แบ่งให้สาขาที่ยังมีช่องโต ส่วนสาขาที่ทำได้ดีอยู่แล้วคงฐาน พ.ย. ไม่เพิ่มเป้า (ปัดเป็นจำนวนเต็ม · สาขาที่ยอดน้อยกว่า 1 หมายเลข/วัน ดูเป้ารวม {MD + 1}–31 เป็นหลัก ผลรวมเท่ากับ {GOAL * ML})</p>
             <div className="fb-tbox"><table className="fb-table">
-              <thead><tr><th className="l">สาขา</th><th>Migrate พ.ย.</th><th>Postpaid พ.ย.</th><th>Mix พ.ย.</th><th>Baseline พ.ย./วัน</th><th>ธ.ค. 1–{MD}/วัน</th><th>สถานะ</th><th>เป้า/วัน</th><th>Growth/วัน</th><th>Growth % จาก พ.ย.</th><th>เป้ารวม {MD + 1}–31</th></tr></thead>
-              <tbody>{R.map((x, i) => { const ok = gap[i] === 0; return <tr key={x.n}><td className="l">{x.n}</td><td><b>{fmt(x.nq)}</b></td><td>{fmt(x.np)}</td><td className={ok ? "fb-g" : "fb-r"}>{pct(x.nmix)}</td><td>{x.nbase.toFixed(1)}</td><td>{x.dbase.toFixed(1)}</td><td className={ok ? "fb-g" : "fb-r"}>{ok ? "ทำได้ดีแล้ว · คงฐาน" : "มีช่องโต · เร่ง"}</td><td><b>{(x.nbase + grow[i]).toFixed(1)}</b></td><td className={grow[i] > 0 ? "fb-r" : ""}>{grow[i] > 0 ? "+" + grow[i].toFixed(1) : "0"}</td><td>{x.nbase > 0 ? sg(grow[i] / x.nbase) : "—"}</td><td><b>{fmt(tot[i])}</b></td></tr>; })}</tbody>
-              <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(NQ)}</td><td>{fmt(NP)}</td><td>{pct(mixN)}</td><td>{nAvg.toFixed(1)}</td><td>{dAvg.toFixed(1)}</td><td></td><td>{GOAL}</td><td>+{growth.toFixed(1)}</td><td>{sg(growth / nAvg)}</td><td>{fmt(sum(tot))}</td></tr></tfoot>
+              <thead><tr><th className="l">สาขา</th><th>Migrate พ.ย.</th><th>Postpaid พ.ย.</th><th>Baseline พ.ย./วัน</th><th>ธ.ค. 1–{MD}/วัน</th><th>เป้า/วัน</th><th>Growth/วัน</th><th>Growth % จาก พ.ย.</th><th>เป้ารวม {MD + 1}–31</th></tr></thead>
+              <tbody>{R.map((x, i) => <tr key={x.n}><td className="l">{x.n}</td><td><b>{fmt(x.nq)}</b></td><td>{fmt(x.np)}</td><td>{wh(x.nbase)}</td><td>{wh(x.dbase)}</td><td><b>{wh(tot[i] / ML)}</b></td><td className={tot[i] / ML - x.nbase > 0.05 ? "fb-r" : ""}>{tot[i] / ML - x.nbase > 0.05 ? "+" + wh(tot[i] / ML - x.nbase) : "0"}</td><td>{x.nbase > 0 ? sg((tot[i] / ML) / x.nbase - 1) : "—"}</td><td><b>{fmt(tot[i])}</b></td></tr>)}</tbody>
+              <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(NQ)}</td><td>{fmt(NP)}</td><td>{Math.round(nAvg)}</td><td>{Math.round(dAvg)}</td><td>{GOAL}</td><td>+{Math.round(growth)}</td><td>{sg(GOAL / nAvg - 1)}</td><td>{fmt(sum(tot))}</td></tr></tfoot>
             </table></div>
-            <p className="fb-src">วิธีคิด: Baseline = Migrate เฉลี่ยต่อวันของ พ.ย. ทั้งเดือน · Mix = Migrate ÷ Postpaid (หมายเลข) · ช่องโต = (Postpaid สาขา × Mix เฉลี่ย BMA V − Baseline) ต่อวัน · เป้ารวม = (Baseline + Growth) × {ML} วัน (ปัดเศษรายสาขา อาจต่างจาก {GOAL * ML} เล็กน้อย)</p>
+            <p className="fb-src">วิธีคิด: Baseline = Migrate เฉลี่ยต่อวันของ พ.ย. ทั้งเดือน · Growth รวม BMA V = เป้า {GOAL}/วัน − Baseline · แบ่งตามช่องโต (Postpaid สาขา × Mix พ.ย. เฉลี่ย {pct(mixN)} − Baseline) สาขาที่ Mix สูงกว่าเฉลี่ยแล้วคงฐาน · เป้ารวม = เป้า/วัน × {ML} วัน</p>
             <h3>Migrate รายวัน รายสาขา ธ.ค. (หมายเลข · 1–{MD} ธ.ค.)</h3>
             <div className="fb-tbox"><table className="fb-table">
               <thead><tr><th className="l">สาขา</th>{Array.from({ length: MD }, (_, i) => <th key={i}>{i + 1}</th>)}<th>รวม</th></tr></thead>
@@ -422,7 +425,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
         <p className="fb-lead">BMA V Connect <b>{fmt(T.conn)} Link ({pct(T.conn / T.tg)})</b> จากเป้า {fmt(T.tg)} · Pending Install {fmt(T.pend)} · Run Rate {fmt(T.rr)} (<b>{pct(T.rr / T.tg)}</b>) · เพื่อปิดเป้า 100% ต้อง <b>Connect {fmt(Math.ceil(needC))} Link/วัน</b> (ตอนนี้ {fmt1(T.conn / cD)}) และ <b>Regis {fmt(Math.ceil(needR))}/วัน</b> (ตอนนี้ {fmt1(T.reg / rD)}) ตั้งแต่ {cD + 1} ธ.ค.</p>
         <div className="fb-tbox"><table className="fb-table">
           <thead><tr><th className="l">สาขา</th><th>TG</th><th>Connect</th><th>%Achieve</th><th>Pending (Dec)</th><th>RR</th><th>%RR</th><th>Gap</th><th>ต้อง Connect/วัน</th><th>Regis</th><th>ต้อง Regis/วัน</th></tr></thead>
-          <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{nm(x.name)}</td><td>{fmt1(x.tg)}</td><td>{fmt(x.conn)}</td><td>{pct(x.ach)}</td><td className={x.pend >= 5 ? "fb-r" : ""}>{fmt(x.pend)}</td><td>{fmt(x.rr)}</td><td className={x.rrAch < 0.7 ? "fb-r" : x.rrAch >= 1 ? "fb-g" : ""}>{pct(x.rrAch)}</td><td>{fmt1(x.gap)}</td><td><b>{fmt1(x.needC)}</b></td><td>{fmt(x.reg)}</td><td><b>{fmt1(x.needR)}</b></td></tr>)}</tbody>
+          <tbody>{rows.map((x) => <tr key={x.name}><td className="l">{nm(x.name)}</td><td>{fmt1(x.tg)}</td><td>{fmt(x.conn)}</td><td>{pct(x.ach)}</td><td className={x.pend >= 5 ? "fb-r" : ""}>{fmt(x.pend)}</td><td>{fmt(x.rr)}</td><td className={x.rrAch < 0.7 ? "fb-r" : x.rrAch >= 1 ? "fb-g" : ""}>{pct(x.rrAch)}</td><td>{fmt1(x.gap)}</td><td><b>{fmt(Math.ceil(x.needC - 1e-9))}</b></td><td>{fmt(x.reg)}</td><td><b>{fmt(Math.ceil(x.needR - 1e-9))}</b></td></tr>)}</tbody>
           <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(T.tg)}</td><td>{fmt(T.conn)}</td><td>{pct(T.conn / T.tg)}</td><td>{fmt(T.pend)}</td><td>{fmt(T.rr)}</td><td>{pct(T.rr / T.tg)}</td><td>{fmt(T.gap)}</td><td><b>{fmt(Math.ceil(needC))}</b></td><td>{fmt(T.reg)}</td><td><b>{fmt(Math.ceil(needR))}</b></td></tr></tfoot>
         </table></div>
         <h3>ยอด Connect / Register รายวัน</h3>
