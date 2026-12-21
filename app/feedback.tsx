@@ -132,6 +132,24 @@ const MIGRATE: [string, number[], number[]][] = [
   ["Makro Sri Ayutthaya", [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 339, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
   ["Kiosk Lotus's Ramindra", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]];
 
+// Migrate พ.ย. 2026 (ทั้งเดือน 30 วัน) รายสาขา จากไฟล์ Post ใน Drive: [shop, qty, net] ใช้เป็น Baseline
+const MIGRATE_NOV: [string, number, number][] = [
+  ["Central Festival East Ville", 48, 23978],
+  ["Central Rama 9 4Fl.", 77, 40570],
+  ["Central Rama 3", 42, 21802],
+  ["Central Rama 9", 23, 10398],
+  ["Emquartier", 53, 30854],
+  ["Central World 4Fl.", 46, 22874],
+  ["Silom Complex", 16, 8832],
+  ["Terminal 21", 49, 32654],
+  ["Mahboon Krong 4Fl.", 22, 11225],
+  ["Supreme Complex (D)", 15, 6276],
+  ["Chamchuri Square 1", 14, 5373],
+  ["Station Lotus's Rama 4", 10, 4444],
+  ["Fortune Town 1Fl.", 9, 4211],
+  ["Makro Sri Ayutthaya", 2, 958],
+  ["Kiosk Lotus's Ramindra", 3, 877]];
+
 function DailyBars({ daily, avg, togo, days, unit, compact, bar }: { daily: number[]; avg: number; togo: number; days: number; unit: string; compact: boolean; bar: string }) {
   const W = 1000, H = 300, L = 48, R = 14, T = 18, B = 30, N = days, D = daily.length;
   const mx = Math.max(togo, ...daily) * 1.15 || 1;
@@ -331,33 +349,48 @@ export default function Feedback({ kind }: { kind: Kind }) {
 
         <h3>Action 2 · เพิ่ม Migrate</h3>
         {(() => {
-          const MD = MIGRATE[0][1].length, ML = 31 - MD, GOAL = 20; // ยอดถึง 19 ธ.ค. · เหลือ 12 วัน
-          const post: Record<string, number> = {};
-          month.rows.forEach((r: any) => { if (r[1] === "POST" && r[2] === "qty") post[String(r[0]).replace("True Shop ", "").replace(/^at /, "")] = (r[7] as number[]).slice(0, MD).reduce((a, b) => a + b, 0); });
+          const MD = MIGRATE[0][1].length, ML = 31 - MD, GOAL = 20, ND = 30; // Dec ถึง 19 ธ.ค. · เหลือ 12 วัน · Baseline = พ.ย. 30 วัน
           const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
-          const R = MIGRATE.map(([n, q, net]) => { const tq = sum(q), pq = post[n] ?? 0; return { n, q, tq, net: sum(net), pq, mix: pq ? tq / pq : 0, base: tq / MD, last7: sum(q.slice(MD - 7)) / 7, act: q.filter((v) => v > 0).length / MD }; });
-          const TQ = sum(R.map((x) => x.tq)), TP = sum(R.map((x) => x.pq)), TN = sum(R.map((x) => x.net)), mixA = TQ / TP;
-          const now = TQ / MD, per = TN / TQ, need = GOAL - now;
-          // ช่องโต = ยอดที่ควรได้ถ้า Mix Migrate เท่าค่าเฉลี่ย BMA V − baseline เดิม (สาขาที่ Mix สูงกว่าเฉลี่ยแล้ว = 0)
-          const gap = R.map((x) => Math.max(0, mixA * x.pq / MD - x.base)), gs = sum(gap);
-          const grow = gap.map((g) => gs ? g / gs * need : 0);
-          const tot = R.map((x, i) => Math.round((x.base + grow[i]) * ML));
+          const novPost: Record<string, number> = {}, decPost: Record<string, number> = {};
+          (shopData["2026-11"]?.rows ?? []).forEach((r: any) => { if (r[1] === "POST" && r[2] === "qty") novPost[String(r[0]).replace("True Shop ", "").replace(/^at /, "")] = (r[7] as number[]).slice(0, ND).reduce((a, b) => a + b, 0); });
+          month.rows.forEach((r: any) => { if (r[1] === "POST" && r[2] === "qty") decPost[String(r[0]).replace("True Shop ", "").replace(/^at /, "")] = (r[7] as number[]).slice(0, MD).reduce((a, b) => a + b, 0); });
+          const R = MIGRATE.map(([n, q, net], i) => { const nq = MIGRATE_NOV[i][1], np = novPost[n] ?? 0, tq = sum(q); return { n, q, tq, net: sum(net), nq, nn: MIGRATE_NOV[i][2], np, nmix: np ? nq / np : 0, nbase: nq / ND, dbase: tq / MD, last7: sum(q.slice(MD - 7)) / 7, dp: decPost[n] ?? 0 }; });
+          const NQ = sum(R.map((x) => x.nq)), NN = sum(R.map((x) => x.nn)), NP = sum(R.map((x) => x.np)), TQ = sum(R.map((x) => x.tq)), TN = sum(R.map((x) => x.net));
+          const nAvg = NQ / ND, dAvg = TQ / MD, mixN = NQ / NP, growth = GOAL - nAvg;
+          // Growth รวม BMA V = เป้า 20/วัน − Baseline พ.ย. · แบ่งให้สาขาที่ Mix (พ.ย.) ต่ำกว่าเฉลี่ย ตามช่องโต; สาขาที่ Mix สูงกว่าเฉลี่ยแล้ว คงฐาน พ.ย.
+          const gap = R.map((x) => Math.max(0, mixN * x.np / ND - x.nbase)), gs = sum(gap);
+          const grow = gap.map((g) => gs ? g / gs * growth : 0);
+          const tot = R.map((x, i) => Math.round((x.nbase + grow[i]) * ML));
+          const projTot = TQ + GOAL * ML;
+          const sg = (v: number) => (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
           return <>
-            <h3>Baseline Migrate รายสาขา และ Growth ที่ควรเพิ่ม ({MD + 1}–31 ธ.ค.)</h3>
-            <p className="fb-lead">ยอดถึง {MD} ธ.ค. Migrate <b>{fmt(TQ)} หมายเลข / {fmt(TN)} บาท</b> = เฉลี่ย <b>{now.toFixed(1)}/วัน</b> (Mix {pct(mixA)} ของ Postpaid) → เป้า <b>{GOAL}/วัน</b> ต้องเพิ่ม ≈ <b>{need.toFixed(1)}/วัน</b> (รวม ≈ {fmt(Math.round(need * ML))} หมายเลข ≈ {fmt(Math.round(need * ML * per))} บาท ที่ {fmt(Math.round(per))} บาท/หมายเลข)</p>
+            <h3>ภาพรวม BMA V · Baseline พ.ย. → Growth</h3>
+            <p className="fb-lead">Baseline พ.ย. Migrate <b>{fmt(NQ)} หมายเลข / {fmt(NN)} บาท</b> = เฉลี่ย <b>{nAvg.toFixed(1)}/วัน</b> · ธ.ค. ถึง {MD} ธ.ค. เฉลี่ย <b>{dAvg.toFixed(1)}/วัน</b> ({sg(dAvg / nAvg - 1)} จาก พ.ย.) · เป้า {GOAL}/วัน คือ Growth <b>+{growth.toFixed(1)}/วัน ({sg(GOAL / nAvg - 1)} จาก Baseline พ.ย.)</b></p>
             <div className="fb-tbox"><table className="fb-table">
-              <thead><tr><th className="l">สาขา</th><th>Migrate 1–{MD}</th><th>Postpaid 1–{MD}</th><th>Mix %</th><th>Baseline/วัน (เฉลี่ย 1–{MD})</th><th>7 วันล่าสุด/วัน</th><th>วันที่ขายได้</th><th>สถานะ</th><th>เป้า/วัน</th><th>Growth/วัน</th><th>เป้ารวม {MD + 1}–31</th></tr></thead>
-              <tbody>{R.map((x, i) => { const ok = gap[i] === 0; return <tr key={x.n}><td className="l">{x.n}</td><td><b>{fmt(x.tq)}</b></td><td>{fmt(x.pq)}</td><td className={ok ? "fb-g" : "fb-r"}>{pct(x.mix)}</td><td>{x.base.toFixed(1)}</td><td>{x.last7.toFixed(1)}</td><td>{pct(x.act)}</td><td className={ok ? "fb-g" : "fb-r"}>{ok ? "ทำได้ดีแล้ว · คงฐาน" : "มีช่องโต · เร่ง"}</td><td><b>{(x.base + grow[i]).toFixed(1)}</b></td><td className={grow[i] > 0 ? "fb-r" : ""}>{grow[i] > 0 ? "+" + grow[i].toFixed(1) : "0"}</td><td><b>{fmt(tot[i])}</b></td></tr>; })}</tbody>
-              <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(TQ)}</td><td>{fmt(TP)}</td><td>{pct(mixA)}</td><td>{now.toFixed(1)}</td><td>{(sum(R.map((x) => x.last7))).toFixed(1)}</td><td></td><td></td><td>{GOAL}</td><td>+{need.toFixed(1)}</td><td>{fmt(sum(tot))}</td></tr></tfoot>
+              <thead><tr><th className="l">ช่วง</th><th>วัน</th><th>Migrate (หมายเลข)</th><th>NET (บาท)</th><th>เฉลี่ย/วัน</th><th>Growth เทียบ Baseline พ.ย.</th></tr></thead>
+              <tbody>
+                <tr><td className="l"><b>Baseline พ.ย.</b></td><td>{ND}</td><td>{fmt(NQ)}</td><td>{fmt(NN)}</td><td><b>{nAvg.toFixed(1)}</b></td><td>—</td></tr>
+                <tr><td className="l">ธ.ค. ทำได้ 1–{MD}</td><td>{MD}</td><td>{fmt(TQ)}</td><td>{fmt(TN)}</td><td><b>{dAvg.toFixed(1)}</b></td><td className={dAvg >= nAvg ? "fb-g" : "fb-r"}>{sg(dAvg / nAvg - 1)}</td></tr>
+                <tr><td className="l">ธ.ค. เป้า {MD + 1}–31</td><td>{ML}</td><td>{fmt(GOAL * ML)}</td><td>{fmt(Math.round(GOAL * ML * TN / TQ))}</td><td><b>{GOAL.toFixed(1)}</b></td><td className="fb-r">{sg(GOAL / nAvg - 1)}</td></tr>
+              </tbody>
+              <tfoot><tr><th className="l">ธ.ค. รวมทั้งเดือน (ถ้าทำตามเป้า)</th><td>31</td><td>{fmt(projTot)}</td><td>{fmt(Math.round(projTot * TN / TQ))}</td><td>{(projTot / 31).toFixed(1)}</td><td>{sg(projTot / 31 / nAvg - 1)}</td></tr></tfoot>
             </table></div>
-            <p className="fb-src">วิธีคิด: Baseline = Migrate เฉลี่ยต่อวัน 1–{MD} ธ.ค. · Mix = Migrate ÷ Postpaid (หมายเลข) · สาขาที่ Mix ≥ ค่าเฉลี่ย BMA V ({pct(mixA)}) ถือว่าทำได้ดีแล้ว ให้คงฐานเดิม ไม่เพิ่มเป้า · Growth {need.toFixed(1)}/วัน แบ่งให้เฉพาะสาขาที่ Mix ต่ำกว่าเฉลี่ย ตามช่องโต (Postpaid ของสาขา × Mix เฉลี่ย − Baseline) · เป้ารวม = (Baseline + Growth) × {ML} วัน</p>
-            <h3>Migrate รายวัน รายสาขา (หมายเลข · 1–{MD} ธ.ค.)</h3>
+            <p className="fb-src">NET เป้า/รวมเดือน ประมาณจากค่าเฉลี่ย {fmt(Math.round(TN / TQ))} บาท/หมายเลขของ ธ.ค. · Baseline = Migrate รวมทั้งเดือน พ.ย. ÷ {ND} วัน</p>
+            <h3>กระจายเป้า Migrate รายสาขา ({MD + 1}–31 ธ.ค.)</h3>
+            <p className="fb-lead">Growth รวม +{growth.toFixed(1)}/วัน แบ่งให้เฉพาะสาขาที่ Mix Migrate ÷ Postpaid ของ พ.ย. ต่ำกว่าค่าเฉลี่ย BMA V ({pct(mixN)}) ตามช่องโต · สาขาที่ Mix สูงกว่าเฉลี่ยแล้ว คงฐาน พ.ย. ไม่เพิ่มเป้า</p>
+            <div className="fb-tbox"><table className="fb-table">
+              <thead><tr><th className="l">สาขา</th><th>Migrate พ.ย.</th><th>Postpaid พ.ย.</th><th>Mix พ.ย.</th><th>Baseline พ.ย./วัน</th><th>ธ.ค. 1–{MD}/วัน</th><th>สถานะ</th><th>เป้า/วัน</th><th>Growth/วัน</th><th>Growth % จาก พ.ย.</th><th>เป้ารวม {MD + 1}–31</th></tr></thead>
+              <tbody>{R.map((x, i) => { const ok = gap[i] === 0; return <tr key={x.n}><td className="l">{x.n}</td><td><b>{fmt(x.nq)}</b></td><td>{fmt(x.np)}</td><td className={ok ? "fb-g" : "fb-r"}>{pct(x.nmix)}</td><td>{x.nbase.toFixed(1)}</td><td>{x.dbase.toFixed(1)}</td><td className={ok ? "fb-g" : "fb-r"}>{ok ? "ทำได้ดีแล้ว · คงฐาน" : "มีช่องโต · เร่ง"}</td><td><b>{(x.nbase + grow[i]).toFixed(1)}</b></td><td className={grow[i] > 0 ? "fb-r" : ""}>{grow[i] > 0 ? "+" + grow[i].toFixed(1) : "0"}</td><td>{x.nbase > 0 ? sg(grow[i] / x.nbase) : "—"}</td><td><b>{fmt(tot[i])}</b></td></tr>; })}</tbody>
+              <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(NQ)}</td><td>{fmt(NP)}</td><td>{pct(mixN)}</td><td>{nAvg.toFixed(1)}</td><td>{dAvg.toFixed(1)}</td><td></td><td>{GOAL}</td><td>+{growth.toFixed(1)}</td><td>{sg(growth / nAvg)}</td><td>{fmt(sum(tot))}</td></tr></tfoot>
+            </table></div>
+            <p className="fb-src">วิธีคิด: Baseline = Migrate เฉลี่ยต่อวันของ พ.ย. ทั้งเดือน · Mix = Migrate ÷ Postpaid (หมายเลข) · ช่องโต = (Postpaid สาขา × Mix เฉลี่ย BMA V − Baseline) ต่อวัน · เป้ารวม = (Baseline + Growth) × {ML} วัน (ปัดเศษรายสาขา อาจต่างจาก {GOAL * ML} เล็กน้อย)</p>
+            <h3>Migrate รายวัน รายสาขา ธ.ค. (หมายเลข · 1–{MD} ธ.ค.)</h3>
             <div className="fb-tbox"><table className="fb-table">
               <thead><tr><th className="l">สาขา</th>{Array.from({ length: MD }, (_, i) => <th key={i}>{i + 1}</th>)}<th>รวม</th></tr></thead>
               <tbody>{R.map((x) => <tr key={x.n}><td className="l">{x.n}</td>{x.q.map((v, i) => <td key={i} style={{ background: v ? `rgba(29,111,184,${Math.min(0.1 + v * 0.1, 0.6)})` : undefined, textAlign: "center" }}>{v || "·"}</td>)}<td><b>{x.tq}</b></td></tr>)}</tbody>
               <tfoot><tr><th className="l">BMA V รวม</th>{Array.from({ length: MD }, (_, i) => <td key={i} style={{ textAlign: "center" }}>{sum(R.map((x) => x.q[i]))}</td>)}<td>{TQ}</td></tr></tfoot>
             </table></div>
-            <p className="fb-src">ที่มา: ไฟล์ Post (Drive) ACTIVITY_GROUP = MIGRATE ณ {MD} ธ.ค. · Postpaid จากข้อมูลยอดขายรายสาขา</p>
+            <p className="fb-src">ที่มา: ไฟล์ Post (Drive) ACTIVITY_GROUP = MIGRATE · ธ.ค. ถึง {MD} ธ.ค. · พ.ย. ครบ 30 วัน · Postpaid จากข้อมูลยอดขายรายสาขา</p>
           </>;
         })()}
       </section>;
