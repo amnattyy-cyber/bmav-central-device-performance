@@ -348,6 +348,7 @@ export default function Feedback({ kind }: { kind: Kind }) {
         <p className="fb-src">ที่มา: Lucky Number by Employee (FLAG = Y) ณ {mdays} ธ.ค. · ต้องได้/วัน = Gap ÷ {mleft} วัน · เบอร์มงคลเฉลี่ย {price} บาท/Sub · CFR สิ้นวันรายคน เน้นคน No Sales และ RR_Multi</p>
 
         <h3>Action 2 · เพิ่ม Migrate</h3>
+        <p className="fb-lead">Action เพิ่มยอด โดยตั้งเป้า Migrate 20 หมายเลข/Day</p>
         {(() => {
           const MD = MIGRATE[0][1].length, ML = 31 - MD, GOAL = 20, ND = 30; // Dec ถึง 19 ธ.ค. · เหลือ 12 วัน · Baseline = พ.ย. 30 วัน
           const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
@@ -368,7 +369,6 @@ export default function Feedback({ kind }: { kind: Kind }) {
           const sg = (v: number) => (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
           return <>
             <h3>ภาพรวม BMA V · Baseline พ.ย. → Growth</h3>
-            <p className="fb-lead">Baseline พ.ย. Migrate <b>{fmt(NQ)} หมายเลข / {fmt(NN)} บาท</b> = เฉลี่ย <b>{nAvg.toFixed(1)}/วัน</b> · ธ.ค. ถึง {MD} ธ.ค. เฉลี่ย <b>{dAvg.toFixed(1)}/วัน</b> ({sg(dAvg / nAvg - 1)} จาก พ.ย.) · เป้า {GOAL}/วัน คือ Growth <b>+{Math.round(growth)}/วัน ({sg(GOAL / nAvg - 1)} จาก Baseline พ.ย.)</b></p>
             <div className="fb-tbox"><table className="fb-table">
               <thead><tr><th className="l">ช่วง</th><th>วัน</th><th>Migrate (หมายเลข)</th><th>NET (บาท)</th><th>เฉลี่ย/วัน</th><th>Growth เทียบ Baseline พ.ย.</th></tr></thead>
               <tbody>
@@ -378,22 +378,18 @@ export default function Feedback({ kind }: { kind: Kind }) {
               </tbody>
               <tfoot><tr><th className="l">ธ.ค. รวมทั้งเดือน (ถ้าทำตามเป้า)</th><td>31</td><td>{fmt(projTot)}</td><td>{fmt(Math.round(projTot * TN / TQ))}</td><td>{(projTot / 31).toFixed(1)}</td><td>{sg(projTot / 31 / nAvg - 1)}</td></tr></tfoot>
             </table></div>
-            <p className="fb-src">NET เป้า/รวมเดือน ประมาณจากค่าเฉลี่ย {fmt(Math.round(TN / TQ))} บาท/หมายเลขของ ธ.ค. · Baseline = Migrate รวมทั้งเดือน พ.ย. ÷ {ND} วัน</p>
             <h3>กระจายเป้า Migrate รายสาขา ({MD + 1}–31 ธ.ค.)</h3>
-            <p className="fb-lead">Growth รวม +{Math.round(growth)}/วัน แบ่งให้สาขาที่ยังมีช่องโต ส่วนสาขาที่ทำได้ดีอยู่แล้วคงฐาน พ.ย. ไม่เพิ่มเป้า (ปัดเป็นจำนวนเต็ม · สาขาที่ยอดน้อยกว่า 1 หมายเลข/วัน ดูเป้ารวม {MD + 1}–31 เป็นหลัก ผลรวมเท่ากับ {GOAL * ML})</p>
             <div className="fb-tbox"><table className="fb-table">
               <thead><tr><th className="l">สาขา</th><th>Migrate พ.ย.</th><th>Postpaid พ.ย.</th><th>Baseline พ.ย./วัน</th><th>ธ.ค. 1–{MD}/วัน</th><th>เป้า/วัน</th><th>Growth/วัน</th><th>Growth % จาก พ.ย.</th><th>เป้ารวม {MD + 1}–31</th></tr></thead>
               <tbody>{R.map((x, i) => <tr key={x.n}><td className="l">{x.n}</td><td><b>{fmt(x.nq)}</b></td><td>{fmt(x.np)}</td><td>{wh(x.nbase)}</td><td>{wh(x.dbase)}</td><td><b>{wh(tot[i] / ML)}</b></td><td className={tot[i] / ML - x.nbase > 0.05 ? "fb-r" : ""}>{tot[i] / ML - x.nbase > 0.05 ? "+" + wh(tot[i] / ML - x.nbase) : "0"}</td><td>{x.nbase > 0 ? sg((tot[i] / ML) / x.nbase - 1) : "—"}</td><td><b>{fmt(tot[i])}</b></td></tr>)}</tbody>
               <tfoot><tr><th className="l">BMA V รวม</th><td>{fmt(NQ)}</td><td>{fmt(NP)}</td><td>{Math.round(nAvg)}</td><td>{Math.round(dAvg)}</td><td>{GOAL}</td><td>+{Math.round(growth)}</td><td>{sg(GOAL / nAvg - 1)}</td><td>{fmt(sum(tot))}</td></tr></tfoot>
             </table></div>
-            <p className="fb-src">วิธีคิด: Baseline = Migrate เฉลี่ยต่อวันของ พ.ย. ทั้งเดือน · Growth รวม BMA V = เป้า {GOAL}/วัน − Baseline · แบ่งตามช่องโต (Postpaid สาขา × Mix พ.ย. เฉลี่ย {pct(mixN)} − Baseline) สาขาที่ Mix สูงกว่าเฉลี่ยแล้วคงฐาน · เป้ารวม = เป้า/วัน × {ML} วัน</p>
             <h3>Migrate รายวัน รายสาขา ธ.ค. (หมายเลข · 1–{MD} ธ.ค.)</h3>
             <div className="fb-tbox"><table className="fb-table">
               <thead><tr><th className="l">สาขา</th>{Array.from({ length: MD }, (_, i) => <th key={i}>{i + 1}</th>)}<th>รวม</th></tr></thead>
               <tbody>{R.map((x) => <tr key={x.n}><td className="l">{x.n}</td>{x.q.map((v, i) => <td key={i} style={{ background: v ? `rgba(29,111,184,${Math.min(0.1 + v * 0.1, 0.6)})` : undefined, textAlign: "center" }}>{v || "·"}</td>)}<td><b>{x.tq}</b></td></tr>)}</tbody>
               <tfoot><tr><th className="l">BMA V รวม</th>{Array.from({ length: MD }, (_, i) => <td key={i} style={{ textAlign: "center" }}>{sum(R.map((x) => x.q[i]))}</td>)}<td>{TQ}</td></tr></tfoot>
             </table></div>
-            <p className="fb-src">ที่มา: ไฟล์ Post (Drive) ACTIVITY_GROUP = MIGRATE · ธ.ค. ถึง {MD} ธ.ค. · พ.ย. ครบ 30 วัน · Postpaid จากข้อมูลยอดขายรายสาขา</p>
           </>;
         })()}
       </section>;
