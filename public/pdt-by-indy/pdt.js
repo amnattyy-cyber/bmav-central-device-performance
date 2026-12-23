@@ -91,6 +91,7 @@ dash.calc('indy_wide', {
         o[pr + '_bucket_' + m] = tg <= 0 ? '' : act <= 0 ? 'nos' : a >= 1 ? 'ge100' : a >= 0.8 ? 'b80' : a >= 0.5 ? 'b50' : 'lt50';
         if (tg > 0 && act <= 0) o['no_sales_count_' + m] += 1;
       }
+      o.POST_arpu = o.POST_actual_qty > 0 ? o.POST_actual_amt / o.POST_actual_qty : null;
       return o;
     });
   },
@@ -570,7 +571,7 @@ dash.draw('indycount', (el) => {
   const rows = PI.indyRows();
   const p = dash.params();
   const bk = {nos: 'No Sales', lt50: 'Needs Improvement', b50: 'Getting There', b80: 'Almost Target', ge100: 'Target Achieved'};
-  el.textContent = rows ? 'แสดง ' + d3.format(',')(rows.length) + ' คน' + (p.bucket ? ' · ระดับ: ' + bk[p.bucket] + ' (' + PI.LABEL[PI.prod()] + ')' : '') + ' · คลิกหัวคอลัมน์เพื่อเรียง · “–” = ไม่มีเป้า · Gap = ACTUAL-RR − TARGET' : '—';
+  el.textContent = rows ? 'แสดง ' + d3.format(',')(rows.length) + ' คน' + (p.bucket ? ' · ระดับ: ' + bk[p.bucket] + ' (' + PI.LABEL[PI.prod()] + ')' : '') + ' · คลิกหัวคอลัมน์เพื่อเรียง · “–” = ไม่มีเป้า · Gap = ACTUAL-RR − TARGET' + (PI.prod() === 'POST' ? ' · ARPU = Net Amount Actual ÷ Qty Actual (บาทต่อเลขที่เปิด Postpaid)' : '') : '—';
 });
 dash.draw('indytbl', (tbl) => {
   let rows = PI.indyRows();
@@ -584,7 +585,8 @@ dash.draw('indytbl', (tbl) => {
        {f: pr + '_actual_' + m, t: 'Actual', kind: 'n'},
        {f: pr + '_actual_rr_' + m, t: 'Actual-RR', kind: 'n'},
        {f: pr + '_ach_' + m, t: '%ACH', kind: 'ach', pr},
-       {f: pr + '_gap_' + m, t: 'Gap', kind: 'gap'}];
+       {f: pr + '_gap_' + m, t: 'Gap', kind: 'gap'},
+       ...(pr === 'POST' ? [{f: 'POST_arpu', t: 'ARPU', kind: 'arpu'}] : [])];
   const st = PI.sort.indy;
   if (!st.col || !cols.some((c) => c.f === st.col)) { st.col = view === 'all' ? 'area' : pr + '_ach_' + m; st.dir = view === 'all' ? 1 : -1; }
   rows = rows.slice().sort((a,b) => {
@@ -616,6 +618,7 @@ dash.draw('indytbl', (tbl) => {
       } else if (c.kind === 'gap') td = PI.el('td', v == null ? 'h-na' : v < 0 ? 'neg' : 'pos', v == null ? '–' : (v > 0 ? '+' : '') + d3.format(',.0f')(v));
       else if (c.kind === 'nos') td = PI.el('td', v ? 'neg' : '', d3.format(',')(v));
       else if (c.kind === 'n') td = PI.el('td', (r[pr + '_target_' + m] || 0) <= 0 ? 'h-na' : '', d3.format(',.0f')(v || 0));
+      else if (c.kind === 'arpu') td = PI.el('td', v == null ? 'h-na' : '', v == null ? '–' : d3.format(',.0f')(v));
       else td = PI.el('td', c.cls || '', v);
       tr.append(td);
     }
