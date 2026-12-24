@@ -1,11 +1,28 @@
-"""เบอร์มงคล BMA V: build app/mongkol-data.json from Lucky_Number_by_Employee_*.xlsx (sheet 'Lucky Dec 2026' style).
-Usage: python3 scripts/mongkol_update.py <Lucky_Number_by_Employee.xlsx> [--area "BMA V - Central"]
-       [--carry-targets-from <older_xlsx_with_Target_column>]  (when the new file has no per-employee Target column)
+"""เบอร์มงคล BMA V: build app/mongkol-data.json from a Lucky Number source workbook.
+
+Usage: python3 scripts/mongkol_update.py <Lucky_Number...xlsx> [--area "BMA V - Central"]
+       [--carry-targets-from <older_xlsx_with_Target_column>]  (older-format files only, when the
+       file has no per-employee Target column)
+
+Two source formats are supported, auto-detected:
+  - New format (sheet "By Indi"): one row per employee already carrying Subs/Revenue/ARPU and a
+    per-employee Target Subs/Target Revenue — used as of the Dec 2026 "Update V1" template.
+  - Older format (a sheet named "Lucky ..." or a month-named sheet like "Dec 2026_1-20"): daily
+    D1..D31 columns only, actual = sum of filled days, and sometimes no per-employee Target column
+    (use --carry-targets-from to pull it from an earlier file with the same layout, keyed by emp_id8).
 """
 import argparse, json, re, datetime, pandas as pd
-ap = argparse.ArgumentParser(); ap.add_argument('xlsx'); ap.add_argument('--area', default='BMA V - Central')
-ap.add_argument('--carry-targets-from', default=None, help='older workbook (same layout) to pull per-employee Target from, keyed by emp_id8')
+
+ap = argparse.ArgumentParser()
+ap.add_argument('xlsx')
+ap.add_argument('--area', default='BMA V - Central')
+ap.add_argument('--carry-targets-from', default=None, help='older workbook (same layout) to pull per-employee Target from, keyed by emp_id8 (older format only)')
 a = ap.parse_args()
+
+
+def month_from_name(path):
+    m = re.search(r'(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-zA-Z]*[_ ](\d{4})', path)
+    return datetime.datetime.strptime(m.group(1) + m.group(2), '%b%Y') if m else None
 
 
 def pick_sheet_and_header(path):
@@ -26,31 +43,51 @@ def pick_sheet_and_header(path):
     return sheet, d
 
 
-sheet, d = pick_sheet_and_header(a.xlsx)
-days = [c for c in d.columns if re.fullmatch(r'D\d{1,2}', c)]
-filled = [c for c in days if d[c].notna().any()]
-n = len(filled)
-m = re.search(r'([A-Za-z]{3})\s*(\d{4})', sheet); mon = datetime.datetime.strptime(m.group(1) + m.group(2), '%b%Y') if m else None
-dim = pd.Period(mon, 'M').days_in_month if mon else 31
-d = d[d['Area'] == a.area].copy()
+def load(path):
+    """Returns (d, filled_day_cols, n, dim, mon, carried, missing_ids) with columns 'act' and 'Target' set."""
+    x = pd.ExcelFile(path)
+    if 'By Indi' in x.sheet_names:
+        d = pd.read_excel(x, 'By Indi', dtype={'emp_id8': str, 'shop_code': str})
+        d.columns = [str(c).replace('\n', ' ').strip() for c in d.columns]
+        days = [c for c in d.columns if re.fullmatch(r'D\d{1,2}', c)]
+        filled = [c for c in days if d[c].notna().any()]
+        n = len(filled)
+        mon = month_from_name(path.split('/')[-1]) or month_from_name(path)
+        dim = pd.Period(mon, 'M').days_in_month if mon else 31
+        d['act'] = pd.to_numeric(d['Subs'], errors='coerce').fillna(0)
+        d['Target'] = pd.to_numeric(d['Target Subs'], errors='coerce').fillna(0)
+        return d, filled, n, dim, mon, 0, []
+
+    sheet, d = pick_sheet_and_header(path)
+    days = [c for c in d.columns if re.fullmatch(r'D\d{1,2}', c)]
+    filled = [c for c in days if d[c].notna().any()]
+    n = len(filled)
+    m = re.search(r'([A-Za-z]{3})\s*(\d{4})', sheet)
+    mon = datetime.datetime.strptime(m.group(1) + m.group(2), '%b%Y') if m else None
+    dim = pd.Period(mon, 'M').days_in_month if mon else 31
+    d['act'] = d[filled].fillna(0).sum(axis=1)
+    if 'Target' not in d.columns:
+        d['Target'] = float('nan')
+    carried = 0
+    if a.carry_targets_from:
+        old_d, *_ = load(a.carry_targets_from)
+        if 'Target' not in old_d.columns:
+            raise SystemExit(f'--carry-targets-from file has no Target column either: {a.carry_targets_from}')
+        old_d['emp_id8'] = old_d['emp_id8'].str.strip()
+        tmap = dict(zip(old_d['emp_id8'], pd.to_numeric(old_d['Target'], errors='coerce')))
+        need = d['Target'].isna()
+        d.loc[need, 'Target'] = d.loc[need, 'emp_id8'].map(tmap)
+        carried = int(need.sum())
+    missing_ids = list(d.loc[d['Target'].isna(), 'emp_id8'])
+    d['Target'] = pd.to_numeric(d['Target'], errors='coerce').fillna(0)
+    return d, filled, n, dim, mon, carried, missing_ids
+
+
+d, filled, n, dim, mon, carried, missing_ids = load(a.xlsx)
 d['emp_id8'] = d['emp_id8'].str.strip()
 d['Shop Name'] = d['Shop Name'].str.strip().replace({'True Shop Central World 4Fl.': 'True Shop Central World Fl.4'})
-d['act'] = d[filled].fillna(0).sum(axis=1)
+d = d[d['Area'] == a.area].copy()
 
-carried = 0
-if 'Target' not in d.columns:
-    d['Target'] = float('nan')
-if a.carry_targets_from:
-    _, old = pick_sheet_and_header(a.carry_targets_from)
-    if 'Target' not in old.columns:
-        raise SystemExit(f'--carry-targets-from file has no Target column either: {a.carry_targets_from}')
-    old['emp_id8'] = old['emp_id8'].str.strip()
-    tmap = dict(zip(old['emp_id8'], pd.to_numeric(old['Target'], errors='coerce')))
-    need = d['Target'].isna()
-    d.loc[need, 'Target'] = d.loc[need, 'emp_id8'].map(tmap)
-    carried = int(need.sum())
-missing_ids = list(d.loc[d['Target'].isna(), 'emp_id8'])
-d['Target'] = pd.to_numeric(d['Target'], errors='coerce').fillna(0)  # บางคนไม่มี target ในไฟล์ หรือหาไม่เจอแม้ใน carry file
 fr = lambda act, tg: (act / n * dim / tg) if tg > 0 and n else 0
 indies = []
 for _, r in d.sort_values(['Shop Name', 'name_eng']).iterrows():
