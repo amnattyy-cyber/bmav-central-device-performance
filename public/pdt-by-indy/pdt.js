@@ -217,7 +217,7 @@ window.PI = {
   pdt: (v) => v == null ? '–' : Math.abs(v) >= 10000 ? new Intl.NumberFormat('en', {notation: 'compact', maximumFractionDigits: 1}).format(v) : d3.format(',.1f')(v),
   month: () => dash.params().month || PI.DEFAULT_MONTH,
   DEFAULT_MONTH: '2026-12',
-  MONTH_LABEL: {'2026-11': 'พ.ย. 2026', '2026-12': 'ธ.ค. 2026'},
+  MONTH_LABEL: {'2026-11': 'พ.ย. 2026', '2026-12': 'ธ.ค. 2026', '2027-01': 'ม.ค. 2027'},
   where: () => null,
   el: (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; },
   fail: (el) => { el.replaceChildren(); const d = PI.el('div','pi-err'); d.append(PI.el('i'), PI.el('span', null, 'Failed to load')); el.append(d); },
@@ -364,7 +364,7 @@ dash.draw('pcard', (el) => {
   const nv = PI.el('span'); nv.append(mark('b', null, 'no_sales_' + m, d3.format(',')(r['no_sales_' + m])), ' / ', mark('span', null, 'with_target_' + m, d3.format(',')(r['with_target_' + m])), ' คน');
   nos.append(PI.el('span', null, 'No Sales'), nv);
   box.append(PI.el('div', 'pi-asof', '%ACH (' + (m === 'qty' ? 'Qty' : 'Net Amount') + ') · ' + PI.MONTH_LABEL[PI.month()]), mark('div', 'pi-big ' + PI.band(ach), 'ach_' + m, PI.pct(ach)), prog, kv, nos);
-  const prevMon = PI.month() === '2026-12' ? '2026-11' : null;
+  const prevMon = PI.month() === '2026-12' ? '2026-11' : PI.month() === '2027-01' ? '2026-12' : null;
   const pv = prevMon && PI.monthIndex(prevMon) ? PI.monthIndex(prevMon).get(sc + '#' + pr) : null;
   if (pv) {
     const line = PI.el('div', 'pi-mom');
